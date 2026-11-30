@@ -193,6 +193,9 @@ html{overflow-x:clip}
   .section--other{padding-block:5rem 5rem}
   /* вертикальное видео слева, текст о сборке справа */
   .about--video-v{grid-template-columns:minmax(0,1fr);gap:3.25rem;align-items:start}
+  /* «Описание сборки» для страниц с вертикальным видео: стоит над заголовком
+     «Конфигурация» (на мобильном уедет под видео — см. мобильный блок) */
+  .spec--video-v .spec__lead{margin:0 0 3.75rem;max-width:none}
   /* если есть только вертикальное видео — на десктопе блок видео не показываем
      (оно играет на мобильной версии) */
   .about--video-v .about__video{display:none}
@@ -242,6 +245,9 @@ html{overflow-x:clip}
 .spec--video-v{display:flex;flex-direction:column}
 .spec--video-v .spec__cols{display:contents}
 .spec--video-v .spec__video{order:-1;margin-inline:calc(50% - 50vw);margin-bottom:2.75rem}
+/* порядок на мобильном: вертикальное видео → описание сборки → заголовок «Конфигурация»;
+   описание по центру, как у текста под кнопкой «Связаться» */
+.spec--video-v .spec__lead{margin:0 0 1.25rem;max-width:none;text-align:center;text-wrap:balance}
 .spec--video-v .spec__video .video{position:relative;height:auto;width:100%;max-width:none;border:0;border-radius:0;aspect-ratio:9/16}
 .spec--video-v .spec__video .video iframe{width:calc(100% + 16px);height:calc(100% + 16px);left:-8px;top:-8px}
 /* заголовок «Конфигурация»: тот же размер и начертание, что у названия, заглавными */

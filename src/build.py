@@ -1167,17 +1167,14 @@ def body_html(d):
     spec_cols='' if vertical_only else ' section--spec--2col'
     flex_note=open('inner.flex-note.html',encoding='utf-8').read().rstrip()
     if vertical_only:
-        # блок «О сборке» — только текст, без видео
-        if text:
-            text_html=f'\n      <div class="about__text">{lead}\n      </div>'
-            about_section=f'''  <section class="section section--about wrap" aria-label="О сборке">
-    <div class="about">{text_html}
-    </div>
-  </section>'''
-        else:
-            about_section=''
+        # Вертикальное видео: «Описание сборки» живёт внутри блока «Конфигурация».
+        # На десктопе оно стоит над заголовком (видео — вторым столбцом справа),
+        # на мобильном CSS order поднимает видео наверх, и порядок получается:
+        # видео → описание сборки → заголовок «Конфигурация».
+        about_section=''
+        lead_html=f'\n    <p class="section__lead spec__lead">{txt(d["lead"])}</p>' if d.get('lead') else ''
         spec_section=f'''  <section class="section section--spec wrap spec--video-v" aria-labelledby="spec-title">
-    <h2 class="section__title" id="spec-title">Конфигурация</h2>
+{lead_html}    <h2 class="section__title" id="spec-title">Конфигурация</h2>
     <div class="spec__cols">
       <div class="spec__main">
     <dl class="spec-grid">
