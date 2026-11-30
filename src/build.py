@@ -425,6 +425,29 @@ def about_html(x):
     rich=' seo-text--rich' if is_rich else ''
     return f'\n        <div class="seo-text{rich}">{body}</div>'
 
+def faq_html(x):
+    """«Ответы на вопросы» из админки: список {question, answer}.
+    На странице каждый вопрос — раскрывающийся блок <details> по клику."""
+    items=[]
+    for it in (x or []):
+        if not isinstance(it,dict): continue
+        q=txt(it.get('question'))
+        a=txt(it.get('answer')).replace('\n','<br>')
+        if q and a: items.append((q,a))
+    if not items: return ''
+    rows='\n'.join(
+        f'''    <details class="faq__item">
+      <summary>{q}</summary>
+      <div class="faq__answer">{a}</div>
+    </details>'''
+        for q,a in items)
+    return f'''  <section class="section section--faq wrap" aria-labelledby="faq-title">
+    <h2 class="section__title" id="faq-title">Ответы на вопросы</h2>
+    <div class="faq">
+{rows}
+    </div>
+  </section>'''
+
 # ---------- контакты, соцсети и преимущества: из content/settings.json и perks.json ----------
 _soc=(S.get('socials') or {})
 _social_defs=[('max',max_svg,'Написать в MAX'),('telegram',tg_svg,'Написать в Telegram'),('vk',vk_svg,'Группа ВКонтакте')]
@@ -1210,6 +1233,7 @@ def body_html(d):
     about_text_section=(f'''  <section class="section section--about-text wrap" aria-label="Текст о сборке">
 {about}
   </section>''' if about else '')
+    faq_section=faq_html(d.get('faq'))
     _p_price = d['price']
     _p_show_from = d.get('show_from') is not False
     # Price source of truth: card in "Блоки на главной" (stock/cards), fallback to build json.
@@ -1244,6 +1268,7 @@ def body_html(d):
 {about_section}
 {spec_section}
 {about_text_section}
+{faq_section}
 {stock_section_html(d['slug'])}
 {GIFTS_SECTION}
 </main>"""
