@@ -496,7 +496,7 @@ collections:
         label: Комплектующие
         widget: object
         collapsed: false
-        hint: 'Заполняйте только нужные строки. В каждом поле — выбор из «Базы железа» нужной категории (например, в «Процессоре» — только процессоры). Модель нет в базе — сначала добавьте её там'
+        hint: 'Заполняйте только нужные строки. В каждом поле — выбор из «Базы железа» нужной категории. Под каждой деталью есть необязательное описание: если заполнить — оно появится под моделью на странице, если оставить пустым — строка выглядит как раньше'
         fields:
           - name: cpu
             label: Процессор
@@ -509,6 +509,10 @@ collections:
               - field: type
                 values: [Процессор]
             required: false
+          - name: cpu_desc
+            label: Описание процессора
+            widget: text
+            required: false
           - name: gpu
             label: Видеокарта
             widget: relation
@@ -519,6 +523,10 @@ collections:
             filters:
               - field: type
                 values: [Видеокарта]
+            required: false
+          - name: gpu_desc
+            label: Описание видеокарты
+            widget: text
             required: false
           - name: motherboard
             label: Материнская плата
@@ -531,6 +539,10 @@ collections:
               - field: type
                 values: [Материнская плата]
             required: false
+          - name: motherboard_desc
+            label: Описание материнской платы
+            widget: text
+            required: false
           - name: ram
             label: Оперативная память
             widget: relation
@@ -541,6 +553,10 @@ collections:
             filters:
               - field: type
                 values: [Оперативная память]
+            required: false
+          - name: ram_desc
+            label: Описание оперативной памяти
+            widget: text
             required: false
           - name: storage
             label: Накопитель
@@ -553,6 +569,10 @@ collections:
               - field: type
                 values: [Накопитель]
             required: false
+          - name: storage_desc
+            label: Описание накопителя
+            widget: text
+            required: false
           - name: psu
             label: Блок питания
             widget: relation
@@ -563,6 +583,10 @@ collections:
             filters:
               - field: type
                 values: [Блок питания]
+            required: false
+          - name: psu_desc
+            label: Описание блока питания
+            widget: text
             required: false
           - name: cooling
             label: Охлаждение
@@ -575,6 +599,10 @@ collections:
               - field: type
                 values: [Охлаждение]
             required: false
+          - name: cooling_desc
+            label: Описание охлаждения
+            widget: text
+            required: false
           - name: case
             label: Корпус
             widget: relation
@@ -586,42 +614,7 @@ collections:
               - field: type
                 values: [Корпус]
             required: false
-      - name: spec_descriptions
-        label: Описания комплектующих
-        widget: object
-        required: false
-        collapsed: true
-        hint: 'Необязательно. Заполненное поле показывается под названием детали в блоке «Конфигурация». Пустое поле — деталь выглядит как раньше'
-        fields:
-          - name: cpu
-            label: Описание процессора
-            widget: text
-            required: false
-          - name: gpu
-            label: Описание видеокарты
-            widget: text
-            required: false
-          - name: motherboard
-            label: Описание материнской платы
-            widget: text
-            required: false
-          - name: ram
-            label: Описание оперативной памяти
-            widget: text
-            required: false
-          - name: storage
-            label: Описание накопителя
-            widget: text
-            required: false
-          - name: psu
-            label: Описание блока питания
-            widget: text
-            required: false
-          - name: cooling
-            label: Описание охлаждения
-            widget: text
-            required: false
-          - name: case
+          - name: case_desc
             label: Описание корпуса
             widget: text
             required: false

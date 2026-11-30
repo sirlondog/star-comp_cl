@@ -946,7 +946,10 @@ def body_html(d):
     def spec_rows(specs, descriptions):
         if isinstance(specs, dict):
             descs=descriptions if isinstance(descriptions, dict) else {}
-            return [(label, specs.get(key), descs.get(key)) for key, label in _SPEC_FIELDS if specs.get(key)]
+            # Описание можно хранить рядом с деталью (cpu_desc) или в отдельном
+            # объекте spec_descriptions — старые варианты тоже читаются.
+            return [(label, specs.get(key), specs.get(key + '_desc') or descs.get(key))
+                    for key, label in _SPEC_FIELDS if specs.get(key)]
         return [(x.get('label'), x.get('value'), x.get('description') or x.get('desc'))
                 for x in specs or [] if x.get('label') and x.get('value')]
     def spec_desc(desc):
