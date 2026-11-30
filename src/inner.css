@@ -231,6 +231,8 @@ html{overflow-x:clip}
 .section--about{padding-inline:0;padding-top:2.5rem}
 .about{gap:.875rem}
 .about .about__text{padding-inline:var(--gutter)}
+/* «Описание сборки» на мобильном — по центру, как текст под кнопкой «Связаться» */
+.about .section__lead{text-align:center;text-wrap:balance}
 .about .about__video .video{width:100%;max-width:none;border:0;border-radius:0;aspect-ratio:9/16}
 .about .about__video .video iframe{width:calc(100% + 16px);height:calc(100% + 16px);left:-8px;top:-8px}
 .product__note{width:auto;margin-inline:0;margin-top:20px}
