@@ -586,6 +586,45 @@ collections:
               - field: type
                 values: [Корпус]
             required: false
+      - name: spec_descriptions
+        label: Описания комплектующих
+        widget: object
+        required: false
+        collapsed: true
+        hint: 'Необязательно. Заполненное поле показывается под названием детали в блоке «Конфигурация». Пустое поле — деталь выглядит как раньше'
+        fields:
+          - name: cpu
+            label: Описание процессора
+            widget: text
+            required: false
+          - name: gpu
+            label: Описание видеокарты
+            widget: text
+            required: false
+          - name: motherboard
+            label: Описание материнской платы
+            widget: text
+            required: false
+          - name: ram
+            label: Описание оперативной памяти
+            widget: text
+            required: false
+          - name: storage
+            label: Описание накопителя
+            widget: text
+            required: false
+          - name: psu
+            label: Описание блока питания
+            widget: text
+            required: false
+          - name: cooling
+            label: Описание охлаждения
+            widget: text
+            required: false
+          - name: case
+            label: Описание корпуса
+            widget: text
+            required: false
       - name: seo
         label: Для поисковиков
         widget: object

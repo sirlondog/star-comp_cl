@@ -943,11 +943,19 @@ def body_html(d):
     _SPEC_FIELDS=[('cpu','Процессор'),('gpu','Видеокарта'),('motherboard','Материнская плата'),
                   ('ram','Оперативная память'),('storage','Накопитель'),('psu','Блок питания'),
                   ('cooling','Охлаждение'),('case','Корпус')]
-    def spec_rows(specs):
+    def spec_rows(specs, descriptions):
         if isinstance(specs, dict):
-            return [(label, specs.get(key)) for key, label in _SPEC_FIELDS if specs.get(key)]
-        return [(x.get('label'), x.get('value')) for x in specs or [] if x.get('label') and x.get('value')]
-    specs='\n'.join(f'      <div><dt>{esc(l).rstrip(":")}:</dt><dd>{esc(v)}</dd></div>' for l, v in spec_rows(d.get('specs')))
+            descs=descriptions if isinstance(descriptions, dict) else {}
+            return [(label, specs.get(key), descs.get(key)) for key, label in _SPEC_FIELDS if specs.get(key)]
+        return [(x.get('label'), x.get('value'), x.get('description') or x.get('desc'))
+                for x in specs or [] if x.get('label') and x.get('value')]
+    def spec_desc(desc):
+        desc=txt(desc) if desc else ''
+        return f'<span class="spec-desc">{desc}</span>' if desc else ''
+    specs='\n'.join(
+        f'      <div><dt>{esc(l).rstrip(":")}:</dt><dd>{esc(v)}{spec_desc(desc)}</dd></div>'
+        for l, v, desc in spec_rows(d.get('specs'), d.get('spec_descriptions'))
+    )
     # Блок «О сборке»: описание и текст рядом с видео (на мобильном — друг под другом)
     lead=f'\n        <p class="section__lead">{txt(d["lead"])}</p>' if d.get('lead') else ''
     about=f'\n        <div class="seo-text"><p>{txt(d["about"])}</p></div>' if d.get('about') else ''
