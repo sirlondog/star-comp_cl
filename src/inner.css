@@ -234,8 +234,8 @@ html{overflow-x:clip}
 .section--about{padding-inline:0;padding-top:2.5rem}
 .about{gap:.875rem}
 .about .about__text{padding-inline:var(--gutter)}
-/* «Описание сборки» на мобильном — по центру, как текст под кнопкой «Связаться» */
-.about .section__lead{text-align:center;text-wrap:balance}
+/* «Описание сборки» на мобильном — влево, как обычный текст */
+.about .section__lead{text-align:left}
 .about .about__video .video{width:100%;max-width:none;border:0;border-radius:0;aspect-ratio:9/16}
 .about .about__video .video iframe{width:calc(100% + 16px);height:calc(100% + 16px);left:-8px;top:-8px}
 .product__note{width:auto;margin-inline:0;margin-top:20px}
@@ -246,8 +246,8 @@ html{overflow-x:clip}
 .spec--video-v .spec__cols{display:contents}
 .spec--video-v .spec__video{order:-1;margin-inline:calc(50% - 50vw);margin-bottom:2.75rem}
 /* порядок на мобильном: вертикальное видео → описание сборки → заголовок «Конфигурация»;
-   описание по центру, как у текста под кнопкой «Связаться» */
-.spec--video-v .spec__lead{margin:0 0 1.25rem;max-width:none;text-align:center;text-wrap:balance}
+   описание выравнивается по левому краю */
+.spec--video-v .spec__lead{margin:0 0 1.25rem;max-width:none;text-align:left}
 .spec--video-v .spec__video .video{position:relative;height:auto;width:100%;max-width:none;border:0;border-radius:0;aspect-ratio:9/16}
 .spec--video-v .spec__video .video iframe{width:calc(100% + 16px);height:calc(100% + 16px);left:-8px;top:-8px}
 /* заголовок «Конфигурация»: тот же размер и начертание, что у названия, заглавными */
