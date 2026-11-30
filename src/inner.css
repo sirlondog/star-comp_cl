@@ -69,7 +69,12 @@ html{overflow-x:clip}
 /* О сборке + видео: на мобильном текст, затем видео; на десктопе вертикальное видео справа */
 .about{display:grid;gap:1.75rem}
 .about__text{min-width:0}
-.about .section__lead{margin-top:0}
+/* описание сборки — на всю ширину контента, без ограничения в 46rem */
+.about .section__lead{margin-top:0;max-width:none;text-wrap:pretty}
+/* статья о сборке: отдельный блок после «Конфигурации» */
+.section--about-text{padding-block:1.25rem 1.875rem}
+.section--about-text .seo-text{margin-top:0}
+@media (min-width:64rem){.section--about-text{padding-block:1.875rem}}
 
 /* Конфигурация: плашки с обводкой — серая подпись сверху, значение крупнее под ней */
 .spec-grid{display:grid;gap:.75rem;margin-top:2.75rem}
@@ -82,6 +87,35 @@ html{overflow-x:clip}
 /* текст о сборке: после заголовка конфигурации, во всю ширину */
 .seo-text{margin-top:1.5rem}
 .seo-text p{color:var(--muted);font-size:var(--fs-m);line-height:1.5}
+/* статья с форматированием из админки (заголовки, списки, цитаты, фото, таблицы) */
+.seo-text--rich{color:var(--muted);font-size:var(--fs-m);line-height:1.6;overflow-wrap:anywhere}
+.seo-text--rich>:first-child{margin-top:0}
+.seo-text--rich>:last-child{margin-bottom:0}
+.seo-text--rich p,.seo-text--rich div{margin:0 0 .9em;color:inherit;font-size:inherit;line-height:inherit}
+.seo-text--rich h1,.seo-text--rich h2,.seo-text--rich h3,.seo-text--rich h4,.seo-text--rich h5,.seo-text--rich h6{margin:1.4em 0 .55em;color:var(--fg);font-weight:600;line-height:1.25;text-wrap:balance}
+.seo-text--rich h1{font-size:var(--fs-h)}
+.seo-text--rich h2{font-size:var(--fs-h3)}
+.seo-text--rich h3{font-size:var(--fs-l)}
+.seo-text--rich h4,.seo-text--rich h5,.seo-text--rich h6{font-size:var(--fs-m)}
+.seo-text--rich strong,.seo-text--rich b{color:var(--fg);font-weight:600}
+.seo-text--rich ul,.seo-text--rich ol{margin:.9em 0 1em;padding-left:1.35em}
+.seo-text--rich ul{list-style:disc}
+.seo-text--rich ol{list-style:decimal}
+.seo-text--rich li{margin:.3em 0;padding-left:.15em}
+.seo-text--rich blockquote{margin:1.25em 0;padding:.75em 1.1em;border-left:3px solid var(--cyan);background:#101014;color:var(--muted)}
+.seo-text--rich blockquote p:last-child{margin-bottom:0}
+.seo-text--rich a{color:var(--cyan);text-decoration:underline;text-underline-offset:.2em}
+.seo-text--rich picture{display:block;margin:1.5rem 0}
+.seo-text--rich img{display:block;width:auto;max-width:100%;height:auto;margin:1.5rem auto;border:1px solid var(--line);border-radius:.875rem;background:#0a0a0c}
+.seo-text--rich picture img{margin:0 auto}
+.seo-text--rich figcaption{margin-top:.6rem;color:var(--muted);font-size:var(--fs-m);line-height:1.4;text-align:center}
+.seo-text--rich table{display:block;max-width:100%;margin:1.5rem 0;border-collapse:collapse;overflow-x:auto;font-size:var(--fs-m);line-height:1.4}
+.seo-text--rich th,.seo-text--rich td{min-width:7rem;padding:.55rem .75rem;border:1px solid var(--line);text-align:left;vertical-align:top}
+.seo-text--rich th{color:var(--fg);background:#151517;font-weight:600}
+.seo-text--rich hr{margin:1.75rem 0;border:0;border-top:1px solid var(--line)}
+.seo-text--rich code{padding:.1em .35em;border-radius:.25rem;background:#151517;color:var(--fg);font-size:.92em}
+.seo-text--rich pre{margin:1.25em 0;padding:.9em 1.1em;border:1px solid var(--line);border-radius:.625rem;background:#101014;overflow-x:auto;line-height:1.5}
+.seo-text--rich pre code{padding:0;background:none}
 .flex-note{margin-top:.75rem;padding:1.25rem 1.25rem 1.375rem;border:1px solid var(--line);border-radius:.875rem;background:#0a0a0c}
 .flex-note p{font-size:var(--fs-m);line-height:1.45}
 .flex-note ul{display:grid;gap:.5rem 2rem;margin-top:.875rem}

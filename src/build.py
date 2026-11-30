@@ -80,7 +80,8 @@ _stk_cards=_STK.get('cards') or []
 # ---------- страницы сборок: по одной на каждый файл в content/builds/ ----------
 # Данные (название, цена, фото, видео, комплектующие) правятся в админке /admin или прямо в JSON.
 # Фото лежат в content/photos/ в исходном виде; нужные размеры AVIF/WebP сборщик нарезает сам в assets/.
-import json,glob,html
+import json,glob,html,hashlib
+from html.parser import HTMLParser
 
 # ---------- контроль дублей в «Базе железа» ----------
 # Владелец может случайно добавить модель, которая уже есть (Sveltia при этом
@@ -228,6 +229,201 @@ def og_image(src):
         ImageOps.fit(ImageOps.exif_transpose(Image.open(path)).convert('RGB'),(1200,630),Image.LANCZOS).save(out,quality=82,optimize=True,progressive=True)
     return rel
 def srcset(stem,ws,ext): return ', '.join(f'assets/{stem}-{w}.{ext} {w}w' for w in ws)
+
+# ---------- текст с форматированием («Текст о сборке») ----------
+# В админке это поле редактируется как HTML (admin/richtext.js). Сборщик
+# пропускает его через белый список тегов и свойств, чтобы в страницу не попал
+# чужой скрипт, а картинки из медиатеки автоматически нарезаются в assets/.
+# Старые значения — обычный текст с переносами — рендерятся как раньше.
+def inline_photo(src):
+    """Готовит фото из content/photos для статьи. Возвращает (база в assets, ширины, ширина, высота) или None.
+    В отличие от derive() не обрезает кадр: статья показывает фото целиком, как его загрузили."""
+    src=str(src or '').strip()
+    rel=src.lstrip('/').replace('\\','/')
+    path=os.path.join(ROOT,rel.replace('/',os.sep))
+    if not os.path.isfile(path): return None
+    try:
+        with Image.open(path) as im:
+            W,H=ImageOps.exif_transpose(im).size
+    except Exception:
+        return None
+    if not W or not H: return None
+    # Имя по содержимому файла: безопасно для любых имён из медиатеки и меняется,
+    # если владелец заменил фото. Папка article/ не пересекается с нарезкой галереи.
+    h=hashlib.md5()
+    with open(path,'rb') as fh:
+        for chunk in iter(lambda: fh.read(1048576),b''): h.update(chunk)
+    base='article/'+h.hexdigest()[:12]
+    ratio=W/H
+    ws=[w for w in (480,960,1600) if w<=W] or [W]
+    todo=[w for w in ws if not all(os.path.exists(_asset_path(base,f'-{w}.{e}')) for e in ('avif','webp'))]
+    for w in todo:
+        _enc(_encode_width,path,base,w,ratio)
+    big=ws[-1]
+    return base,ws,big,max(1,round(big*H/W))
+
+_RICH_TAGS={'p','br','strong','b','em','i','u','s','strike','del','code','pre',
+            'h1','h2','h3','h4','h5','h6','ul','ol','li','blockquote','a','img',
+            'figure','figcaption','table','thead','tbody','tfoot','tr','th','td',
+            'hr','div','span','sub','sup','small'}
+_RICH_VOID={'br','img','hr'}
+# теги, которые выбрасываются вместе с содержимым
+_RICH_DROP={'script','style','iframe','object','embed','form','input','button',
+            'textarea','select','option','svg','math','link','meta','base','template','noscript'}
+_RICH_ATTRS={'a':{'href','title'},'img':{'src','alt','title'},'*':{'style','title'},
+             'th':{'colspan','rowspan'},'td':{'colspan','rowspan'}}
+_RICH_STYLE={'font-size','color','background-color','text-align','font-weight',
+             'font-style','text-decoration'}
+
+def _rich_style(value):
+    """Оставляет только безопасные свойства оформления (размер, цвет, выравнивание)."""
+    out=[]
+    for decl in str(value or '').split(';'):
+        if ':' not in decl: continue
+        prop,val=decl.split(':',1)
+        prop=prop.strip().lower(); val=val.strip()
+        if prop not in _RICH_STYLE or not val: continue
+        if re.search(r'url\s*\(|expression|javascript\s*:|behavior\s*:|@import|[\\<>]',val,re.I): continue
+        if prop=='font-size':
+            if not re.fullmatch(r'[1-9]\d?(?:\.\d+)?(?:px|pt|em|rem|%)',val,re.I): continue
+        elif prop in ('color','background-color'):
+            if not re.fullmatch(r'#[0-9a-f]{3,8}|[a-z]{3,20}|rgba?\([\d\s.,%]+\)|hsla?\([\d\s.,%]+\)',val,re.I): continue
+        elif prop=='text-align':
+            val=val.lower()
+            if val not in ('left','right','center','justify'): continue
+        elif prop=='font-weight':
+            if not re.fullmatch(r'normal|bold|bolder|lighter|[1-9]00',val,re.I): continue
+        elif prop=='font-style':
+            if val.lower() not in ('normal','italic','oblique'): continue
+        elif prop=='text-decoration':
+            if not re.fullmatch(r'none|(?:underline|line-through|overline)(?:\s+(?:underline|line-through|overline))*',val,re.I): continue
+        out.append(f'{prop}:{val}')
+    return ';'.join(out)
+
+def _rich_url(url,kind):
+    """Разрешает http(s), почту, телефон и относительные адреса; запрещает javascript: и data:."""
+    u=str(url or '').strip()
+    if not u: return ''
+    m=re.match(r'^([^:/?#]+):',u)
+    if m:
+        # браузеры игнорируют пробелы и переводы строк внутри схемы (java\nscript:)
+        scheme=re.sub(r'\s+','',m.group(1)).lower()
+        if scheme in ('http','https'): return u
+        if kind=='link' and scheme in ('mailto','tel'): return u
+        return ''
+    if kind=='img' and not u.lower().startswith(('content/photos/','assets/','/content/photos/','/assets/')):
+        return ''
+    return u
+
+class _RichHTML(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts=[]; self.stack=[]; self.skip=0
+
+    def _img(self,attrs):
+        d={k.lower():(v or '') for k,v in attrs}
+        src=_rich_url(d.get('src'),'img')
+        if not src: return
+        alt=html.escape(d.get('alt',''),quote=True)
+        local=src.lstrip('/').replace('\\','/')
+        if local.lower().startswith('content/photos/'):
+            info=inline_photo(local)
+            if not info:
+                print('ВНИМАНИЕ: фото из текста о сборке не найдено:',local)
+                return
+            base,ws,w,h=info
+            big=next((x for x in ws if x>=960),ws[-1])
+            media='(min-width:64rem) 46rem, 100vw'
+            self.parts.append(
+                f'<picture><source type="image/avif" srcset="{srcset(base,ws,"avif")}" sizes="{media}">'
+                f'<img src="assets/{base}-{big}.webp" srcset="{srcset(base,ws,"webp")}" sizes="{media}"'
+                f' width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async"></picture>')
+        else:
+            self.parts.append(f'<img src="{html.escape(src,quote=True)}" alt="{alt}" loading="lazy" decoding="async">')
+
+    def _attrs(self,tag,attrs):
+        allowed=_RICH_ATTRS.get(tag,set())|_RICH_ATTRS['*']
+        out=[]; href=''
+        for k,v in attrs:
+            k=k.lower(); v=v or ''
+            if k.startswith('on') or k not in allowed: continue
+            if k=='style':
+                s=_rich_style(v)
+                if s: out.append(f' style="{html.escape(s,quote=True)}"')
+            elif k=='alt':
+                out.append(f' alt="{html.escape(v,quote=True)}"')
+            elif k=='title':
+                out.append(f' title="{html.escape(v,quote=True)}"')
+            elif k in ('colspan','rowspan'):
+                if re.fullmatch(r'[1-9]\d?',v): out.append(f' {k}="{v}"')
+            elif k=='href':
+                u=_rich_url(v,'link')
+                if u:
+                    href=u; out.append(f' href="{html.escape(u,quote=True)}"')
+        if tag=='a' and href:
+            if re.match(r'^https?:',href,re.I):
+                out.append(' target="_blank" rel="noopener noreferrer"')
+            else:
+                out.append(' rel="noopener"')
+        return ''.join(out)
+
+    def handle_starttag(self,tag,attrs):
+        tag=tag.lower()
+        if tag in _RICH_DROP:
+            self.skip+=1; return
+        if self.skip or tag not in _RICH_TAGS: return
+        if tag=='img':
+            self._img(attrs); return
+        if tag=='br':
+            self.parts.append('<br>'); return
+        if tag=='hr':
+            self.parts.append('<hr>'); return
+        self.parts.append(f'<{tag}{self._attrs(tag,attrs)}>')
+        self.stack.append(tag)
+
+    def handle_endtag(self,tag):
+        tag=tag.lower()
+        if tag in _RICH_DROP:
+            if self.skip: self.skip-=1
+            return
+        if self.skip or tag in _RICH_VOID or tag not in _RICH_TAGS: return
+        if tag in self.stack:
+            while self.stack:
+                t=self.stack.pop(); self.parts.append(f'</{t}>')
+                if t==tag: break
+
+    def handle_data(self,data):
+        if not self.skip:
+            self.parts.append(html.escape(data,quote=False))
+
+    def finish(self):
+        while self.stack:
+            self.parts.append(f'</{self.stack.pop()}>')
+        return ''.join(self.parts)
+
+def rich_text(x):
+    """HTML из админки → безопасный HTML. Старый обычный текст — как раньше, абзацем."""
+    raw=str(x or '')
+    if not raw.strip(): return ''
+    if not re.search(r'</?[a-zA-Z][^>]*>',raw):
+        return '<p>'+txt(raw)+'</p>'
+    try:
+        p=_RichHTML(); p.feed(raw); p.close(); out=p.finish()
+    except Exception as e:
+        print('ВНИМАНИЕ: не удалось разобрать текст о сборке:',e)
+        return '<p>'+txt(raw)+'</p>'
+    # пустые абзацы от редактора не должны создавать пустой блок на странице
+    plain=re.sub(r'<[^>]+>','',out).replace('&nbsp;',' ').replace('\u200b','').strip()
+    if not plain and not re.search(r'<(?:img|hr|table)\b',out): return ''
+    return out
+
+def about_html(x):
+    raw=str(x or '')
+    is_rich=bool(re.search(r'</?[a-zA-Z][^>]*>',raw))
+    body=rich_text(x)
+    if not body: return ''
+    rich=' seo-text--rich' if is_rich else ''
+    return f'\n        <div class="seo-text{rich}">{body}</div>'
 
 # ---------- контакты, соцсети и преимущества: из content/settings.json и perks.json ----------
 _soc=(S.get('socials') or {})
@@ -959,11 +1155,11 @@ def body_html(d):
         f'      <div><dt>{esc(l).rstrip(":")}:</dt><dd>{esc(v)}{spec_desc(desc)}</dd></div>'
         for l, v, desc in spec_rows(d.get('specs'), d.get('spec_descriptions'))
     )
-    # Блок «О сборке»: описание и текст рядом с видео (на мобильном — друг под другом)
+    # Блок «О сборке»: короткое описание и видео; статья о сборке идёт после «Конфигурации»
     lead=f'\n        <p class="section__lead">{txt(d["lead"])}</p>' if d.get('lead') else ''
-    about=f'\n        <div class="seo-text"><p>{txt(d["about"])}</p></div>' if d.get('about') else ''
+    about=about_html(d.get('about'))
     vid=video_html(d)
-    text=lead+about
+    text=lead
     # только вертикальное видео: на десктопе видео ставится вторым столбцом в блок «Конфигурация»
     vertical_only='video--vertical' in vid
     # страницы без видео и с горизонтальным видео — блок «Конфигурация» в две колонки
@@ -973,7 +1169,7 @@ def body_html(d):
     if vertical_only:
         # блок «О сборке» — только текст, без видео
         if text:
-            text_html=f'\n      <div class="about__text">{lead}{about}\n      </div>'
+            text_html=f'\n      <div class="about__text">{lead}\n      </div>'
             about_section=f'''  <section class="section section--about wrap" aria-label="О сборке">
     <div class="about">{text_html}
     </div>
@@ -999,7 +1195,7 @@ def body_html(d):
             has_v=' about--video-h' if vid else ''
             # без текста секция прижимается к первому экрану (галерее) без верхнего отступа
             flush='' if text else ' section--flush'
-            text_html=f'\n      <div class="about__text">{lead}{about}\n      </div>' if text else ''
+            text_html=f'\n      <div class="about__text">{lead}\n      </div>' if text else ''
             about_section=f'''  <section class="section section--about wrap{flush}" aria-label="О сборке">
     <div class="about{has_v}">{text_html}
 {vid}
@@ -1014,6 +1210,9 @@ def body_html(d):
     </dl>
 {flex_note}
   </section>'''
+    about_text_section=(f'''  <section class="section section--about-text wrap" aria-label="Текст о сборке">
+{about}
+  </section>''' if about else '')
     _p_price = d['price']
     _p_show_from = d.get('show_from') is not False
     # Price source of truth: card in "Блоки на главной" (stock/cards), fallback to build json.
@@ -1047,6 +1246,7 @@ def body_html(d):
   </section>
 {about_section}
 {spec_section}
+{about_text_section}
 {stock_section_html(d['slug'])}
 {GIFTS_SECTION}
 </main>"""
