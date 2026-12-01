@@ -401,6 +401,18 @@ class _RichHTML(HTMLParser):
             self.parts.append(f'</{self.stack.pop()}>')
         return ''.join(self.parts)
 
+def _shift_headings(out):
+    """Статья — самостоятельный раздел страницы, поэтому её верхние заголовки
+    должны быть H2. Если владелец вставил текст из Word с H3 (или глубже),
+    поднимаем все заголовки так, чтобы самый верхний стал H2 — вложенность
+    между ними сохраняется. Если H2 уже есть или глубже — не трогаем."""
+    levels=[int(x) for x in re.findall(r'<h([1-6])\b',out)]
+    if not levels: return out
+    mn=min(levels)
+    if mn<=2: return out
+    shift=mn-2
+    return re.sub(r'<(/?)h([1-6])\b',lambda m:f'<{m.group(1)}h{int(m.group(2))-shift}',out)
+
 def rich_text(x):
     """HTML из админки → безопасный HTML. Старый обычный текст — как раньше, абзацем."""
     raw=str(x or '')
@@ -415,7 +427,7 @@ def rich_text(x):
     # пустые абзацы от редактора не должны создавать пустой блок на странице
     plain=re.sub(r'<[^>]+>','',out).replace('&nbsp;',' ').replace('\u200b','').strip()
     if not plain and not re.search(r'<(?:img|hr|table)\b',out): return ''
-    return out
+    return _shift_headings(out)
 
 def about_html(x):
     raw=str(x or '')
