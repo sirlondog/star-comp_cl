@@ -241,6 +241,9 @@ html{overflow-x:clip}
 .product__cost{width:auto;margin-inline:0;align-items:center;margin-top:5px}
 /* зазор галерея/инфо → «О сборке»: 40px на мобильном (низ продукта 0 + верх блока 40px) */
 .section--about{padding-inline:0;padding-top:2.5rem}
+/* конец статьи → «Ответы на вопросы»: суммарно 40px (по 20px с каждой стороны) */
+.section--about-text{padding-bottom:1.25rem}
+.section--faq{padding-top:1.25rem}
 .about{gap:.875rem}
 .about .about__text{padding-inline:var(--gutter)}
 /* «Описание сборки» на мобильном — влево, как обычный текст */
