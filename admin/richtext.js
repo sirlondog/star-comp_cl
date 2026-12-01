@@ -86,23 +86,29 @@
       '.rt-select,.rt-color{height:30px;border:1px solid rgba(255,255,255,.18);border-radius:6px;background:#0d0d0f;color:#e6e6e8;font:500 12px system-ui,-apple-system,Segoe UI,sans-serif}',
       '.rt-select{padding:0 6px}',
       '.rt-color{width:34px;padding:2px}',
-      '.rt-editor{min-height:260px;max-height:70vh;overflow:auto;padding:16px 18px;border:1px solid rgba(255,255,255,.18);border-radius:0 0 9px 9px;background:#0c0c0e;color:#e8e8ea;font:400 16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;outline:none}',
+      /* Оформление в редакторе = оформление статьи на сайте (.seo-text--rich в src/inner.css):
+         базовый текст 16px/1.6 серый, H2 24px, H3 18px, вес 600 — чтобы набранный текст
+         без ручных настроек выглядел на любой странице сборки одинаково */
+      '.rt-editor{min-height:260px;max-height:70vh;overflow:auto;padding:16px 18px;border:1px solid rgba(255,255,255,.18);border-radius:0 0 9px 9px;background:#0c0c0e;color:#808080;font:400 16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;outline:none}',
       '.rt-editor:focus{border-color:#00d9ff;box-shadow:0 0 0 1px #00d9ff inset}',
       '.rt-editor:empty:before{content:"Начните печатать…";color:#777}',
-      '.rt-editor p{margin:0 0 .9em}',
-      '.rt-editor h2{font-size:1.55em;line-height:1.25;margin:1.2em 0 .55em}',
-      '.rt-editor h3{font-size:1.28em;line-height:1.3;margin:1.1em 0 .5em}',
-      '.rt-editor h4{font-size:1.1em;line-height:1.35;margin:1em 0 .45em}',
-      '.rt-editor strong,.rt-editor b{font-weight:700}',
-      '.rt-editor ul,.rt-editor ol{margin:.8em 0;padding-left:1.5em}',
-      '.rt-editor li{margin:.25em 0}',
-      '.rt-editor blockquote{margin:1em 0;padding:.6em 1em;border-left:3px solid #00d9ff;background:#101014;color:#c7c7cc}',
-      '.rt-editor a{color:#00d9ff;text-decoration:underline}',
-      '.rt-editor img{max-width:100%;height:auto;margin:12px 0;border:1px solid rgba(255,255,255,.14);border-radius:8px}',
-      '.rt-editor table{width:100%;border-collapse:collapse;margin:12px 0}',
-      '.rt-editor th,.rt-editor td{border:1px solid rgba(255,255,255,.2);padding:6px 8px;text-align:left;vertical-align:top}',
-      '.rt-editor th{background:#151517;color:#fff}',
-      '.rt-editor hr{border:0;border-top:1px solid rgba(255,255,255,.2);margin:16px 0}',
+      '.rt-editor p,.rt-editor div{margin:0 0 .9em;color:inherit;font-size:inherit;line-height:inherit}',
+      '.rt-editor h2{font-size:24px;font-weight:600;line-height:1.25;color:#f2f2f7;margin:1.4em 0 .55em}',
+      '.rt-editor h3{font-size:18px;font-weight:600;line-height:1.25;color:#f2f2f7;margin:1.4em 0 .55em}',
+      '.rt-editor h4,.rt-editor h5,.rt-editor h6{font-size:16px;font-weight:600;line-height:1.35;color:#f2f2f7;margin:1em 0 .45em}',
+      '.rt-editor strong,.rt-editor b{font-weight:600;color:#f2f2f7}',
+      '.rt-editor ul,.rt-editor ol{margin:.9em 0 1em;padding-left:1.35em}',
+      '.rt-editor ul{list-style:disc}',
+      '.rt-editor ol{list-style:decimal}',
+      '.rt-editor li{margin:.3em 0;padding-left:.15em}',
+      '.rt-editor blockquote{margin:1.25em 0;padding:.75em 1.1em;border-left:3px solid #00d9ff;background:#101014;color:#808080}',
+      '.rt-editor a{color:#00d9ff;text-decoration:underline;text-underline-offset:.2em}',
+      '.rt-editor img{display:block;max-width:100%;height:auto;margin:1.5rem auto;border:1px solid rgba(242,242,247,.1);border-radius:.875rem;background:#0a0a0c}',
+      '.rt-editor table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:16px;line-height:1.4}',
+      '.rt-editor th,.rt-editor td{border:1px solid rgba(242,242,247,.1);padding:.55rem .75rem;text-align:left;vertical-align:top}',
+      '.rt-editor th{background:#151517;color:#f2f2f7;font-weight:600}',
+      '.rt-editor hr{border:0;border-top:1px solid rgba(242,242,247,.1);margin:1.75rem 0}',
+      '.rt-editor code{padding:.1em .35em;border-radius:.25rem;background:#151517;color:#f2f2f7;font-size:.92em}',
       '.rt-hint{margin:0;font-size:12px;line-height:1.45;opacity:.7}',
     ].join('\n');
     document.head.appendChild(style);
@@ -119,7 +125,7 @@
     var sizeState = useState('');
     var size = sizeState[0];
     var setSize = sizeState[1];
-    var colorState = useState('#e8e8ea');
+    var colorState = useState('#808080');
     var color = colorState[0];
     var setColor = colorState[1];
 
@@ -445,7 +451,7 @@
           onFocus=${saveRange}
         ></div>
         <p className="rt-hint">
-          Выделите текст и нажмите кнопку. Размер шрифта меняется через список слева. Фото загружается в медиатеку и потом автоматически оптимизируется при сборке сайта.
+          Обычный текст уже оформлен как на сайте: 16px, заголовки H2/H3, серый цвет — так статья будет выглядеть одинаково на любой сборке. Выделяйте текст и жмите кнопки только там, где нужен особый акцент. Фото — кнопка «Фото», оно загрузится в медиатеку и оптимизируется при сборке.
         </p>
       </div>
     `;
