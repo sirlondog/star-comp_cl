@@ -1,0 +1,65 @@
+{
+  "name": "SOLAR S2",
+  "subtitle": "игровой компьютер на процессоре AMD RYZEN 5 5500 с видеокартой AMD RADEON RX 7600 8GB",
+  "slug": "igrovoj-kompyuter-solar-s2-15865-na-processore-amd-ryzen-5-5500-s-videokartoj-amd-radeon-rx-7600-8gb",
+  "price": 103700,
+  "note": "Собран, настроен и протестирован. Можно изменить или дополнить конфигурацию. Забирайте сегодня или закажите доставку с подключением.",
+  "photos": [
+    {
+      "image": "/content/photos/15865_solar_s2/15865_solar_s2_1.webp",
+      "alt": "Общий вид компьютера"
+    },
+    {
+      "image": "/content/photos/15865_solar_s2/15865_solar_s2_5.webp",
+      "alt": "Система охлаждения компьютера DEEPCOOL AG400"
+    },
+    {
+      "image": "/content/photos/15865_solar_s2/15865_solar_s2_4.webp",
+      "alt": "Оперативная память NETAC SHADOW III 16GB DDR4"
+    },
+    {
+      "image": "/content/photos/15865_solar_s2/15865_solar_s2_6.webp",
+      "alt": "Видеокарта AMD RADEON RX 7600 8GB GIGABYTE GAMING"
+    },
+    {
+      "image": "/content/photos/15865_solar_s2/15865_solar_s2_3.webp",
+      "alt": "Корпусные вентиляторы"
+    },
+    {
+      "image": "/content/photos/15865_solar_s2/15865_solar_s2_2.webp",
+      "alt": "Видеокарта AMD RADEON RX 7600 8GB GIGABYTE GAMING"
+    },
+    {
+      "image": "/content/photos/15865_solar_s2/15865_solar_s2_8.webp",
+      "alt": "Логотип корпуса THERMALRIGHT M10"
+    },
+    {
+      "image": "/content/photos/15865_solar_s2/15865_solar_s2_7.webp",
+      "alt": "Логотип видеокарты AMD RADEON RX 7600 8GB GIGABYTE GAMING"
+    }
+  ],
+  "video": null,
+  "lead": "",
+  "specs": {
+    "cpu": "AMD RYZEN 5 5500",
+    "cpu_desc": "",
+    "gpu": "AMD RADEON RX 7600 8GB GIGABYTE GAMING",
+    "gpu_desc": "",
+    "motherboard": "A520M PRO MSI",
+    "motherboard_desc": "",
+    "ram": "16GB DDR4 NETAC SHADOW III",
+    "ram_desc": "",
+    "storage": "SSD M.2 250GB NETAC NV3000",
+    "storage_desc": "",
+    "psu": "DEEPCOOL PF750D V2 80+ SILVER",
+    "psu_desc": "",
+    "cooling": "DEEPCOOL AG400",
+    "cooling_desc": "",
+    "case": "THERMALRIGHT M10",
+    "case_desc": ""
+  },
+  "about": "",
+  "faq": [],
+  "seo": null,
+  "show_from": true
+}
