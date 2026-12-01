@@ -256,7 +256,7 @@ html{overflow-x:clip}
 .spec--video-v .spec__video{order:-1;margin-inline:calc(50% - 50vw);margin-bottom:2.75rem}
 /* порядок на мобильном: вертикальное видео → описание сборки → заголовок «Конфигурация»;
    описание выравнивается по левому краю */
-.spec--video-v .spec__lead{margin:0 0 1.25rem;max-width:none;text-align:left;text-wrap:pretty}
+.spec--video-v .spec__lead{margin:0 0 2.5rem;max-width:none;text-align:left;text-wrap:pretty}
 .spec--video-v .spec__video .video{position:relative;height:auto;width:100%;max-width:none;border:0;border-radius:0;aspect-ratio:9/16}
 .spec--video-v .spec__video .video iframe{width:calc(100% + 16px);height:calc(100% + 16px);left:-8px;top:-8px}
 /* заголовок «Конфигурация»: тот же размер и начертание, что у названия, заглавными */
