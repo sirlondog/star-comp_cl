@@ -38,7 +38,10 @@
       "alt": "Логотип видеокарты AMD RADEON RX 7600 8GB GIGABYTE GAMING"
     }
   ],
-  "video": null,
+  "video": {
+    "horizontal": "https://kinescope.io/mACLTApGgFDyqLbux6UJix",
+    "vertical": ""
+  },
   "lead": "",
   "specs": {
     "cpu": "AMD RYZEN 5 5500",
