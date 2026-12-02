@@ -78,11 +78,11 @@ html{overflow-x:clip}
 /* ответы на вопросы: раскрывающиеся блоки по клику (родные <details>/<summary>) */
 .faq{display:grid;gap:.75rem;margin-top:2.75rem}
 .faq__item{border:1px solid var(--line);border-radius:.875rem;background:#0a0a0c;overflow:hidden}
-.faq__item summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem 1.1rem;cursor:pointer;color:var(--fg);font-weight:600;font-size:var(--fs-m);line-height:1.35;list-style:none}
+.faq__item summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem 1.1rem;cursor:pointer;color:var(--fg);font-weight:600;font-size:18px;line-height:1.35;list-style:none}
 .faq__item summary::-webkit-details-marker{display:none}
 .faq__item summary::after{content:"";flex:none;width:9px;height:9px;margin-right:2px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s}
 .faq__item[open] summary::after{transform:rotate(-135deg)}
-.faq__answer{padding:0 1.1rem 1rem;color:var(--muted);font-size:var(--fs-m);line-height:1.5}
+.faq__answer{padding:0 1.1rem 1rem;color:var(--muted);font-size:18px;line-height:1.5}
 .section--faq{padding-block:1.875rem}
 
 /* Конфигурация: плашки с обводкой — серая подпись сверху, значение крупнее под ней */
