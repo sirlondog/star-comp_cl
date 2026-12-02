@@ -104,7 +104,7 @@ html{overflow-x:clip}
 .seo-text{margin-top:1.5rem}
 .seo-text p{color:var(--muted);font-size:var(--fs-m);line-height:1.5}
 /* статья с форматированием из админки (заголовки, списки, цитаты, фото, таблицы) */
-.seo-text--rich{color:var(--muted);font-size:var(--fs-m);line-height:1.6;overflow-wrap:anywhere}
+.seo-text--rich{color:var(--muted);font-size:1.125rem;line-height:1.6;overflow-wrap:anywhere}
 .seo-text--rich>:first-child{margin-top:0}
 .seo-text--rich>:last-child{margin-bottom:0}
 .seo-text--rich p,.seo-text--rich div{margin:0 0 .9em;color:inherit;font-size:inherit;line-height:inherit}

@@ -87,9 +87,9 @@
       '.rt-select{padding:0 6px}',
       '.rt-color{width:34px;padding:2px}',
       /* Оформление в редакторе = оформление статьи на сайте (.seo-text--rich в src/inner.css):
-         базовый текст 16px/1.6 серый, H2 24px, H3 18px, вес 600 — чтобы набранный текст
+         базовый текст 18px/1.6 серый, H2 24px, H3 18px, вес 600 — чтобы набранный текст
          без ручных настроек выглядел на любой странице сборки одинаково */
-      '.rt-editor{min-height:260px;max-height:70vh;overflow:auto;padding:16px 18px;border:1px solid rgba(255,255,255,.18);border-radius:0 0 9px 9px;background:#0c0c0e;color:#808080;font:400 16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;outline:none}',
+      '.rt-editor{min-height:260px;max-height:70vh;overflow:auto;padding:16px 18px;border:1px solid rgba(255,255,255,.18);border-radius:0 0 9px 9px;background:#0c0c0e;color:#808080;font:400 18px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;outline:none}',
       '.rt-editor:focus{border-color:#00d9ff;box-shadow:0 0 0 1px #00d9ff inset}',
       '.rt-editor:empty:before{content:"Начните печатать…";color:#777}',
       '.rt-editor p,.rt-editor div{margin:0 0 .9em;color:inherit;font-size:inherit;line-height:inherit}',
@@ -451,7 +451,7 @@
           onFocus=${saveRange}
         ></div>
         <p className="rt-hint">
-          Обычный текст уже оформлен как на сайте: 16px, заголовки H2/H3, серый цвет — так статья будет выглядеть одинаково на любой сборке. Выделяйте текст и жмите кнопки только там, где нужен особый акцент. Фото — кнопка «Фото», оно загрузится в медиатеку и оптимизируется при сборке.
+          Обычный текст уже оформлен как на сайте: 18px, заголовки H2/H3, серый цвет — так статья будет выглядеть одинаково на любой сборке. Выделяйте текст и жмите кнопки только там, где нужен особый акцент. Фото — кнопка «Фото», оно загрузится в медиатеку и оптимизируется при сборке.
         </p>
       </div>
     `;
