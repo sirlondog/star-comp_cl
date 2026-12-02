@@ -75,14 +75,21 @@ html{overflow-x:clip}
 .section--about-text{padding-block:1.25rem 1.875rem}
 .section--about-text .seo-text{margin-top:0}
 @media (min-width:64rem){.section--about-text{padding-block:1.875rem}}
-/* ответы на вопросы: раскрывающиеся блоки по клику (родные <details>/<summary>) */
-.faq{display:grid;gap:.75rem;margin-top:2.75rem}
-.faq__item{border:1px solid var(--line);border-radius:.875rem;background:#0a0a0c;overflow:hidden}
-.faq__item summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem 1.1rem;cursor:pointer;color:var(--fg);font-weight:600;font-size:18px;line-height:1.35;list-style:none}
-.faq__item summary::-webkit-details-marker{display:none}
-.faq__item summary::after{content:"";flex:none;width:9px;height:9px;margin-right:2px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s}
-.faq__item[open] summary::after{transform:rotate(-135deg)}
-.faq__answer{padding:0 1.1rem 1rem;color:var(--muted);font-size:18px;line-height:1.5}
+/* ответы на вопросы: оформление как на главной — линии-разделители и кнопка «+».
+   Размер шрифта оставлен 18 px по просьбе владельца, поменялся только вид. */
+.faq{margin-top:2.75rem}
+.faq__list{margin-top:0}
+.faq__item{border-bottom:1px solid var(--line)}
+.faq__item:first-child{border-top:1px solid var(--line)}
+.faq__q{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;padding:1.25rem 0;border:0;background:none;color:var(--fg);font:600 18px/1.35 var(--font);text-align:left;cursor:pointer}
+.faq__plus{position:relative;flex:none;width:1.75rem;height:1.75rem;border:1px solid var(--line);border-radius:50%;transition:border-color .2s,background-color .2s}
+.faq__plus::before,.faq__plus::after{content:"";position:absolute;left:50%;top:50%;width:.6875rem;height:1px;background:var(--cyan);transform:translate(-50%,-50%)}
+.faq__plus::after{width:1px;height:.6875rem;transition:transform .25s,opacity .25s}
+.faq__item.is-open .faq__plus{border-color:rgba(0,217,255,.35);background:rgba(0,217,255,.08)}
+.faq__item.is-open .faq__plus::after{transform:translate(-50%,-50%) rotate(90deg);opacity:0}
+.faq__a{max-height:0;overflow:hidden;opacity:0;transition:max-height .3s ease,opacity .25s ease}
+.faq__item.is-open .faq__a{max-height:20rem;opacity:1}
+.faq__a p{padding-bottom:1.25rem;color:var(--muted);font-size:18px;line-height:1.5}
 .section--faq{padding-block:1.875rem}
 
 /* Конфигурация: плашки с обводкой — серая подпись сверху, значение крупнее под ней */

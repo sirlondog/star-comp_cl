@@ -438,27 +438,29 @@ def about_html(x):
     return f'\n        <div class="seo-text{rich}">{body}</div>'
 
 def faq_html(x):
-    """«Ответы на вопросы» из админки: список {question, answer}.
-    На странице каждый вопрос — раскрывающийся блок <details> по клику."""
+    # «Ответы на вопросы» из админки: список {question, answer}.
+    # Оформление как на главной — линии-разделители и кнопка «+»; раскрывает inner.js.
     items=[]
     for it in (x or []):
         if not isinstance(it,dict): continue
         q=txt(it.get('question'))
-        a=txt(it.get('answer')).replace('\n','<br>')
+        a=_faq_answer_html(it.get('answer'))
         if q and a: items.append((q,a))
     if not items: return ''
     rows='\n'.join(
-        f'''    <details class="faq__item">
-      <summary>{q}</summary>
-      <div class="faq__answer">{a}</div>
-    </details>'''
+        f'''    <div class="faq__item">
+       <button class="faq__q" type="button" aria-expanded="false">{q}<span class="faq__plus" aria-hidden="true"></span></button>
+       <div class="faq__a">{a}</div>
+     </div>'''
         for q,a in items)
     return f'''  <section class="section section--faq wrap" aria-labelledby="faq-title">
-    <h2 class="section__title" id="faq-title">Ответы на вопросы</h2>
-    <div class="faq">
+     <h2 class="section__title" id="faq-title">Ответы на вопросы</h2>
+     <div class="faq">
+       <div class="faq__list">
 {rows}
-    </div>
-  </section>'''
+       </div>
+     </div>
+   </section>'''
 
 # ---------- контакты, соцсети и преимущества: из content/settings.json и perks.json ----------
 _soc=(S.get('socials') or {})
