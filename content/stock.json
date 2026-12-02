@@ -29,9 +29,9 @@
       "name": "SOLAR S1",
       "image": {
         "path": "/content/photos/solar-s1/solar-s1-1.webp",
-        "x": 53,
-        "y": 71,
-        "zoom": 1
+        "x": 48,
+        "y": 66,
+        "zoom": 1.2
       },
       "alt": "Компьютер в корпусе аквариум с желтой подсветкой",
       "specs": {
@@ -95,9 +95,9 @@
       "name": "TITAN R3",
       "image": {
         "path": "/content/photos/titan-r3/titan-r3_1.webp",
-        "x": 50,
-        "y": 50,
-        "zoom": 1
+        "x": 49,
+        "y": 66,
+        "zoom": 1.2
       },
       "alt": "Компьютер в корпусе аквариум с синей подсветкой",
       "specs": {
@@ -117,8 +117,9 @@
       "name": "CRYO M1",
       "image": {
         "path": "/content/photos/06.11.2026_15805_cryo_m1/06_11_2026_15805_cryo_m1_1.webp",
-        "x": 48,
-        "y": 76
+        "x": 49,
+        "y": 82,
+        "zoom": 1.2
       },
       "alt": "Игровой компьютер в корпусе аквариум с синей подсветкой",
       "specs": {
@@ -138,8 +139,9 @@
       "name": "PHANTOM F1",
       "image": {
         "path": "/content/photos/15820_phantom_f1/15820_phantom_f1_1.webp",
-        "x": 52,
-        "y": 78
+        "x": 49,
+        "y": 60,
+        "zoom": 1.2
       },
       "alt": "Компьютер в корпусе аквариум с зеленой подсветкой",
       "specs": {
@@ -161,7 +163,7 @@
         "path": "/content/photos/mars-x9/mars-x9_1.webp",
         "x": 51,
         "y": 66,
-        "zoom": 1
+        "zoom": 1.1
       },
       "alt": "Компьютер в корпусе аквариум с красной подсветкой",
       "specs": {
