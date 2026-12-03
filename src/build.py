@@ -1296,6 +1296,8 @@ header_i=fill(header)
 menu_i=fill(menu)
 # файлы стилей/скриптов для внутренних страниц пишем заранее (см. блок в конце сборки)
 _inner_js_full=_inner_js+_menu_js_part()
+# артикулы уже занятых sku (для контроля уникальности микроразметки)
+_SKU_SEEN={}
 
 def page_html(d):
     slug=d['slug'].strip().strip('/')
@@ -1313,7 +1315,15 @@ def page_html(d):
     # состояние «новое»; сборка выполнена — такой же компьютер собирается под заказ (PreOrder)
     _sub=(d.get('subtitle') or '').strip()
     _full=(_sub[:1].upper()+_sub[1:]+' '+name) if _sub else name
-    _sku=re.sub(r'\D','',name) or slug
+    # Артикул: номер сборки из названия (№15826 → 15826), иначе модель из названия
+    # (VERCEL V1 → VERCEL-V1). «1», «2» и т.п. из конца названия не годятся —
+    # у разных товаров получается одинаковый артикул.
+    _m=re.search(r'\d{4,}',name)
+    _sku=_m.group(0) if _m else re.sub(r'\s+','-',name.replace('№','').strip().upper()) or slug
+    if _sku in _SKU_SEEN and _SKU_SEEN[_sku]!=slug:
+        print(f'ВНИМАНИЕ: артикул {_sku!r} уже у страницы {_SKU_SEEN[_sku]!r} — у {slug!r} заменяю на адрес')
+        _sku=slug
+    _SKU_SEEN[_sku]=slug
     ld={"@context":"https://schema.org","@type":"Product","name":_full,"description":(d.get('lead') or d.get('subtitle') or name),"image":f"https://star-comp.ru/{og}","sku":_sku,"itemCondition":"https://schema.org/NewCondition","brand":{"@type":"Brand","name":"STAR-COMP"},"offers":{"@type":"Offer","url":url,"price":str(int(d['price'])),"priceCurrency":"RUB","availability":"https://schema.org/PreOrder"}}
     return f"""<!doctype html>
 <html lang="ru">
