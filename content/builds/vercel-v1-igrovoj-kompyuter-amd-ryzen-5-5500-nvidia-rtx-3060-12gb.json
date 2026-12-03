@@ -26,7 +26,10 @@
       "alt": "Корпусные вентиляторы"
     }
   ],
-  "video": null,
+  "video": {
+    "horizontal": "https://kinescope.io/8yuEr4q4ZitRVc2Bwfgt1E",
+    "vertical": ""
+  },
   "lead": "",
   "specs": {
     "cpu": "AMD RYZEN 5 5500",
