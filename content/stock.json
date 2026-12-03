@@ -114,6 +114,28 @@
       "old_price": null
     },
     {
+      "name": "VERCEL V1",
+      "image": {
+        "path": "/content/photos/vercel-v1/vercel-v1_1.webp",
+        "x": 51,
+        "y": 60,
+        "zoom": 1.2
+      },
+      "alt": "Компьютер в корпусе аквариум с синей подсветкой",
+      "specs": {
+        "cpu": "AMD RYZEN 5 5500",
+        "gpu": "NVIDIA RTX 3060 12GB"
+      },
+      "price_from": 114600,
+      "show_from": false,
+      "page": "vercel-v1-igrovoj-kompyuter-amd-ryzen-5-5500-nvidia-rtx-3060-12gb",
+      "extra": false,
+      "discount_enabled": false,
+      "discount_percent": null,
+      "discount_until": "01.12.2026",
+      "old_price": null
+    },
+    {
       "name": "CRYO M1",
       "image": {
         "path": "/content/photos/06.11.2026_15805_cryo_m1/06_11_2026_15805_cryo_m1_1.webp",
