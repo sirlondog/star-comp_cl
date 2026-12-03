@@ -3,7 +3,6 @@
   "subtitle": "игровой компьютер на процессоре AMD RYZEN 5 5500X3D с видеокартой NVIDIA RTX 5060 Ti 16GB",
   "slug": "sborka-13434-amd-ryzen-5-5500x3d-rtx-5060-ti-16gb",
   "price": 119000,
-  "show_from": true,
   "note": "Это реальная сборка, выполненная нашей командой. Можем повторить дизайн или подобрать другую конфигурацию, стоимость указана на момент заказа компьютера.",
   "photos": [
     {
@@ -36,20 +35,30 @@
     "vertical": ""
   },
   "lead": "",
-  "about": "",
   "specs": {
     "cpu": "AMD RYZEN 5 5500X3D",
+    "cpu_desc": "",
     "gpu": "NVIDIA RTX 5060 Ti 16GB GIGABYTE AORUS",
-    "motherboard": "MSI B550M PRO-VDH",
+    "gpu_desc": "",
+    "motherboard": "MSI MPG B550 GAMING PLUS",
+    "motherboard_desc": "",
     "ram": "32GB DDR4 KINGSTON FURY RGB",
+    "ram_desc": "",
     "storage": "SSD M.2 1000GB KINGSTON NV3",
+    "storage_desc": "",
     "psu": "DEEPCOOL PF750D V2 80+ SILVER",
+    "psu_desc": "",
     "cooling": "DEEPCOOL AK500 DIGITAL",
-    "case": "ZALMAN P40 PRIZM"
+    "cooling_desc": "",
+    "case": "ZALMAN P40 PRIZM",
+    "case_desc": ""
   },
+  "about": "",
+  "faq": [],
   "seo": {
     "title": "",
     "description": "Игровой компьютер №13434: AMD Ryzen 5 5500X3D, NVIDIA RTX 5060 Ti 16GB — 119 000 ₽. гарантия до 5 лет. Оплата после проверки.",
     "keywords": "игровой компьютер Ryzen 5 5500X3D, игровой ПК RTX 5060 Ti 16GB, компьютер 5500X3D RTX 5060 Ti, игровой компьютер за 120 тысяч"
-  }
+  },
+  "show_from": true
 }
