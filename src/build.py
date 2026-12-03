@@ -944,7 +944,7 @@ def seo_clone(slug,title,desc,h1,keywords=''):
     _SEO_SLUGS.append(slug)
     kw=esc((keywords or '').strip())
     kw_tag=f'\n<meta name="keywords" content="{kw}">' if kw else ''
-    return full.replace(
+    html=full.replace(
         f'<title>{_HOME_TITLE}</title>',
         f'<title>{title}</title>').replace(
         f'<meta name="description" content="{_HOME_DESC}">',
@@ -961,6 +961,12 @@ def seo_clone(slug,title,desc,h1,keywords=''):
         f'<meta property="og:description" content="{desc}">').replace(
         '<h1>'+_title_html()+'</h1>',
         f'<h1>{h1}</h1>')
+    # Блок «Подарки всем клиентам» показываем только на главной — с SEO-клонов снимаем
+    i=html.find('id="gift"')
+    if i!=-1:
+        s=html.rfind('<section',0,i); e=html.find('</section>',i)+len('</section>')
+        html=html[:s]+html[e:]
+    return html
 
 def write_seo_clone(slug,title,desc,h1,keywords=''):
     html=seo_clone(slug,title,desc,h1,keywords)
@@ -1285,7 +1291,6 @@ def body_html(d):
 {about_text_section}
 {faq_section}
 {stock_section_html(d['slug'])}
-{GIFTS_SECTION}
 </main>"""
 
 src=open('page.body.html',encoding='utf-8').read()
