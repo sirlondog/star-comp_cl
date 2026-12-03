@@ -1227,8 +1227,9 @@ def body_html(d):
     else:
         if text or vid:
             has_v=' about--video-h' if vid else ''
-            # без текста секция прижимается к первому экрану (галерее) без верхнего отступа
-            flush='' if text else ' section--flush'
+            # видео стоит первым и прижато к галерее без верхнего отступа (как titan-r1);
+            # без видео секция начинается с текста — с обычным отступом
+            flush=' section--flush' if vid else ''
             text_html=f'\n      <div class="about__text">{lead}\n      </div>' if text else ''
             about_section=f'''  <section class="section section--about wrap{flush}" aria-label="О сборке">
     <div class="about{has_v}">{text_html}
