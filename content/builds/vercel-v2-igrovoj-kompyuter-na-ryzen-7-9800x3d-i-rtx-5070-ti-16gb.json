@@ -1,0 +1,56 @@
+{
+  "name": "VERCEL V2",
+  "subtitle": "игровой компьютер на Ryzen 7 9800X3D и RTX 5070 16GB",
+  "slug": "vercel-v2-igrovoj-kompyuter-na-ryzen-7-9800x3d-i-rtx-5070-ti-16gb",
+  "price": 350600,
+  "note": "Собран, настроен и протестирован. Можно изменить или дополнить конфигурацию. Забирайте сегодня или закажите доставку с подключением.",
+  "photos": [
+    {
+      "image": "/content/photos/vercel-v1/vercel-v1_1.webp",
+      "alt": "Общий вид компьютера"
+    },
+    {
+      "image": "/content/photos/vercel-v1/vercel-v1_5.webp",
+      "alt": "Система охлаждения компьютера"
+    },
+    {
+      "image": "/content/photos/vercel-v1/vercel-v1_3.webp",
+      "alt": "Оперативная память"
+    },
+    {
+      "image": "/content/photos/vercel-v1/vercel-v1_4.webp",
+      "alt": "Видеокарта"
+    },
+    {
+      "image": "/content/photos/vercel-v1/vercel-v1_2.webp",
+      "alt": "Корпусные вентиляторы"
+    }
+  ],
+  "video": {
+    "horizontal": "https://kinescope.io/8yuEr4q4ZitRVc2Bwfgt1E",
+    "vertical": "https://kinescope.io/x1x96w17bYCHx3DFY2nFQL"
+  },
+  "lead": "",
+  "specs": {
+    "cpu": "AMD RYZEN 7 7800X3D",
+    "cpu_desc": "",
+    "gpu": "NVIDIA RTX 5070 Ti 16GB GIGABYTE WIINDFORCE",
+    "gpu_desc": "",
+    "motherboard": "B850M-P MSI PRO WIFI",
+    "motherboard_desc": "",
+    "ram": "32GB DDR5 KINGSTON FURY RGB",
+    "ram_desc": "",
+    "storage": "SSD M.2 1000GB WD GREEN",
+    "storage_desc": "",
+    "psu": "DEEPCOOL PQ850G 850W 80+ GOLD",
+    "psu_desc": "",
+    "cooling": "DEEPCOOL LE360 V2",
+    "cooling_desc": "",
+    "case": "OCYPUS GAMMA C52",
+    "case_desc": "Компактный аквариум с подсветкой, которую можно настроить или выключить"
+  },
+  "about": "",
+  "faq": [],
+  "seo": null,
+  "show_from": true
+}
