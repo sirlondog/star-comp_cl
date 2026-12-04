@@ -23,28 +23,6 @@
       "old_price": null
     },
     {
-      "name": "VERCEL V2",
-      "image": {
-        "path": "/content/photos/15846-vercel-v2/15846-vercel-v2_1.webp",
-        "x": 49,
-        "y": 70,
-        "zoom": 1.1
-      },
-      "alt": "Компьютер в корпусе аквариум с розовой подсветкой",
-      "specs": {
-        "cpu": "AMD RYZEN 7 9800X3D",
-        "gpu": "NVIDIA RTX 5070 Ti 16GB"
-      },
-      "price_from": 350000,
-      "show_from": true,
-      "page": "vercel-v2-igrovoj-kompyuter-na-ryzen-7-9800x3d-i-rtx-5070-ti-16gb",
-      "extra": false,
-      "discount_enabled": false,
-      "discount_percent": null,
-      "discount_until": "01.12.2026",
-      "old_price": null
-    },
-    {
       "name": "GOLDEN V1",
       "image": {
         "path": "/content/photos/15819_golden_v1/15819_golden_v1_1.webp",
@@ -178,6 +156,28 @@
       "discount_until": "01.12.2026",
       "old_price": null,
       "tag": ""
+    },
+    {
+      "name": "VERCEL V2",
+      "image": {
+        "path": "/content/photos/15846-vercel-v2/15846-vercel-v2_1.webp",
+        "x": 49,
+        "y": 70,
+        "zoom": 1.1
+      },
+      "alt": "Компьютер в корпусе аквариум с розовой подсветкой",
+      "specs": {
+        "cpu": "AMD RYZEN 7 9800X3D",
+        "gpu": "NVIDIA RTX 5070 Ti 16GB"
+      },
+      "price_from": 350000,
+      "show_from": true,
+      "page": "vercel-v2-igrovoj-kompyuter-na-ryzen-7-9800x3d-i-rtx-5070-ti-16gb",
+      "extra": false,
+      "discount_enabled": false,
+      "discount_percent": null,
+      "discount_until": "01.12.2026",
+      "old_price": null
     },
     {
       "name": "HORIZON X8",
