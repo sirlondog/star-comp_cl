@@ -135,6 +135,29 @@
       "tag": ""
     },
     {
+      "name": "ORION X1",
+      "image": {
+        "path": "/content/photos/orion_x1/orion_x1_1.webp",
+        "x": 50,
+        "y": 50,
+        "zoom": 1
+      },
+      "alt": "Компьютер в корпусе аквариум с фиолетовой подсветкой",
+      "specs": {
+        "cpu": "AMD RYZEN 5 7500F",
+        "gpu": "NVIDIA RTX 5060 8GB"
+      },
+      "price_from": 169400,
+      "show_from": true,
+      "page": "orion-x1-moshchnyj-igrovoj-kompyuter-dlya-doma",
+      "extra": false,
+      "discount_enabled": false,
+      "discount_percent": null,
+      "discount_until": "01.12.2026",
+      "old_price": null,
+      "tag": ""
+    },
+    {
       "name": "HORIZON X8",
       "image": {
         "path": "/content/photos/25.09.2026_15707_horizon_x8/25_09_2026_15707_horizon_x8_1.webp",
@@ -246,29 +269,6 @@
       "discount_percent": null,
       "discount_until": "01.12.2026",
       "old_price": null
-    },
-    {
-      "name": "ORION X1",
-      "image": {
-        "path": "/content/photos/orion_x1/orion_x1_1.webp",
-        "x": 50,
-        "y": 50,
-        "zoom": 1
-      },
-      "alt": "Компьютер в корпусе аквариум с фиолетовой подсветкой",
-      "specs": {
-        "cpu": "AMD RYZEN 5 7500F",
-        "gpu": "NVIDIA RTX 5060 8GB"
-      },
-      "price_from": 127000,
-      "show_from": true,
-      "page": "orion-x1-moshchnyj-igrovoj-kompyuter-dlya-doma",
-      "extra": false,
-      "discount_enabled": false,
-      "discount_percent": null,
-      "discount_until": "01.12.2026",
-      "old_price": null,
-      "tag": ""
     },
     {
       "name": "AURORA G2",
