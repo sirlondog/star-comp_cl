@@ -30,7 +30,10 @@
       "alt": "Материнская плата"
     }
   ],
-  "video": null,
+  "video": {
+    "horizontal": "https://kinescope.io/jKXi1R7PqfsSa9A2DoSHog",
+    "vertical": ""
+  },
   "lead": "",
   "specs": {
     "cpu": "AMD RYZEN 7 7800X3D",
