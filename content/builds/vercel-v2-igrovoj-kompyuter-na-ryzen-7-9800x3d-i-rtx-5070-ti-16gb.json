@@ -6,30 +6,31 @@
   "note": "Собран, настроен и протестирован. Можно изменить или дополнить конфигурацию. Забирайте сегодня или закажите доставку с подключением.",
   "photos": [
     {
-      "image": "/content/photos/vercel-v1/vercel-v1_1.webp",
+      "image": "/content/photos/15846-vercel-v2/15846-vercel-v2_1.webp",
       "alt": "Общий вид компьютера"
     },
     {
-      "image": "/content/photos/vercel-v1/vercel-v1_5.webp",
+      "image": "/content/photos/15846-vercel-v2/15846-vercel-v2_2.webp",
       "alt": "Система охлаждения компьютера"
     },
     {
-      "image": "/content/photos/vercel-v1/vercel-v1_3.webp",
+      "image": "/content/photos/15846-vercel-v2/15846-vercel-v2_3.webp",
       "alt": "Оперативная память"
     },
     {
-      "image": "/content/photos/vercel-v1/vercel-v1_4.webp",
+      "image": "/content/photos/15846-vercel-v2/15846-vercel-v2_5.webp",
       "alt": "Видеокарта"
     },
     {
-      "image": "/content/photos/vercel-v1/vercel-v1_2.webp",
+      "image": "/content/photos/15846-vercel-v2/15846-vercel-v2_4.webp",
       "alt": "Корпусные вентиляторы"
+    },
+    {
+      "image": "/content/photos/15846-vercel-v2/15846-vercel-v2_6.webp",
+      "alt": "Материнская плата"
     }
   ],
-  "video": {
-    "horizontal": "https://kinescope.io/8yuEr4q4ZitRVc2Bwfgt1E",
-    "vertical": "https://kinescope.io/x1x96w17bYCHx3DFY2nFQL"
-  },
+  "video": null,
   "lead": "",
   "specs": {
     "cpu": "AMD RYZEN 7 7800X3D",
