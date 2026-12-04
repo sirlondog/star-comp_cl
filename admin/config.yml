@@ -377,6 +377,12 @@ collections:
                 widget: boolean
                 required: false
                 default: false
+              - name: hide
+                label: Скрыть карточку
+                widget: boolean
+                required: false
+                default: false
+                hint: 'Ползунок «Скрыть»: включён — карточки нет на главной (и в «Компьютерах в наличии» внизу страниц). Сама страница сборки продолжает работать'
 
       - name: stock
         label: Компьютеры в наличии

@@ -66,6 +66,9 @@ def _menu_js_part():
 
 # ---------- карточки «Популярных конфигураций» из content/cards.json ----------
 _cards=load_content('cards.json',{}).get('cards') or []
+# Ползунок «Скрыть карточку» (hide) в админке: такие карточки не выводятся
+# на главной. Полный список _cards остаётся — из него берётся цена страниц сборок.
+_cards_main=[c for c in _cards if not c.get('hide')]
 
 # бейджи-фильтры по процессору (AMD/INTEL) над карточками на главной.
 # ВНИМАНИЕ: пока выключены по решению владельца (17.11.2026) — «продолжу с ним работать».
@@ -74,8 +77,10 @@ _FILTERS_ON=False
 
 # ---------- карточки «Компьютеров в наличии» из content/stock.json ----------
 # Ползунок «Скрыть блок» (hidden) в админке прячет весь блок на главной.
+# Ползунок «Скрыть карточку» (hide) прячет отдельную карточку из любого списка.
 _STK=load_content('stock.json',{})
 _stk_cards=_STK.get('cards') or []
+_stk_cards_main=[c for c in _stk_cards if not c.get('hide')]
 
 # ---------- страницы сборок: по одной на каждый файл в content/builds/ ----------
 # Данные (название, цена, фото, видео, комплектующие) правятся в админке /admin или прямо в JSON.
@@ -686,7 +691,7 @@ def _title_html():
 
 def _more_hidden():
     """Флаг «спрятать кнопки "Показать ещё"/"Скрыть"»: когда прятать нечего."""
-    return ' hidden' if not (len(_cards) > 8 or any(c.get('extra') for c in _cards)) else ''
+    return ' hidden' if not (len(_cards_main) > 8 or any(c.get('extra') for c in _cards_main)) else ''
 
 def _cards_title_html():
     """Заголовок блока конфигураций (без цветного акцента)."""
@@ -831,8 +836,8 @@ def stock_section_html(exclude_slug=None):
     Показывается только когда в админке выключен ползунок «Скрыть блок» и есть карточки.
     exclude_slug: на странице сборки прячем карточку этой же сборки, чтобы не было
     ссылки на саму себя (зацикливание)."""
-    if _STK.get('hidden') or not _stk_cards: return ''
-    cards=[c for c in _stk_cards if (c.get('page') or '').replace('.html', '') != (exclude_slug or '')]
+    if _STK.get('hidden') or not _stk_cards_main: return ''
+    cards=[c for c in _stk_cards_main if (c.get('page') or '').replace('.html', '') != (exclude_slug or '')]
     if not cards: return ''
     lead=f'\n    <p class="section__lead">{txt(_STK.get("lead"))}</p>' if _STK.get('lead') else ''
     return f'''  <section class="section wrap" id="v-nalichii" aria-labelledby="stock-title">
@@ -926,7 +931,7 @@ full=f'''<!doctype html>
 <link rel="stylesheet" href="assets/style.css?v={_STAMP}">
 </head>
 <body>
-{body.replace('{{CARDS_LIST}}',cards_html(_cards,True)).replace('{{MORE_HIDDEN}}',_more_hidden()).replace('{{STOCK_SECTION}}',stock_section_html()).replace('{{FOOTER}}',FOOTER_MAIN)}
+{body.replace('{{CARDS_LIST}}',cards_html(_cards_main,True)).replace('{{MORE_HIDDEN}}',_more_hidden()).replace('{{STOCK_SECTION}}',stock_section_html()).replace('{{FOOTER}}',FOOTER_MAIN)}
 <script src="assets/page.js?v={_STAMP}"></script>
 {CONTACT_POPUP}
 </body>
@@ -1098,7 +1103,7 @@ frag=f'''<title>STAR-COMP</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 {_css}</style>
-{body.replace('{{CARDS_LIST}}',cards_html(_cards,True)).replace('{{MORE_HIDDEN}}',_more_hidden()).replace('{{STOCK_SECTION}}',stock_section_html()).replace('{{FOOTER}}',FOOTER_MAIN)}
+{body.replace('{{CARDS_LIST}}',cards_html(_cards_main,True)).replace('{{MORE_HIDDEN}}',_more_hidden()).replace('{{STOCK_SECTION}}',stock_section_html()).replace('{{FOOTER}}',FOOTER_MAIN)}
 <script>
 {_js}</script>
 '''
