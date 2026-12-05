@@ -34,7 +34,10 @@
       "alt": "Система охлаждения вид сзади"
     }
   ],
-  "video": null,
+  "video": {
+    "horizontal": "https://kinescope.io/9pELPjGj93JDoGkTAvpzJm",
+    "vertical": ""
+  },
   "lead": "NEXUS S6 — игровой компьютер на Ryzen 7 7700 и RTX 5060 в корпусе Lian Li. Он уже собран, настроен и протестирован — можно забрать в день обращения.",
   "specs": {
     "cpu": "AMD RYZEN 7 7700",
