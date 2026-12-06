@@ -20,7 +20,7 @@
       "show_from": false,
       "page": "igrovoj-kompyuter-solar-s2-15865-na-processore-amd-ryzen-5-5500-s-videokartoj-amd-radeon-rx-7600-8gb",
       "extra": false,
-      "hide": false,
+      "hide": true,
       "discount_enabled": false,
       "discount_percent": null,
       "discount_until": "01.12.2026",
