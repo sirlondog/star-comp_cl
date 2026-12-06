@@ -50,29 +50,6 @@
       "old_price": null
     },
     {
-      "name": "ORION X4",
-      "image": {
-        "path": "/content/photos/orion-x4/orion-x4_1.webp",
-        "x": 47,
-        "y": 62,
-        "zoom": 1
-      },
-      "alt": "Компьютер в корпусе аквариум с красной подсветкой",
-      "specs": {
-        "cpu": "AMD RYZEN 5 7500F",
-        "gpu": "NVIDIA RTX 5060 Ti 8GB"
-      },
-      "price_from": 190900,
-      "show_from": false,
-      "page": "igrovoj-kompyuter-na-ryzen-5-7500f-i-rtx-5060-ti-msi-gaming",
-      "extra": false,
-      "hide": false,
-      "discount_enabled": false,
-      "discount_percent": null,
-      "discount_until": "01.12.2026",
-      "old_price": null
-    },
-    {
       "name": "SOLAR S1",
       "image": {
         "path": "/content/photos/solar-s1/solar-s1-1.webp",
@@ -134,6 +111,29 @@
       "price_from": 174400,
       "show_from": false,
       "page": "igrovoj-kompyuter-nexus-s6-adm-ryzen7-7700-nvidia-rtx-5060",
+      "extra": false,
+      "hide": false,
+      "discount_enabled": false,
+      "discount_percent": null,
+      "discount_until": "01.12.2026",
+      "old_price": null
+    },
+    {
+      "name": "ORION X4",
+      "image": {
+        "path": "/content/photos/orion-x4/orion-x4_1.webp",
+        "x": 47,
+        "y": 62,
+        "zoom": 1
+      },
+      "alt": "Компьютер в корпусе аквариум с красной подсветкой",
+      "specs": {
+        "cpu": "AMD RYZEN 5 7500F",
+        "gpu": "NVIDIA RTX 5060 Ti 8GB"
+      },
+      "price_from": 190900,
+      "show_from": false,
+      "page": "igrovoj-kompyuter-na-ryzen-5-7500f-i-rtx-5060-ti-msi-gaming",
       "extra": false,
       "hide": false,
       "discount_enabled": false,
