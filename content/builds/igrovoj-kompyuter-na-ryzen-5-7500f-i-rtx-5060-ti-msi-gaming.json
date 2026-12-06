@@ -43,7 +43,7 @@
   "specs": {
     "cpu": "AMD RYZEN 5 7500F",
     "cpu_desc": "Народный игровой процессор на современной платформе AM5",
-    "gpu": "NVIDIA RTX 5060 8GB MSI GAMING",
+    "gpu": "NVIDIA RTX 5060 Ti 8GB MSI GAMING OC",
     "gpu_desc": "Высокие настройки в Full HD, тихое охлаждение серии GAMING",
     "motherboard": "MSI B650M-P PRO",
     "motherboard_desc": "2 слота под SSD, 4 под память, апгрейд процессора",
