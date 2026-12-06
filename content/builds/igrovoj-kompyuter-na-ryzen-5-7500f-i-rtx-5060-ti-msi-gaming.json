@@ -1,0 +1,65 @@
+{
+  "name": "ORION X4",
+  "subtitle": "игровой компьютер на Ryzen 5 7500F и RTX 5060 Ti MSI GAMING",
+  "slug": "igrovoj-kompyuter-na-ryzen-5-7500f-i-rtx-5060-ti-msi-gaming",
+  "price": 190900,
+  "note": "Собран, настроен и протестирован. Можно изменить или дополнить конфигурацию. Забирайте сегодня или закажите доставку с подключением.",
+  "photos": [
+    {
+      "image": "/content/photos/orion-x4/orion-x4_1.webp",
+      "alt": "Общий вид компьютера"
+    },
+    {
+      "image": "/content/photos/orion-x4/orion-x4_5.webp",
+      "alt": "Система охлаждения компьютера"
+    },
+    {
+      "image": "/content/photos/orion-x4/orion-x4_8.webp",
+      "alt": "Оперативная память"
+    },
+    {
+      "image": "/content/photos/orion-x4/orion-x4_4.webp",
+      "alt": "Видеокарта"
+    },
+    {
+      "image": "/content/photos/orion-x4/orion-x4_2.webp",
+      "alt": "Корпусные вентиляторы"
+    },
+    {
+      "image": "/content/photos/orion-x4/orion-x4_3.webp",
+      "alt": "Логотип корпуса"
+    },
+    {
+      "image": "/content/photos/orion-x4/orion-x4_9.webp",
+      "alt": "Материнская плата"
+    },
+    {
+      "image": "/content/photos/orion-x4/orion-x4_6.webp",
+      "alt": "Видеокарта другой ракурс"
+    }
+  ],
+  "video": null,
+  "lead": "",
+  "specs": {
+    "cpu": "AMD RYZEN 5 7500F",
+    "cpu_desc": "",
+    "gpu": "NVIDIA RTX 5060 8GB MSI GAMING",
+    "gpu_desc": "",
+    "motherboard": "MSI B650M-P PRO",
+    "motherboard_desc": "",
+    "ram": "16GB DDR5 ADATA LANCER BLADE RGB",
+    "ram_desc": "",
+    "storage": "SSD M.2 500GB COLORFUL CN600 PRO",
+    "storage_desc": "",
+    "psu": "DEEPCOOL PF750D V2 80+ SILVER",
+    "psu_desc": "Запас под будущую видеокарту",
+    "cooling": "DEEPCOOL LE360 V2",
+    "cooling_desc": "",
+    "case": "DEEPCOOL CG330",
+    "case_desc": ""
+  },
+  "about": "",
+  "faq": [],
+  "seo": null,
+  "show_from": true
+}
