@@ -250,7 +250,7 @@
       "show_from": false,
       "page": "igrovoj-kompyuter-blade-r1-amd-ryzen-7-9800x3d-nvidia-rtx-5070-ti-16gb",
       "extra": false,
-      "hide": true,
+      "hide": false,
       "discount_enabled": false,
       "discount_percent": null,
       "discount_until": "01.12.2026",
