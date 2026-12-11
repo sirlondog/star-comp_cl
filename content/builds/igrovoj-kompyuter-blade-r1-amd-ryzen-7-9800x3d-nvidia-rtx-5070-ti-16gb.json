@@ -38,7 +38,10 @@
       "alt": "Видеокарта другой ракурс"
     }
   ],
-  "video": null,
+  "video": {
+    "horizontal": "https://kinescope.io/a13TJv5sTYu4XABwg5XHw7",
+    "vertical": "https://kinescope.io/k2zS7LLRGxdgMY3NwMLoFW"
+  },
   "lead": "",
   "specs": {
     "cpu": "AMD RYZEN 7 9800X3D",
