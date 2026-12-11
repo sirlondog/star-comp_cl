@@ -232,6 +232,29 @@
       "discount_percent": null,
       "discount_until": "01.12.2026",
       "old_price": null
+    },
+    {
+      "name": "BLADE R1",
+      "image": {
+        "path": "/content/photos/mars-x9/mars-x9_1.webp",
+        "x": 51,
+        "y": 66,
+        "zoom": 1.1
+      },
+      "alt": "Компьютер в корпусе аквариум с розовой подсветкой",
+      "specs": {
+        "cpu": "AMD RYZEN 7 9800X3D",
+        "gpu": "NVIDIA RTX 5070 Ti 16GB"
+      },
+      "price_from": 431400,
+      "show_from": false,
+      "page": "igrovoj-kompyuter-blade-r1-amd-ryzen-7-9800x3d-nvidia-rtx-5070-ti-16gb",
+      "extra": false,
+      "hide": true,
+      "discount_enabled": false,
+      "discount_percent": null,
+      "discount_until": "01.12.2026",
+      "old_price": null
     }
   ]
 }
