@@ -1,0 +1,65 @@
+{
+  "name": "BLADE R1",
+  "subtitle": "игровой компьютер на Ryzen 7 9800X3D и RTX 5070 Ti 16GB",
+  "slug": "igrovoj-kompyuter-blade-r1-amd-ryzen-7-9800x3d-nvidia-rtx-5070-ti-16gb",
+  "price": 431400,
+  "note": "Собран, настроен и протестирован. Можно изменить или дополнить конфигурацию. Забирайте сегодня или закажите доставку с подключением.",
+  "photos": [
+    {
+      "image": "/content/photos/orion-x4/orion-x4_1.webp",
+      "alt": "Общий вид компьютера"
+    },
+    {
+      "image": "/content/photos/orion-x4/orion-x4_5.webp",
+      "alt": "Система охлаждения компьютера"
+    },
+    {
+      "image": "/content/photos/orion-x4/orion-x4_8.webp",
+      "alt": "Оперативная память"
+    },
+    {
+      "image": "/content/photos/orion-x4/orion-x4_4.webp",
+      "alt": "Видеокарта"
+    },
+    {
+      "image": "/content/photos/orion-x4/orion-x4_2.webp",
+      "alt": "Корпусные вентиляторы"
+    },
+    {
+      "image": "/content/photos/orion-x4/orion-x4_3.webp",
+      "alt": "Логотип корпуса"
+    },
+    {
+      "image": "/content/photos/orion-x4/orion-x4_9.webp",
+      "alt": "Материнская плата"
+    },
+    {
+      "image": "/content/photos/orion-x4/orion-x4_6.webp",
+      "alt": "Видеокарта другой ракурс"
+    }
+  ],
+  "video": null,
+  "lead": "",
+  "specs": {
+    "cpu": "AMD RYZEN 7 9800X3D",
+    "cpu_desc": "",
+    "gpu": "NVIDIA RTX 5070 Ti 16GB GIGABYTE WIINDFORCE",
+    "gpu_desc": "",
+    "motherboard": "B850M-P MSI PRO WIFI",
+    "motherboard_desc": "",
+    "ram": "32GB DDR5 KINGSTON FURY RGB",
+    "ram_desc": "",
+    "storage": "SSD M.2 2000GB MSI SPATIUM M461",
+    "storage_desc": "",
+    "psu": "DEEPCOOL PQ850G 850W 80+ GOLD",
+    "psu_desc": "",
+    "cooling": "DEEPCOOL LT360 VISION",
+    "cooling_desc": "",
+    "case": "LIAN LI VECTOR V100 MINI",
+    "case_desc": ""
+  },
+  "about": "",
+  "faq": [],
+  "seo": null,
+  "show_from": true
+}
