@@ -1020,9 +1020,13 @@ _test_photo=(f'        <picture>\n'
              f'        </picture>')
 # Отзывы — тот же фрагмент REVIEWS_HTML, что и на основном сайте, только по флагу.
 _test_reviews=f'<div class="wrap">\n{REVIEWS_HTML}\n  </div>' if _TEST_REVIEWS_ON else ''
+# «Ответы на вопросы» на тестовой странице: тот же faq_html, что и на страницах сборок.
+_TEST_FAQ=[{'question':'Можно ли сдать свой компьютер?',
+            'answer':'Да, вы можете сдать свой компьютер в трейд-ин и получить скидку на новый компьютер.'}]
 _test_block=(fill_text(open(os.path.join(ROOT,'src','test.body.html'),encoding='utf-8').read())
     .replace('{{TEST_PHOTO}}',_test_photo)
     .replace('{{GIFTS_SECTION}}',GIFTS_SECTION)
+    .replace('{{TEST_FAQ}}',faq_html(_TEST_FAQ))
     .replace('{{REVIEWS_BLOCK}}',_test_reviews)
     .replace('{{STOCK_SECTION}}',stock_section_html())
     .replace('{{POPUP_LOGO}}',svg('logo-icon.svg','class="pp__logo" aria-hidden="true"'))
@@ -1038,7 +1042,7 @@ _test_head=full[:full.index('<body>')].replace(
     '<title>Тестовые блоки | STAR-COMP</title>\n<meta name="robots" content="noindex, nofollow">').replace(
     f'<link rel="stylesheet" href="assets/style.css?v={_STAMP}">',
     f'<link rel="stylesheet" href="assets/style.css?v={_STAMP}">\n<link rel="stylesheet" href="assets/test.css?v={_STAMP}">')
-_test=f'{_test_head}<body>\n<main>\n{_test_block}\n</main>\n</body>\n</html>\n'
+_test=f'{_test_head}<body>\n<main>\n{_test_block}\n</main>\n<script src="assets/page.js?v={_STAMP}"></script>\n</body>\n</html>\n'
 open(os.path.join(ROOT,'test.html'),'w',encoding='utf-8').write(inject_code(_test))
 print('тестовая страница test',len(_test))
 
