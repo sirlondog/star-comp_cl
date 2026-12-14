@@ -448,6 +448,7 @@ def faq_html(x):
     items=[]
     for it in (x or []):
         if not isinstance(it,dict): continue
+        if it.get('hide'): continue
         q=txt(it.get('question'))
         a=_faq_answer_html(it.get('answer'))
         if q and a: items.append((q,a))
@@ -538,6 +539,7 @@ def _faq_answer_html(s):
 _faq_rows=[]
 for _it in _faq_items:
     if not isinstance(_it,dict): continue
+    if _it.get('hide'): continue
     _q=txt(_it.get('question') or '')
     if not _q: continue
     _a=_faq_answer_html(_it.get('answer') or '')

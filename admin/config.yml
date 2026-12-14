@@ -115,6 +115,12 @@ singletons:
             label: Ответ
             widget: text
             hint: 'Можно несколько абзацев — разделяйте их пустой строкой'
+          - name: hide
+            label: Скрыть вопрос
+            widget: boolean
+            required: false
+            default: false
+            hint: 'Включён — вопроса нет на сайте. Сам текст сохраняется: выключите ползунок, чтобы вернуть'
 
   - name: thanks
     label: Страница спасибо
@@ -639,6 +645,12 @@ collections:
             label: Ответ
             widget: text
             hint: 'Развёрнутый ответ. Перенос строки включается в текст'
+          - name: hide
+            label: Скрыть вопрос
+            widget: boolean
+            required: false
+            default: false
+            hint: 'Включён — вопроса нет на странице. Сам текст сохраняется: выключите ползунок, чтобы вернуть'
       - name: seo
         label: Для поисковиков
         widget: object
