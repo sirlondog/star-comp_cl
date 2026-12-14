@@ -419,7 +419,7 @@ html{scroll-behavior:smooth}
 /* Страница «Ответы на вопросы» (/faq): отступ сверху под фиксированную шапку,
    дальше — обычный заголовок секции и список вопросов из блока FAQ. */
 .faq-page{padding-block:calc(1rem + 100px) 2.5rem}
-.faq-page .section__lead{max-width:46rem}
+.faq-page .section__lead{max-width:none;text-wrap:pretty}
 .faq-page .faq{margin-top:1rem}
 @media (min-width:64rem){
   .faq-page{padding-top:calc(2vh + 100px)}
