@@ -416,6 +416,16 @@ html{scroll-behavior:smooth}
   .faq__lead{margin-top:10px;max-width:none}
 }
 
+/* Страница «Ответы на вопросы» (/faq): отступ сверху под фиксированную шапку,
+   дальше — обычный заголовок секции и список вопросов из блока FAQ. */
+.faq-page{padding-block:calc(1rem + 100px) 2.5rem}
+.faq-page .section__lead{max-width:46rem}
+.faq-page .faq{margin-top:1rem}
+@media (min-width:64rem){
+  .faq-page{padding-top:calc(2vh + 100px)}
+  .faq-page .faq__list{max-width:56rem}
+}
+
 /* Re:plain: прозрачный фон виджета, чтобы на мобильных не было белого квадрата до загрузки иконки */
 /* Контактный попап (вариант 4, без логотипа) */
 .contact-popup{border:0;padding:0;margin:auto;background:transparent;color:#F2F4F7;max-width:none;max-height:none;overflow:visible}

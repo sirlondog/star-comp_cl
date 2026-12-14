@@ -561,6 +561,56 @@ FAQ_SECTION='' if not _faq_rows else f'''    <section class="tf-section faq" id=
     </section>
 '''
 
+# ---------- страница «Ответы на вопросы» ----------
+# Отдельная страница собирается из вопросов, у которых в админке включён ползунок
+# «Отображать на странице FAQ»: сначала общий FAQ (content/faq.json), затем вопросы
+# из блоков «Ответы на вопросы» страниц сборок. Скрытые вопросы не попадают никуда.
+def _faq_page_items():
+    seen=set()
+    out=[]
+    def add(items):
+        for it in (items or []):
+            if not isinstance(it,dict): continue
+            if it.get('hide') or not it.get('faq_page'): continue
+            raw=str(it.get('question') or '').strip()
+            key=re.sub(r'\s+',' ',raw).lower()
+            if not raw or key in seen: continue
+            a=_faq_answer_html(it.get('answer') or '')
+            if not a: continue
+            seen.add(key)
+            out.append((txt(raw),a,re.sub(r'\s+',' ',str(it.get('answer') or '')).strip()))
+    add(_faq_items)
+    for _f in sorted(glob.glob(os.path.join(ROOT,'content','builds','*.json'))):
+        try:
+            _d=json.load(open(_f,encoding='utf-8'))
+        except (OSError,ValueError):
+            continue
+        add(_d.get('faq'))
+    return out
+
+def faq_page_html(items):
+    """Содержимое страницы: заголовок, вводный текст и раскрывающиеся вопросы."""
+    if items:
+        rows='\n'.join(
+            f'''        <div class="faq__item">
+          <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-page-a{i}">{q}<span class="faq__plus" aria-hidden="true"></span></button>
+          <div class="faq__a" id="faq-page-a{i}">{a}</div>
+        </div>'''
+            for i,(q,a,_) in enumerate(items,1))
+        body=f'''      <div class="faq">
+        <div class="faq__list">
+{rows}
+        </div>
+      </div>'''
+    else:
+        body='''      <p class="section__lead">Пока здесь нет вопросов. Они появятся, когда в админке у нужного вопроса включите «Отображать на странице FAQ».</p>'''
+    return f'''    <section class="section wrap faq-page" aria-labelledby="faq-page-title">
+      <h1 class="section__title" id="faq-page-title">Ответы на вопросы</h1>
+      <p class="section__lead">Собрали то, что чаще всего спрашивают перед заказом: сроки сборки, гарантия, доставка, оплата и настройка. Если вашего вопроса нет — напишите нам, ответим лично.</p>
+{body}
+    </section>'''
+
+
 # ---------- футер: блок «Контакты» из content/contacts.json ----------
 C=load_content('contacts.json',{})
 _tf_ph=[(p.get('image') if isinstance(p,dict) else p) for p in (C.get('photos') or [])]
@@ -761,6 +811,9 @@ def fill_text(x):
 # на страницах сборок оставляем только отзывы и контакты.
 FOOTER_MAIN=fill_text(FOOTER)
 FOOTER_INNER=FOOTER.replace(FAQ_SECTION,'')
+# Для страницы «Ответы на вопросы»: внизу только блок контактов —
+# без отзывов и без общего FAQ (вопросы уже есть в самой странице).
+FOOTER_FAQ=fill_text(FOOTER.replace(REVIEWS_HTML,'').replace(FAQ_SECTION,''))
 
 SIZES='(min-width: 1024px) max(66.6667vw, calc(100svh * 1.3334)), max(100vw, calc(70svh * 1.3334))'
 CARD_SIZES='(min-width: 1920px) 24vw, (min-width: 1240px) 380px, (min-width: 1024px) 31vw, (min-width: 608px) 576px, calc(100vw - 32px)'
@@ -940,6 +993,54 @@ full=f'''<!doctype html>
 </html>
 '''
 open(os.path.join(ROOT,'index.html'),'w',encoding='utf-8').write(inject_code(full))
+
+# ---------- страница «Ответы на вопросы» ----------
+# Шапка и меню — с главной; список — из вопросов с ползунком «Отображать на странице FAQ»;
+# внизу блок контактов. Адрес страницы: /faq.
+_faq_page_list=_faq_page_items()
+_faq_page_title='Ответы на вопросы — STAR-COMP'
+_faq_page_desc='Ответы на частые вопросы о сборке компьютеров на заказ в STAR-COMP: сроки, гарантия, доставка, оплата, настройка и обслуживание.'
+_faq_page_head=full[:full.index('<body>')].replace(
+    f'<title>{_HOME_TITLE}</title>',
+    f'<title>{_faq_page_title}</title>').replace(
+    f'<meta name="description" content="{_HOME_DESC}">',
+    f'<meta name="description" content="{_faq_page_desc}">').replace(
+    '<link rel="canonical" href="https://star-comp.ru">',
+    '<link rel="canonical" href="https://star-comp.ru/faq">').replace(
+    '<meta property="og:url" content="https://star-comp.ru">',
+    '<meta property="og:url" content="https://star-comp.ru/faq">').replace(
+    f'<meta property="og:title" content="{_HOME_TITLE}">',
+    f'<meta property="og:title" content="{_faq_page_title}">').replace(
+    f'<meta property="og:description" content="{_HOME_DESC}">',
+    f'<meta property="og:description" content="{_faq_page_desc}">')
+# В шапке главной лежит микроразметка магазина — на странице FAQ заменяем её на FAQPage.
+_faq_page_head=re.sub(r'\n?<script type="application/ld\+json">.*?</script>','',_faq_page_head,count=1,flags=re.S)
+_faq_ld={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":q,
+     "acceptedAnswer":{"@type":"Answer","text":a}} for q,_h,a in _faq_page_list]}
+_faq_page_head=_faq_page_head.replace('</head>',
+    f'<script type="application/ld+json">{json.dumps(_faq_ld,ensure_ascii=False,separators=(",",":")).replace("</","<\\/")}</script>\n</head>')
+# Шапка — ровно как на главной (логотип, соцсети, телефон, бургер).
+_faq_page_header=body[:body.index('</header>')+len('</header>')]
+# Меню: на отдельной странице якоря ведут на главную (index.html#...).
+_faq_page_menu=fill_text(_body[_body.index('<dialog class="menu"'):]).replace('{{MENU_LINKS}}',menu_links_html(True))
+_faq_page=f'''{_faq_page_head}<body>
+{_faq_page_header}
+<main>
+{faq_page_html(_faq_page_list)}
+</main>
+
+{FOOTER_FAQ}
+
+{_faq_page_menu}
+{CONTACT_POPUP}
+<script src="assets/page.js?v={_STAMP}"></script>
+</body>
+</html>
+'''
+open(os.path.join(ROOT,'faq.html'),'w',encoding='utf-8').write(inject_code(_faq_page))
+print('страница «Ответы на вопросы»',len(_faq_page))
+
 
 # ---------- SEO-страницы-клоны главной ----------
 # Собираются из тех же исходников, что и главная: любое изменение главной
@@ -1418,6 +1519,8 @@ for s in _SEO_SLUGS:
 for s in sorted(_slugs):
     _url_dates.append((f'https://star-comp.ru/{s}', _lastmod(os.path.join(ROOT,'content','builds',f'{s}.json'),
                                                              os.path.join(ROOT,'src','inner.css'), os.path.join(ROOT,'src','inner.js'))))
+_url_dates.append(('https://star-comp.ru/faq', _lastmod(os.path.join(ROOT,'content','faq.json'),
+                                                        os.path.join(ROOT,'src','build.py'))))
 open(os.path.join(ROOT,'sitemap.xml'),'w',encoding='utf-8').write(
     '<?xml version="1.0" encoding="UTF-8"?>\n'
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

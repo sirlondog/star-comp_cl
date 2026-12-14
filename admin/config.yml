@@ -121,6 +121,12 @@ singletons:
             required: false
             default: false
             hint: 'Включён — вопроса нет на сайте. Сам текст сохраняется: выключите ползунок, чтобы вернуть'
+          - name: faq_page
+            label: Отображать на странице FAQ
+            widget: boolean
+            required: false
+            default: false
+            hint: 'Включён — вопрос появится на отдельной странице «Ответы на вопросы» (star-comp.ru/faq). Если включён и «Скрыть вопрос», вопрос не показывается нигде'
 
   - name: thanks
     label: Страница спасибо
@@ -651,6 +657,12 @@ collections:
             required: false
             default: false
             hint: 'Включён — вопроса нет на странице. Сам текст сохраняется: выключите ползунок, чтобы вернуть'
+          - name: faq_page
+            label: Отображать на странице FAQ
+            widget: boolean
+            required: false
+            default: false
+            hint: 'Включён — вопрос появится на отдельной странице «Ответы на вопросы» (star-comp.ru/faq). Если включён и «Скрыть вопрос», вопрос не показывается нигде'
       - name: seo
         label: Для поисковиков
         widget: object
