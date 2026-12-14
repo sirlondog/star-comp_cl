@@ -423,7 +423,6 @@ html{scroll-behavior:smooth}
 .faq-page .faq{margin-top:1rem}
 @media (min-width:64rem){
   .faq-page{padding-top:calc(2vh + 100px)}
-  .faq-page .faq__list{max-width:56rem}
 }
 
 /* Re:plain: прозрачный фон виджета, чтобы на мобильных не было белого квадрата до загрузки иконки */
