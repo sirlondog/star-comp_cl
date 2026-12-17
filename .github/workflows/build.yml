@@ -76,6 +76,8 @@ jobs:
         with:
           name: reg-site
           path: _reg
+          # без этого .htaccess (скрытый файл) не попадает в архив и не доходит до reg.ru
+          include-hidden-files: true
           retention-days: 1
   deploy:
     needs: build
