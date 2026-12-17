@@ -1,0 +1,57 @@
+{
+  "name": "VERCEL V3",
+  "subtitle": "игровой компьютер на INTEL CORE i5-12400F и RTX 3060 12GB",
+  "slug": "vercel-v3-igrovoj-kompyuter-na-intel-core-i5-12400f-i-rtx-3060-12gb",
+  "price": 135400,
+  "note": "Собран, настроен и протестирован. Можно изменить или дополнить конфигурацию. Забирайте сегодня или закажите доставку с подключением.",
+  "photos": [
+    {
+      "image": "/content/photos/15846-vercel-v2/15846-vercel-v2_1.webp",
+      "alt": "Общий вид компьютера"
+    },
+    {
+      "image": "/content/photos/15846-vercel-v2/15846-vercel-v2_2.webp",
+      "alt": "Система охлаждения компьютера"
+    },
+    {
+      "image": "/content/photos/15846-vercel-v2/15846-vercel-v2_3.webp",
+      "alt": "Оперативная память"
+    },
+    {
+      "image": "/content/photos/15846-vercel-v2/15846-vercel-v2_5.webp",
+      "alt": "Видеокарта"
+    },
+    {
+      "image": "/content/photos/15846-vercel-v2/15846-vercel-v2_4.webp",
+      "alt": "Корпусные вентиляторы"
+    },
+    {
+      "image": "/content/photos/15846-vercel-v2/15846-vercel-v2_6.webp",
+      "alt": "Материнская плата"
+    }
+  ],
+  "video": null,
+  "lead": "",
+  "specs": {
+    "cpu": "INTEL CORE i5-12400F",
+    "cpu_desc": "",
+    "gpu": "NVIDIA RTX 3060 12GB PALIT INFINITY 2X OC",
+    "gpu_desc": "",
+    "motherboard": "MSI H610M-G PRO",
+    "motherboard_desc": "",
+    "ram": "16GB DDR4 NETAC SHADOW III",
+    "ram_desc": "",
+    "storage": "SSD M.2 500GB COLORFUL CN600 PRO",
+    "storage_desc": "",
+    "psu": "DEEPCOOL PF750D V2 80+ SILVER",
+    "psu_desc": "",
+    "cooling": "DEEPCOOL AG400",
+    "cooling_desc": "",
+    "case": "OCYPUS GAMMA C52",
+    "case_desc": ""
+  },
+  "about": "",
+  "faq": [],
+  "seo": null,
+  "show_from": true
+}
