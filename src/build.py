@@ -46,11 +46,11 @@ def inject_code(html):
     if body: html=html.replace('</body>',body+'\n</body>')
     return html
 
-_css=open('page.css',encoding='utf-8').read()
+_css=open('page.css',encoding='utf-8-sig').read()
 _body=open('page.body.html',encoding='utf-8').read()
-_js=open('page.js',encoding='utf-8').read()
-_inner_css=open('inner.css',encoding='utf-8').read()
-_inner_js=open('inner.js',encoding='utf-8').read()
+_js=open('page.js',encoding='utf-8-sig').read()
+_inner_css=open('inner.css',encoding='utf-8-sig').read()
+_inner_js=open('inner.js',encoding='utf-8-sig').read()
 
 # ---------- внешние файлы стилей и скриптов ----------
 # Раньше CSS/JS вшивались в каждую страницу (25–43 КБ на страницу). Теперь они
