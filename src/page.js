@@ -106,3 +106,21 @@
     btn.setAttribute('aria-expanded', String(open));
   });
 })();
+
+// «Компьютеры, которые хочется рассматривать»: по нажатию на обложку
+// вместо неё встаёт плеер Kinescope и сразу запускает ролик.
+(function () {
+  var list = document.querySelector('.sc__list');
+  if (!list) return;
+  list.addEventListener('click', function (e) {
+    var btn = e.target.closest('.sc__video');
+    if (!btn) return;
+    var f = document.createElement('iframe');
+    f.src = 'https://kinescope.io/embed/' + btn.dataset.kinescope + '?autoplay=1&playsinline=1';
+    f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+    f.allowFullscreen = true;
+    f.title = btn.getAttribute('aria-label') || 'Видео';
+    f.className = 'sc__frame';
+    btn.replaceWith(f);
+  });
+})();

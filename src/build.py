@@ -1126,7 +1126,31 @@ _test_reviews=f'<div class="wrap">\n{REVIEWS_HTML}\n  </div>' if _TEST_REVIEWS_O
 # «Ответы на вопросы» на тестовой странице: тот же faq_html, что и на страницах сборок.
 _TEST_FAQ=[{'question':'Можно ли сдать свой компьютер?',
             'answer':'Да, вы можете сдать свой компьютер в трейд-ин и получить скидку на новый компьютер.'}]
+# «Компьютеры, которые хочется рассматривать» — блок с Tilda: 4 вертикальных ролика Kinescope.
+# До клика — обложка (content/photos/showcase), плеер подгружается по нажатию (page.js).
+_SHOWCASE=[('iZB2ursYqQ28CPnDg8NLu6','content/photos/showcase/showcase_1.webp'),
+           ('8g7HwUV8nfH667gh697BQ6','content/photos/showcase/showcase_2.webp'),
+           ('hTPTpwowjGvSnw9wSQsYCp','content/photos/showcase/showcase_3.webp'),
+           ('jwPK3mkEbA5hDErqG5n4bR','content/photos/showcase/showcase_4.webp')]
+def _showcase_html():
+    items=[]
+    for n,(vid,src) in enumerate(_SHOWCASE,1):
+        stem,ws=derive(src,[320,540],9/16)
+        sizes='(min-width:64rem) 18rem, 78vw'
+        items.append(
+            f'      <li class="sc__item"><button class="sc__video" type="button" data-kinescope="{esc(vid)}" aria-label="Смотреть видео о сборке {n}">\n'
+            f'        <picture>\n'
+            f'          <source type="image/avif" srcset="{srcset(stem,ws,"avif")}" sizes="{sizes}">\n'
+            f'          <img src="assets/{stem}-{ws[-1]}.webp" srcset="{srcset(stem,ws,"webp")}" sizes="{sizes}" width="{ws[-1]}" height="{round(ws[-1]*16/9)}" alt="Компьютер STAR-COMP: видео {n}" loading="lazy" decoding="async">\n'
+            f'        </picture>\n'
+            f'        <span class="sc__play" aria-hidden="true"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="30"/><path d="M41 29.75 24 19.25v21z"/></svg></span>\n'
+            f'      </button></li>')
+    return ('  <section class="section wrap sc" id="rassmatrivat" aria-labelledby="sc-title">\n'
+            '    <h2 class="section__title" id="sc-title">Компьютеры, которые <span class="sc__accent">хочется рассматривать</span></h2>\n'
+            '    <p class="section__lead">Каждая сборка — это сочетание мощности, эстетики и&nbsp;аккуратной ручной работы.</p>\n'
+            '    <ul class="sc__list">\n'+'\n'.join(items)+'\n    </ul>\n  </section>')
 _test_block=(fill_text(open(os.path.join(ROOT,'src','test.body.html'),encoding='utf-8').read())
+    .replace('{{SHOWCASE}}',_showcase_html())
     .replace('{{TEST_PHOTO}}',_test_photo)
     .replace('{{GIFTS_SECTION}}',GIFTS_SECTION)
     .replace('{{TEST_FAQ}}',faq_html(_TEST_FAQ))
@@ -1153,6 +1177,7 @@ print('тестовая страница test',len(_test))
 # Для правок тестовой страницы они не нужны, поэтому выходим сразу, обновив
 # только три внешних файла, от которых зависит test.html.
 if TEST_ONLY:
+    _run_enc_queue()   # фото, нарезанные для тестовых блоков
     for _f,_data in [('style.css',_css),('page.js',_js),('test.css',open('test.css',encoding='utf-8').read())]:
         open(os.path.join(ROOT,'assets',_f),'w',encoding='utf-8').write(_data)
     print('быстрая сборка: готово test.html + assets/style.css, page.js, test.css')
