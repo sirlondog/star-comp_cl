@@ -264,6 +264,26 @@ html{scroll-behavior:smooth}
   .more{width:auto;margin-top:2rem}
 }
 
+
+/* ---------- «4 шага до вашего нового компьютера» ---------- */
+.steps .section__lead{max-width:none;text-wrap:pretty}
+.steps__grid{margin-top:2.5rem}
+.steps__photo{display:none}
+.steps__list{display:grid;grid-auto-flow:column;grid-auto-columns:min(17rem,82%);gap:1rem;margin-inline:calc(-1 * var(--gutter)) calc(-1 * var(--gutter-r));padding:0 var(--gutter-r) .25rem var(--gutter);list-style:none;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.steps__list::-webkit-scrollbar{display:none}
+.steps__item{scroll-snap-align:start;position:relative;display:flex;flex-direction:column;gap:1.25rem;min-width:0;padding:1.5rem 1.75rem 1.75rem;border:1px solid var(--line);border-radius:1.25rem;background:#0a0a0c}
+.steps__num{display:flex;align-items:center;justify-content:center;width:2.375rem;height:2.375rem;border-radius:50%;background:#fff;color:#1d1d1d;font-size:1rem;font-weight:600;line-height:1;flex:none}
+.steps__item p{margin:0;color:#bdbdc2;font-size:var(--fs-m);line-height:1.45}
+.steps__link{padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+@media (hover:hover){.steps__link:hover{color:#fff}}
+.steps__link:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:.2rem}
+@media (min-width:64rem){
+  .steps__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem;align-items:stretch}
+  .steps__photo{display:block;position:relative;min-height:100%;border:1px solid var(--line);border-radius:1.25rem;overflow:hidden;box-shadow:0 0 6rem rgba(0,0,0,.35)}
+  .steps__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .steps__list{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin:0;padding:0;overflow:visible}
+  .steps__item{min-height:12.5rem}
+}
 /* ---------- Футер: блок контактов ---------- */
 .tfooter{margin-top:0}
 .tf-section{padding-block:1.875rem}

@@ -995,7 +995,13 @@ CONTACT_POPUP=f"""<dialog class="contact-popup" id="contact-popup" aria-label="�
     <div class="cp__footer"><p class="cp__address"><b>Адрес:</b> Заневский пр., 65 к5, 2 этаж<br><span class="cp__muted">Пн-Вс, 11:00-19:00</span></p><a class="cp__mapbtn" href="{esc(S.get('map_url') or 'https://yandex.ru/maps/-/CXbR7LiO')}" target="_blank" rel="noopener">Маршрут</a></div>
   </div>
 </dialog>"""
-body=(fill_text(_body).replace('{{CPU_FILTERS}}',_cpu_filters).replace('{{WHY_PHOTO}}',_why_photo)
+_steps_stem,_steps_ws=derive('content/photos/steps/steps_1.webp',[480,800,1120],4/5)
+_steps_photo=(f'      <picture class="steps__photo">\n'
+        f'        <source type="image/avif" srcset="{srcset(_steps_stem,_steps_ws,"avif")}" sizes="(min-width:64rem) 35rem, 100vw">\n'
+        f'        <img src="assets/{_steps_stem}-{_steps_ws[-1]}.webp" srcset="{srcset(_steps_stem,_steps_ws,"webp")}" sizes="(min-width:64rem) 35rem, 100vw" width="{_steps_ws[-1]}" height="{round(_steps_ws[-1]*5/4)}" alt="Сборка компьютера STAR-COMP" loading="lazy" decoding="async">\n'
+        f'      </picture>') if os.path.exists(os.path.join(ROOT,'content/photos/steps/steps_1.webp')) else ''
+
+body=(fill_text(_body).replace('{{CPU_FILTERS}}',_cpu_filters).replace('{{WHY_PHOTO}}',_why_photo).replace('{{STEPS_PHOTO}}',_steps_photo)
       .replace('{{GIFTS_SECTION}}',GIFTS_SECTION).replace('{{SHOWCASE_SECTION}}',SHOWCASE_SECTION)
       .replace('{{MENU_LINKS}}',menu_links_html(False)))
 
