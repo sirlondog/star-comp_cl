@@ -6,31 +6,30 @@
   "note": "Собран, настроен и протестирован. Можно изменить или дополнить конфигурацию. Забирайте сегодня или закажите доставку с подключением.",
   "photos": [
     {
-      "image": "/content/photos/15846-vercel-v2/15846-vercel-v2_1.webp",
+      "image": "/content/photos/vercel_v3/vercel_v3_1.webp",
       "alt": "Общий вид компьютера"
     },
     {
-      "image": "/content/photos/15846-vercel-v2/15846-vercel-v2_2.webp",
+      "image": "/content/photos/vercel_v3/vercel_v3_5.webp",
       "alt": "Система охлаждения компьютера"
     },
     {
-      "image": "/content/photos/15846-vercel-v2/15846-vercel-v2_3.webp",
+      "image": "/content/photos/vercel_v3/vercel_v3_4.webp",
       "alt": "Оперативная память"
     },
     {
-      "image": "/content/photos/15846-vercel-v2/15846-vercel-v2_5.webp",
+      "image": "/content/photos/vercel_v3/vercel_v3_3.webp",
       "alt": "Видеокарта"
     },
     {
-      "image": "/content/photos/15846-vercel-v2/15846-vercel-v2_4.webp",
+      "image": "/content/photos/vercel_v3/vercel_v3_2.webp",
       "alt": "Корпусные вентиляторы"
-    },
-    {
-      "image": "/content/photos/15846-vercel-v2/15846-vercel-v2_6.webp",
-      "alt": "Материнская плата"
     }
   ],
-  "video": null,
+  "video": {
+    "horizontal": "https://kinescope.io/dC8HZSVtmmPPJaDMXtw38X",
+    "vertical": "https://kinescope.io/dsrVKBqWWigZjQ8JAJygkx"
+  },
   "lead": "",
   "specs": {
     "cpu": "INTEL CORE i5-12400F",
