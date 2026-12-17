@@ -1095,6 +1095,7 @@ print('страница «Ответы на вопросы»',len(_faq_page))
 # (title, description, canonical) и заголовок H1, чтобы страницы не конкурировали
 # в поиске друг с другом и с главной. Все SEO-тексты — в этом блоке.
 _SEO_SLUGS=[]
+_EXTRA_STATIC_PAGES=['remont-kompyuterov-spb']
 def seo_clone(slug,title,desc,h1,keywords=''):
     _SEO_SLUGS.append(slug)
     kw=esc((keywords or '').strip())
@@ -1138,6 +1139,37 @@ _SBORKA_DESC='Сборка компьютеров на заказ в СПб с 2
 _SBORKA_KEYWORDS='сборка компьютера на заказ, сборка ПК СПб, собрать компьютер на заказ, сборка игрового компьютера, подбор комплектующих'
 _SBORKA_H1='СБОРКА КОМПЬЮТЕРОВ НА ЗАКАЗ С ГАРАНТИЕЙ ДО 5 ЛЕТ'
 write_seo_clone('sborka-kompyuterov-na-zakaz',_SBORKA_TITLE,_SBORKA_DESC,_SBORKA_H1,_SBORKA_KEYWORDS)
+
+# ---------- Страница услуги: ремонт компьютеров и ноутбуков ----------
+# Отдельная посадочная /remont-kompyuterov-spb (контент перенесён с Tilda).
+# Шапка/футер/попап контактов — как на главной; ниже блока «Как мы работаем»
+# идут секции главной (отзывы/FAQ/контакты) из page.body.html.
+_srv_body = fill_text(open(os.path.join(ROOT,'src','remont.body.html'),encoding='utf-8').read())
+_srv_menu = fill_text(_body[_body.index('<dialog class="menu"'):]).replace('{{MENU_LINKS}}',menu_links_html(True))
+_srv_main = body[:body.index('<main>')+len('<main>')] + '\n' + _srv_body + body[body.index('  <section class="perks wrap"'):body.index('<dialog class="menu"')] + _srv_menu
+_srv_title = 'Ремонт компьютеров и ноутбуков в Санкт-Петербурге — STAR-COMP'
+_srv_desc = 'Ремонт компьютеров и ноутбуков в СПб: диагностика при вас, честная цена до начала работ, гарантия на ремонт и запчасти. Мастерская у м. Ладожская, возможен выезд.'
+_srv_kw = 'ремонт компьютеров спб, ремонт ноутбуков спб, компьютерный сервис санкт-петербург, ремонт пк спб, мастерская star-comp'
+_srv_head = full[:full.index('<body>')].replace(
+    f'<title>{_HOME_TITLE}</title>', f'<title>{_srv_title}</title>').replace(
+    f'<meta name="description" content="{_HOME_DESC}">', f'<meta name="description" content="{_srv_desc}">').replace(
+    f'<meta name="keywords" content="{_HOME_KEYWORDS}">', f'<meta name="keywords" content="{_srv_kw}">').replace(
+    '<link rel="canonical" href="https://star-comp.ru">', '<link rel="canonical" href="https://star-comp.ru/remont-kompyuterov-spb">').replace(
+    '<meta property="og:url" content="https://star-comp.ru">', '<meta property="og:url" content="https://star-comp.ru/remont-kompyuterov-spb">').replace(
+    f'<meta property="og:title" content="{_HOME_TITLE}">', f'<meta property="og:title" content="{_srv_title}">').replace(
+    f'<meta property="og:description" content="{_HOME_DESC}">', f'<meta property="og:description" content="{_srv_desc}">')
+_srv_ld = {"@context":"https://schema.org","@type":"Service","name":"Ремонт компьютеров и ноутбуков","provider":{"@type":"LocalBusiness","name":"STAR-COMP","telephone":S.get('phone_tel') or '+79939845505',"url":"https://star-comp.ru"},"areaServed":"Санкт-Петербург","url":"https://star-comp.ru/remont-kompyuterov-spb","description":_srv_desc}
+_srv_head = _srv_head.replace('</head>', f'<script type="application/ld+json">{json.dumps(_srv_ld,ensure_ascii=False,separators=(",",":")).replace("</","<\\/")}</script>\n</head>')
+_srv = f'''{_srv_head}<body>
+{_srv_main.replace('{{CARDS_LIST}}',cards_html(_cards_main,True)).replace('{{MORE_HIDDEN}}',_more_hidden()).replace('{{STOCK_SECTION}}',stock_section_html()).replace('{{FOOTER}}',FOOTER_MAIN)}
+<script src="assets/page.js?v={_STAMP}"></script>
+{CONTACT_POPUP}
+</body>
+</html>
+'''
+open(os.path.join(ROOT,'remont-kompyuterov-spb.html'),'w',encoding='utf-8').write(inject_code(_srv))
+print('страница услуги ремонт', len(_srv))
+
 
 # ---------- тестовая страница blocktest: блок «7 причин заказать у нас» ----------
 # Шапка, меню и подвал — от главной; вместо содержимого главной — один тестовый блок.
@@ -1563,6 +1595,8 @@ _home_last=_lastmod(*_common, os.path.join(ROOT,'content','faq.json'), os.path.j
                     os.path.join(ROOT,'src','gifts.body.html'))
 _url_dates=[('https://star-comp.ru', _home_last)]
 for s in _SEO_SLUGS:
+    _url_dates.append((f'https://star-comp.ru/{s}', _home_last))
+for s in _EXTRA_STATIC_PAGES:
     _url_dates.append((f'https://star-comp.ru/{s}', _home_last))
 for s in sorted(_slugs):
     _url_dates.append((f'https://star-comp.ru/{s}', _lastmod(os.path.join(ROOT,'content','builds',f'{s}.json'),

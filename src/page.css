@@ -265,6 +265,67 @@ html{scroll-behavior:smooth}
 }
 
 
+
+/* ---------- Страница услуги (ремонт) ---------- */
+.srv-hero{position:relative;padding:2.5rem 0 1.5rem;overflow:clip}
+.srv-hero__glow{position:absolute;inset:-10% auto auto 50%;width:min(60rem,120vw);height:28rem;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 0%,rgba(0,217,255,.18),rgba(255,61,174,.08) 35%,transparent 70%);pointer-events:none}
+.srv-hero__inner{position:relative}
+.srv-hero__kicker{margin:0 0 .75rem;color:var(--cyan);font-size:var(--fs-s);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.srv-hero__title{margin:0;max-width:62rem;font-size:clamp(2rem,5vw,4.25rem);line-height:1.06;letter-spacing:-.02em;text-wrap:balance}
+.srv-hero__lead{max-width:52rem;margin:1.25rem 0 0;color:#d6d6db;font-size:clamp(1rem,1.8vw,1.25rem);line-height:1.5;text-wrap:pretty}
+.srv-hero__actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}
+.srv-hero__btn{min-width:14rem}
+.srv-hero__btn--ghost{display:inline-flex;align-items:center;justify-content:center;min-height:3.5rem;padding:.75rem 2rem;border:1px solid var(--line);border-radius:3.125rem;color:var(--fg);font-weight:600;transition:transform .2s, border-color .2s}
+@media (hover:hover){.srv-hero__btn--ghost:hover{transform:translateY(-2px);border-color:rgba(242,242,247,.35)}}
+.srv-hero__btn--ghost:focus-visible,.srv-hero__link:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.srv-hero__note{margin:1rem 0 0;color:var(--muted);font-size:var(--fs-m);line-height:1.45}
+.srv-hero__link{padding:0;border:0;background:none;color:var(--fg);font:inherit;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+@media (hover:hover){.srv-hero__link:hover{color:var(--cyan)}}
+.srv-hero__stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;max-width:42rem;margin:2.25rem 0 0;padding:0;list-style:none}
+.srv-hero__stat{min-width:0;padding:1.25rem 0 0;border-top:1px solid var(--line)}
+.srv-hero__stat b{display:block;font-size:clamp(1.75rem,3vw,2.5rem);line-height:1;font-weight:600}
+.srv-hero__star{color:var(--cyan)}
+.srv-hero__stat span{display:block;margin-top:.5rem;color:var(--muted);font-size:var(--fs-s);line-height:1.4}
+.srv-hero__stat a{color:inherit;text-decoration:underline;text-underline-offset:.18em}
+@media (max-width:39.99rem){.srv-hero__stats{grid-template-columns:1fr;gap:.75rem;max-width:none}.srv-hero__stat{display:flex;align-items:baseline;gap:.75rem;padding-top:.75rem}.srv-hero__stat span{margin-top:0}}
+
+.srv-ribbon{padding:0 0 1rem}
+.srv-ribbon__inner{display:grid;gap:1rem}
+.srv-ribbon__item{display:flex;gap:1rem;align-items:flex-start;padding:1.25rem 1.25rem;border:1px solid var(--line);border-radius:1.25rem;background:#0a0a0c}
+.srv-ribbon__icon{flex:none;display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:.875rem;background:rgba(0,217,255,.08);color:var(--cyan)}
+.srv-ribbon__icon svg{width:1.5rem;height:1.5rem}
+.srv-ribbon__item b{display:block;font-size:var(--fs-m);line-height:1.3;font-weight:600}
+.srv-ribbon__item small{display:block;margin-top:.35rem;color:var(--muted);font-size:var(--fs-s);line-height:1.45}
+@media (min-width:64rem){.srv-ribbon__inner{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}}
+
+.srv-price__list{display:grid;margin:2rem 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.srv-price__item{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line);font-size:var(--fs-m);line-height:1.4}
+.srv-price__name{color:#d6d6db}
+.srv-price__val{flex:none;color:var(--fg);font-weight:600;white-space:nowrap}
+.srv-price__cta{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;margin-top:2rem}
+.srv-price__btn{min-width:14rem}
+.srv-price__note{max-width:42rem;margin:0;color:var(--muted);font-size:var(--fs-s);line-height:1.5}
+@media (min-width:64rem){.srv-price__list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3rem}.srv-price__item{padding:1.1rem 0}}
+
+.srv-why__list{display:grid;gap:1rem;margin:2.5rem 0 0;padding:0;list-style:none}
+.srv-why__item{position:relative;min-width:0;padding:1.5rem 1.75rem;border:1px solid var(--line);border-radius:1.25rem;background:#0a0a0c}
+.srv-why__num{display:flex;align-items:center;justify-content:center;width:2.375rem;height:2.375rem;margin-bottom:1rem;border-radius:50%;background:#fff;color:#1d1d1d;font-size:1rem;font-weight:600;line-height:1}
+.srv-why__item h3{margin:0;font-weight:600;font-size:var(--fs-l);line-height:1.3}
+.srv-why__item p{margin:.5rem 0 0;color:#bdbdc2;font-size:var(--fs-m);line-height:1.45}
+.srv-why__item--cta{display:flex;flex-direction:column;justify-content:center;border-color:var(--cyan);background:var(--cyan);color:#0a0a0c}
+.srv-why__item--cta p{color:#0a0a0c}
+@media (min-width:64rem){.srv-why__list{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem}.srv-why__item{padding:1.5rem 1.5rem 1.75rem}}
+
+.srv-steps__list{display:grid;gap:1rem;margin:2.5rem 0 0;padding:0;list-style:none}
+.srv-steps__item{display:flex;gap:1.25rem;align-items:flex-start;padding:1.5rem 1.5rem;border:1px solid var(--line);border-radius:1.25rem;background:#0a0a0c}
+.srv-steps__num{flex:none;display:flex;align-items:center;justify-content:center;width:2.375rem;height:2.375rem;border-radius:50%;background:#fff;color:#1d1d1d;font-size:1rem;font-weight:600;line-height:1}
+.srv-steps__item b{display:block;font-size:var(--fs-l);line-height:1.3;font-weight:600}
+.srv-steps__item p{margin:.5rem 0 0;color:#bdbdc2;font-size:var(--fs-m);line-height:1.45}
+.srv-steps__item--accent{border-color:rgba(0,217,255,.35);background:linear-gradient(180deg,rgba(0,217,255,.08),rgba(10,10,12,1))}
+.srv-steps__btn{margin-top:1rem;display:inline-flex;align-items:center;justify-content:center;min-height:3.125rem;padding:.5rem 1.5rem;border:0;border-radius:3.125rem;background:var(--cyan);color:#0a0a0c;font-weight:600;cursor:pointer;transition:transform .2s}
+@media (hover:hover){.srv-steps__btn:hover{transform:translateY(-2px)}}
+.srv-steps__btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (min-width:64rem){.srv-steps__list{grid-template-columns:repeat(5,minmax(0,1fr));gap:1.25rem}.srv-steps__item{flex-direction:column;gap:1rem;padding:1.5rem 1.25rem 1.75rem}}
 /* ---------- «4 шага до вашего нового компьютера» ---------- */
 .steps .section__lead{max-width:none;text-wrap:pretty}
 .steps__grid{margin-top:2.5rem}
