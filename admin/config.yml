@@ -317,7 +317,7 @@ collections:
   - name: cards
     label: Блоки на главной
     icon: computer
-    description: Два блока на главной — «Последние проекты нашей мастерской» и «Компьютеры в наличии»
+    description: Блоки на главной — «Последние проекты нашей мастерской», «Компьютеры в наличии» и «Видео сборок»
     files:
       - name: cards
         label: Последние проекты
@@ -425,6 +425,52 @@ collections:
             summary: '{{name}} — от {{price_from}} ₽'
             hint: 'Порядок в списке = порядок на странице. Кнопками вверх/вниз можно менять карточки местами'
             fields: *card_fields
+
+      - name: showcase
+        label: Видео сборок
+        file: content/showcase.json
+        format: json
+        fields:
+          - name: hidden
+            label: Скрыть блок
+            widget: boolean
+            required: false
+            default: false
+            hint: 'Ползунок «Скрыть»: включён — блока «Компьютеры, которые хочется рассматривать» нет на главной'
+          - name: title
+            label: Заголовок блока
+            widget: string
+            hint: 'Например: Компьютеры, которые хочется рассматривать'
+          - name: lead
+            label: Текст под заголовком
+            widget: text
+            required: false
+            hint: 'Пусто = без текста'
+          - name: videos
+            label: Видео
+            label_singular: видео
+            widget: list
+            add_to_top: false
+            collapsed: true
+            required: false
+            summary: '{{video}}'
+            hint: 'Кнопка «Добавить видео» — новый ролик. Порядок в списке = порядок на сайте, на компьютере в ряд по 4. Кнопками вверх/вниз меняются местами, крестиком удаляются'
+            fields:
+              - name: video
+                label: Ссылка на видео Kinescope
+                widget: string
+                hint: 'Вставьте ссылку вида https://kinescope.io/iZB2ursYqQ28CPnDg8NLu6 или только код ролика. Видео вертикальное, 9:16'
+              - name: cover
+                label: Обложка
+                widget: image
+                required: false
+                hint: 'Вертикальное фото 9:16 — видно до нажатия. Если не загружать, обложкой станет первый кадр ролика с Kinescope'
+              - name: hide
+                label: Скрыть видео
+                widget: boolean
+                required: false
+                default: false
+                hint: 'Включён — ролика нет на сайте, но ссылка сохраняется: выключите ползунок, чтобы вернуть'
 
   - name: builds
     label: Страницы сборок

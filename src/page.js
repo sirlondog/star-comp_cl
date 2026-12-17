@@ -107,20 +107,70 @@
   });
 })();
 
-// «Компьютеры, которые хочется рассматривать»: по нажатию на обложку
-// вместо неё встаёт плеер Kinescope и сразу запускает ролик.
+// «Компьютеры, которые хочется рассматривать»: по нажатию плеер Kinescope
+// создаётся через их API ПОД обложкой, а обложка уходит только когда видео
+// реально играет (+ небольшая задержка: новый плеер рапортует о старте раньше,
+// чем рисует кадр) — так нет белого экрана, как и в видео на страницах сборок.
 (function () {
   var list = document.querySelector('.sc__list');
   if (!list) return;
+  var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var factoryReady = null, players = [], n = 0;
+  function api() {
+    if (!factoryReady) factoryReady = new Promise(function (resolve) {
+      window.onKinescopeIframeAPIReady = resolve;
+      var s = document.createElement('script');
+      s.src = 'https://player.kinescope.io/latest/iframe.player.js';
+      document.head.appendChild(s);
+    });
+    return factoryReady;
+  }
+  function pauseOthers(me) {
+    players.forEach(function (p) { if (p !== me) try { p.pause(); } catch (e) {} });
+  }
   list.addEventListener('click', function (e) {
     var btn = e.target.closest('.sc__video');
     if (!btn) return;
-    var f = document.createElement('iframe');
-    f.src = 'https://kinescope.io/embed/' + btn.dataset.kinescope + '?autoplay=1&playsinline=1';
-    f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
-    f.allowFullscreen = true;
-    f.title = btn.getAttribute('aria-label') || 'Видео';
-    f.className = 'sc__frame';
-    btn.replaceWith(f);
+    var item = btn.closest('.sc__item');
+    if (item.classList.contains('is-loading') || item.classList.contains('is-playing')) return;
+    item.classList.add('is-loading');
+    var slot = document.createElement('div');
+    slot.className = 'sc__slot';
+    slot.id = 'sc-slot-' + (++n);
+    item.insertBefore(slot, btn);
+    var shown = false;
+    function reveal() {
+      if (shown) return;
+      shown = true;
+      item.classList.remove('is-loading');
+      item.classList.add('is-playing');
+    }
+    // страховка: если плеер так и не сообщил о старте — открываем его как есть,
+    // дальше можно нажать кнопку в самом плеере
+    var fallback = setTimeout(reveal, 6000);
+    api().then(function (factory) {
+      return factory.create(slot.id, {
+        url: 'https://kinescope.io/' + item.dataset.kinescope,
+        behavior: { autoPlay: true, muted: ios, playsInline: true, loop: false }
+      });
+    }).then(function (p) {
+      players.push(p);
+      var f = item.querySelector('iframe');
+      if (f) f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+      p.on(p.Events.Playing, function () {
+        pauseOthers(p);
+        clearTimeout(fallback);
+        setTimeout(reveal, 1200);
+      });
+    }).catch(function () {
+      clearTimeout(fallback);
+      slot.remove();
+      var f = document.createElement('iframe');
+      f.src = 'https://kinescope.io/embed/' + item.dataset.kinescope + '?autoplay=1&playsinline=1';
+      f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+      f.allowFullscreen = true;
+      item.insertBefore(f, btn);
+      setTimeout(reveal, 2500);
+    });
   });
 })();

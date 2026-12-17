@@ -1,0 +1,27 @@
+{
+  "hidden": false,
+  "title": "Компьютеры, которые хочется рассматривать",
+  "lead": "Каждая сборка — это сочетание мощности, эстетики и аккуратной ручной работы.",
+  "videos": [
+    {
+      "video": "https://kinescope.io/iZB2ursYqQ28CPnDg8NLu6",
+      "cover": "/content/photos/showcase/showcase_1.webp",
+      "hide": false
+    },
+    {
+      "video": "https://kinescope.io/8g7HwUV8nfH667gh697BQ6",
+      "cover": "/content/photos/showcase/showcase_2.webp",
+      "hide": false
+    },
+    {
+      "video": "https://kinescope.io/hTPTpwowjGvSnw9wSQsYCp",
+      "cover": "/content/photos/showcase/showcase_3.webp",
+      "hide": false
+    },
+    {
+      "video": "https://kinescope.io/jwPK3mkEbA5hDErqG5n4bR",
+      "cover": "/content/photos/showcase/showcase_4.webp",
+      "hide": false
+    }
+  ]
+}

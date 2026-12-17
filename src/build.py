@@ -923,6 +923,46 @@ GIFTS_SECTION=(fill_text(open(os.path.join(ROOT,'src','gifts.body.html'),encodin
     .replace('{{GIFT_ANTIVIRUS}}',_gift_antivirus)
     .replace('{{GIFT_MOUSE}}',_gift_mouse))
 
+# ---------- блок «Компьютеры, которые хочется рассматривать»: вертикальные ролики Kinescope ----------
+# Данные — content/showcase.json (админка: «Блоки на главной» → «Видео сборок»).
+# До клика — обложка: своё фото или, если его нет, первый кадр ролика с Kinescope.
+# Плеер подключается по нажатию (page.js), обложка уходит, когда видео уже играет.
+_SC=load_content('showcase.json',{})
+def _kcode(x):
+    """Код ролика из ссылки kinescope.io/… или из самого кода."""
+    x=str(x or '').strip().rstrip('/')
+    return x.split('/')[-1].split('?')[0] if x else ''
+def showcase_section_html():
+    if _SC.get('hidden'): return ''
+    items=[]
+    sizes='(min-width:64rem) 18rem, 78vw'
+    for v in _SC.get('videos') or []:
+        vid=_kcode(v.get('video'))
+        if not vid or v.get('hide'): continue
+        n=len(items)+1
+        label=f'Смотреть видео {n}: компьютер STAR-COMP'
+        cover=(v.get('cover') or '').strip()
+        if cover and os.path.exists(os.path.join(ROOT,cover.lstrip('/'))):
+            stem,ws=derive(cover,[320,540],9/16)
+            pic=(f'        <picture>\n'
+                 f'          <source type="image/avif" srcset="{srcset(stem,ws,"avif")}" sizes="{sizes}">\n'
+                 f'          <img src="assets/{stem}-{ws[-1]}.webp" srcset="{srcset(stem,ws,"webp")}" sizes="{sizes}" width="{ws[-1]}" height="{round(ws[-1]*16/9)}" alt="" loading="lazy" decoding="async">\n'
+                 f'        </picture>\n')
+        else:
+            pic=(f'        <img src="https://kinescope.io/{esc(vid)}/poster.jpg" width="540" height="960" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">\n')
+        items.append(
+            f'      <li class="sc__item" data-kinescope="{esc(vid)}"><button class="sc__video" type="button" aria-label="{label}">\n'
+            f'{pic}'
+            f'        <span class="sc__play" aria-hidden="true"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="30"/><path d="M41 29.75 24 19.25v21z"/></svg></span>\n'
+            f'      </button></li>')
+    if not items: return ''
+    title=txt(_SC.get('title') or 'Компьютеры, которые хочется рассматривать')
+    lead=f'\n    <p class="section__lead">{txt(_SC.get("lead"))}</p>' if _SC.get('lead') else ''
+    return (f'  <section class="section wrap sc" id="video-sborok" aria-labelledby="sc-title">\n'
+            f'    <h2 class="section__title" id="sc-title">{title}</h2>{lead}\n'
+            f'    <ul class="sc__list">\n'+'\n'.join(items)+'\n    </ul>\n  </section>')
+SHOWCASE_SECTION=showcase_section_html()
+
 # ---------- главная страница ----------
 _street=esc(S.get('street_address') or 'Заневский пр., 65 к5, 2 этаж')
 _postal=esc(S.get('postal_code') or '195112')
@@ -956,7 +996,8 @@ CONTACT_POPUP=f"""<dialog class="contact-popup" id="contact-popup" aria-label="�
   </div>
 </dialog>"""
 body=(fill_text(_body).replace('{{CPU_FILTERS}}',_cpu_filters).replace('{{WHY_PHOTO}}',_why_photo)
-      .replace('{{GIFTS_SECTION}}',GIFTS_SECTION).replace('{{MENU_LINKS}}',menu_links_html(False)))
+      .replace('{{GIFTS_SECTION}}',GIFTS_SECTION).replace('{{SHOWCASE_SECTION}}',SHOWCASE_SECTION)
+      .replace('{{MENU_LINKS}}',menu_links_html(False)))
 
 _HOME_TITLE='STAR-COMP - сборка компьютеров на заказ'
 _HOME_DESC='Игровые и рабочие компьютеры на заказ в СПб с 2009 года: 20+ готовых ПК в наличии, гарантия до 5 лет. Шоурум у м. Ладожская, доставка 0 ₽.'
@@ -1126,31 +1167,7 @@ _test_reviews=f'<div class="wrap">\n{REVIEWS_HTML}\n  </div>' if _TEST_REVIEWS_O
 # «Ответы на вопросы» на тестовой странице: тот же faq_html, что и на страницах сборок.
 _TEST_FAQ=[{'question':'Можно ли сдать свой компьютер?',
             'answer':'Да, вы можете сдать свой компьютер в трейд-ин и получить скидку на новый компьютер.'}]
-# «Компьютеры, которые хочется рассматривать» — блок с Tilda: 4 вертикальных ролика Kinescope.
-# До клика — обложка (content/photos/showcase), плеер подгружается по нажатию (page.js).
-_SHOWCASE=[('iZB2ursYqQ28CPnDg8NLu6','content/photos/showcase/showcase_1.webp'),
-           ('8g7HwUV8nfH667gh697BQ6','content/photos/showcase/showcase_2.webp'),
-           ('hTPTpwowjGvSnw9wSQsYCp','content/photos/showcase/showcase_3.webp'),
-           ('jwPK3mkEbA5hDErqG5n4bR','content/photos/showcase/showcase_4.webp')]
-def _showcase_html():
-    items=[]
-    for n,(vid,src) in enumerate(_SHOWCASE,1):
-        stem,ws=derive(src,[320,540],9/16)
-        sizes='(min-width:64rem) 18rem, 78vw'
-        items.append(
-            f'      <li class="sc__item"><button class="sc__video" type="button" data-kinescope="{esc(vid)}" aria-label="Смотреть видео о сборке {n}">\n'
-            f'        <picture>\n'
-            f'          <source type="image/avif" srcset="{srcset(stem,ws,"avif")}" sizes="{sizes}">\n'
-            f'          <img src="assets/{stem}-{ws[-1]}.webp" srcset="{srcset(stem,ws,"webp")}" sizes="{sizes}" width="{ws[-1]}" height="{round(ws[-1]*16/9)}" alt="Компьютер STAR-COMP: видео {n}" loading="lazy" decoding="async">\n'
-            f'        </picture>\n'
-            f'        <span class="sc__play" aria-hidden="true"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="30"/><path d="M41 29.75 24 19.25v21z"/></svg></span>\n'
-            f'      </button></li>')
-    return ('  <section class="section wrap sc" id="rassmatrivat" aria-labelledby="sc-title">\n'
-            '    <h2 class="section__title" id="sc-title">Компьютеры, которые <span class="sc__accent">хочется рассматривать</span></h2>\n'
-            '    <p class="section__lead">Каждая сборка — это сочетание мощности, эстетики и&nbsp;аккуратной ручной работы.</p>\n'
-            '    <ul class="sc__list">\n'+'\n'.join(items)+'\n    </ul>\n  </section>')
 _test_block=(fill_text(open(os.path.join(ROOT,'src','test.body.html'),encoding='utf-8').read())
-    .replace('{{SHOWCASE}}',_showcase_html())
     .replace('{{TEST_PHOTO}}',_test_photo)
     .replace('{{GIFTS_SECTION}}',GIFTS_SECTION)
     .replace('{{TEST_FAQ}}',faq_html(_TEST_FAQ))
