@@ -26,6 +26,9 @@ import sys
 import paramiko
 
 MANIFEST = '.deploy-manifest.json'
+# маленькие служебные файлы грузим всегда, даже если хэш совпал с манифестом:
+# так на сервере гарантированно лежит актуальная версия
+ALWAYS_UPLOAD = {'.htaccess'}
 
 
 def secret(name):
@@ -104,6 +107,9 @@ def main():
 
     changed = []
     for rel, digest in sorted(local.items()):
+        if rel in ALWAYS_UPLOAD:
+            changed.append(rel)
+            continue
         if old.get(rel) == digest:
             continue
         if not have_manifest and remote_size(rel) == sizes[rel]:

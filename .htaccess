@@ -34,28 +34,43 @@ ErrorDocument 404 /404.html
 
 <IfModule mod_expires.c>
   ExpiresActive On
-  # HTML всегда свежий, чтобы после заливки сразу видны правки
+  # HTML, sitemap и robots: браузер каждый раз сверяется с сервером (ETag),
+  # поэтому правки видны сразу после заливки, а без изменений приходит короткий ответ 304
   ExpiresByType text/html "access plus 0 seconds"
-  # CSS и JS имеют метку ?v=... и меняются вместе с ней
-  ExpiresByType text/css "access plus 1 month"
-  ExpiresByType application/javascript "access plus 1 month"
-  # Картинки и шрифты: имена меняются редко, кэшируем надолго
+  ExpiresByType application/xml "access plus 0 seconds"
+  ExpiresByType text/xml "access plus 0 seconds"
+  ExpiresByType text/plain "access plus 0 seconds"
+  # CSS и JS подключаются с меткой ?v=... и меняют адрес при каждой сборке
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  # Картинки и шрифты: при смене фото или кадра меняется имя файла
   ExpiresByType image/avif "access plus 1 year"
   ExpiresByType image/webp "access plus 1 year"
   ExpiresByType image/png "access plus 1 year"
   ExpiresByType image/jpeg "access plus 1 year"
   ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType image/x-icon "access plus 1 month"
+  ExpiresByType image/vnd.microsoft.icon "access plus 1 month"
   ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>
 
 <IfModule mod_headers.c>
-  # Долгий кэш для статичных картинок и шрифтов
-  <FilesMatch "\.(avif|webp|jpe?g|png|woff2)$">
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
+  <FilesMatch "\.(avif|webp|jpe?g|png|woff2)$">
+    Header set Cache-Control "public, max-age=31536000"
+  </FilesMatch>
+  <FilesMatch "\.(svg|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
 
-  # Заголовки безопасности
-  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+  # Заголовки безопасности (http -> https перенаправляет nginx, сюда приходят только https-запросы)
+  Header always set Strict-Transport-Security "max-age=31536000"
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "SAMEORIGIN"
