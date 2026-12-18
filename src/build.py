@@ -978,7 +978,7 @@ _why_photo=(f'      <picture class="why__photo">\n'
             f'      </picture>')
 # popup контактов (вариант 4 без логотипа) — общий для всех страниц
 _soc_links = (S.get('socials') or {})
-_cp_tg = esc(_soc_links.get('telegram') or 'https://t.me/ST_COMP')
+_cp_tg = esc(_soc_links.get('telegram') or 'https://t.me/star_comp_spb_bot')
 _cp_max = esc(_soc_links.get('max') or '#')
 _cp_vk = esc(_soc_links.get('vk') or 'https://vk.com/star_comp_spb')
 CONTACT_POPUP=f"""<dialog class="contact-popup" id="contact-popup" aria-label="Свяжитесь с нами">
