@@ -988,6 +988,7 @@ CONTACT_POPUP=f"""<dialog class="contact-popup" id="contact-popup" aria-label="�
     <button class="menu__close cp__close" type="button" aria-label="Закрыть">×</button>
     <div class="cp__top"><h2 class="cp__title">Свяжитесь с нами</h2><p class="cp__lead">Выберите удобный канал — ответим быстро.</p></div>
     <div class="cp__list">
+      <a class="cp__item cp__item--accent" href="{_JIVO_HREF}" data-jivo-chat><span class="cp__icon cp__icon--text">💬</span><span class="cp__text"><b>Онлайн-чат</b><small>Написать оператору</small></span><span class="cp__arr">→</span></a>
       <a class="cp__item" href="{_cp_tg}" target="_blank" rel="noopener"><span class="cp__icon">{svg('tg-white.svg','aria-hidden="true"',os.path.join(ROOT,'assets','footer')+os.sep)}</span><span class="cp__text"><b>Telegram</b><small>Написать в мессенджер</small></span><span class="cp__arr">→</span></a>
       <a class="cp__item" href="{_cp_max}" target="_blank" rel="noopener"><span class="cp__icon">{svg('max-white.svg','aria-hidden="true"',os.path.join(ROOT,'assets','footer')+os.sep)}</span><span class="cp__text"><b>MAX</b><small>Написать в MAX</small></span><span class="cp__arr">→</span></a>
       <a class="cp__item" href="{_cp_vk}" target="_blank" rel="noopener"><span class="cp__icon">{svg('vk-white.svg','aria-hidden="true"',os.path.join(ROOT,'assets','footer')+os.sep)}</span><span class="cp__text"><b>ВКонтакте</b><small>Сообщество STAR-COMP</small></span><span class="cp__arr">→</span></a>
@@ -1481,7 +1482,7 @@ def body_html(d):
       <div class="product__cost">
         <p class="product__label">Стоимость:</p>
         <p class="product__price">{'от&nbsp;' if _p_show_from else ''}{money(_p_price)}</p>
-        <a class="tf-ya-btn product__contact" href="{_JIVO_HREF}">Связаться</a>
+        <a class="tf-ya-btn product__contact" href="{_JIVO_HREF}" data-contact-popup>Связаться</a>
       </div>
       {note}
     </div>

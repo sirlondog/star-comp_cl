@@ -49,8 +49,7 @@
 })();
 
 // Попап контактов: вариант 4 (action-карточки), без логотипа.
-// Оставляем как запасной канал: если Jivosite не загрузился, кнопки «Связаться»
-// откроют этот попап вместо ошибки.
+// Это и есть меню выбора способа связи: его открывают все кнопки «Связаться».
 (function () {
   function openCP() {
     var dlg = document.getElementById('contact-popup');
@@ -66,13 +65,12 @@
   });
 })();
 
-// Кнопки «Связаться» на всех страницах открывают чат Jivosite.
-// В href записана ссылка, которую дала Jivo: javascript:jivo_api.open({start:'menu'}).
+// Пункт «Онлайн-чат» внутри меню контактов открывает Jivosite.
 // jivo_api появляется только после загрузки бандла виджета (у виджета включён
 // enable_bundle_wait), поэтому клик перехватываем: если API ещё нет, форсируем
 // загрузку через jivo_init() и ждём появления jivo_api до 10 секунд.
 (function () {
-  var SELECTOR = 'a[href^="javascript:jivo_api.open"]';
+  var SELECTOR = '[data-jivo-chat]';
   var waitTimer = null;
 
   function openJivo() {
@@ -89,6 +87,8 @@
     var a = e.target.closest && e.target.closest(SELECTOR);
     if (!a) return;
     e.preventDefault(); // не выполняем javascript: до загрузки API виджета
+    var dlg = a.closest('dialog');
+    if (dlg && dlg.open) dlg.close(); // иначе чат окажется под модальным меню
     if (openJivo()) return;
     if (typeof window.jivo_init === 'function') {
       try { window.jivo_init(); } catch (err) {}
