@@ -33,6 +33,8 @@ H=load_content('home.json',{})                # тексты главной
 P=load_content('perks.json',{}).get('perks') or []  # блок «Наши преимущества»
 F=load_content('faq.json',{})                 # вопросы и ответы (управляется в админке)
 _codes=load_content('codes.json',{})          # коды счётчиков для всех страниц
+# Ссылка на открытие чата Jivosite (кнопки «Связаться» и другие контакты).
+_JIVO_HREF="javascript:jivo_api.open({start:'menu'})"
 
 def inject_code(html):
     """Вставляет коды из CMS: head_code — перед </head>, body_code — перед </body>.
@@ -1479,7 +1481,7 @@ def body_html(d):
       <div class="product__cost">
         <p class="product__label">Стоимость:</p>
         <p class="product__price">{'от&nbsp;' if _p_show_from else ''}{money(_p_price)}</p>
-        <button class="tf-ya-btn product__contact" type="button" data-contact-popup>Связаться</button>
+        <a class="tf-ya-btn product__contact" href="{_JIVO_HREF}">Связаться</a>
       </div>
       {note}
     </div>

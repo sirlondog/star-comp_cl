@@ -49,17 +49,59 @@
 })();
 
 // Попап контактов: вариант 4 (action-карточки), без логотипа.
+// Оставляем как запасной канал: если Jivosite не загрузился, кнопки «Связаться»
+// откроют этот попап вместо ошибки.
 (function () {
   function openCP() {
     var dlg = document.getElementById('contact-popup');
     if (!dlg || !dlg.showModal || dlg.open) return;
     var x=window.scrollX,y=window.scrollY; dlg.showModal(); window.scrollTo(x,y); requestAnimationFrame(function(){window.scrollTo(x,y);});
   }
+  window.__starCompOpenContactPopup = openCP;
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('[data-contact-popup]');
     if (t) { e.preventDefault(); var inDlg=t.closest('dialog'); if (inDlg && inDlg.open && inDlg.id!=='contact-popup') inDlg.close(); openCP(); return; }
     var cp = document.getElementById('contact-popup');
     if (cp && cp.open && (e.target === cp || e.target.closest('.cp__close'))) cp.close();
+  });
+})();
+
+// Кнопки «Связаться» на всех страницах открывают чат Jivosite.
+// В href записана ссылка, которую дала Jivo: javascript:jivo_api.open({start:'menu'}).
+// jivo_api появляется только после загрузки бандла виджета (у виджета включён
+// enable_bundle_wait), поэтому клик перехватываем: если API ещё нет, форсируем
+// загрузку через jivo_init() и ждём появления jivo_api до 10 секунд.
+(function () {
+  var SELECTOR = 'a[href^="javascript:jivo_api.open"]';
+  var waitTimer = null;
+
+  function openJivo() {
+    if (!window.jivo_api || typeof window.jivo_api.open !== 'function') return false;
+    try { window.jivo_api.open({start: 'menu'}); return true; }
+    catch (err) { return false; }
+  }
+
+  function fallback() {
+    if (typeof window.__starCompOpenContactPopup === 'function') window.__starCompOpenContactPopup();
+  }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest(SELECTOR);
+    if (!a) return;
+    e.preventDefault(); // не выполняем javascript: до загрузки API виджета
+    if (openJivo()) return;
+    if (typeof window.jivo_init === 'function') {
+      try { window.jivo_init(); } catch (err) {}
+    }
+    if (waitTimer) clearInterval(waitTimer);
+    var tries = 0;
+    waitTimer = setInterval(function () {
+      if (openJivo() || ++tries >= 100) { // до 10 секунд
+        clearInterval(waitTimer);
+        waitTimer = null;
+        if (tries >= 100) fallback();
+      }
+    }, 100);
   });
 })();
 
