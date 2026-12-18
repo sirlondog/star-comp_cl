@@ -1204,8 +1204,8 @@ _TEST_REVIEWS_ON=False
 
 # Картинки для перенесённых блоков: original лежит в content/photos, сборщик
 # делает webp/avif в assets/ (CSS ссылается на webp-варианты).
-_tb1_stem,_tb1_ws=derive('content/photos/tilda-blocks/1_.webp',[960],4/3)
-_tb2_stem,_tb2_ws=derive('content/photos/tilda-blocks/win.png',[380],380/480)
+_tb1_stem,_tb1_ws=derive('content/photos/tilda-blocks/tilda-blocks_1.webp',[960],4/3)
+_tb2_stem,_tb2_ws=derive('content/photos/tilda-blocks/tilda-blocks_2.png',[380],380/480)
 
 _test_photo=(f'        <picture>\n'
              f'          <source type="image/avif" srcset="{srcset(_bt_stem,_bt_ws,"avif")}" sizes="(min-width:65rem) 44vw, 100vw">\n'
@@ -1646,8 +1646,8 @@ _STATIC={'favicon.svg','icon-192.png','og-home.jpg','gilroy-regular.woff2','gilr
 
          'style.css','page.js','inner.css','inner.js','blocktest.css','test.css',
          # фото перенесённых блоков лежат в CSS, поэтому в HTML они не встречаются
-         'tilda-blocks/1_-960.webp','tilda-blocks/1_-960.avif',
-         'tilda-blocks/win-380.webp','tilda-blocks/win-380.avif',
+         'tilda-blocks/tilda-blocks_1-960.webp','tilda-blocks/tilda-blocks_1-960.avif',
+         'tilda-blocks/tilda-blocks_2-380.webp','tilda-blocks/tilda-blocks_2-380.avif',
          # готовые файлы, которые сборщик не создаёт: фото первого экрана и аватарки отзывов
          'hero-600.avif','hero-800.avif','hero-1000.avif','hero-600.webp','hero-800.webp','hero-1000.webp'}
 for _ava in ('ava-1','ava-2','ava-3','ava-4','ava-5'):

@@ -247,7 +247,7 @@ html{scroll-behavior:smooth}
   grid-column:1;
   grid-row:1 / span 4;
   overflow:hidden;
-  background-image:url('tilda-blocks/1_-960.webp');
+  background-image:url('tilda-blocks/tilda-blocks_1-960.webp');
   background-size:296.9%;
   background-position:25.31% 64.149%;
   background-repeat:no-repeat;
@@ -264,7 +264,7 @@ html{scroll-behavior:smooth}
   grid-column:3;
   grid-row:2 / span 3;
   overflow:hidden;
-  background-image:url('tilda-blocks/win-380.webp');
+  background-image:url('tilda-blocks/tilda-blocks_2-380.webp');
   background-size:cover;
   background-position:center;
 }
