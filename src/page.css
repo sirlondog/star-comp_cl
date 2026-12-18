@@ -279,13 +279,13 @@ html{scroll-behavior:smooth}
 .tb-win__label{top:273px;left:29px;right:29px;font:600 18px/23px Gilroy,Arial,sans-serif}
 .tb-win__text{top:301px;left:30px;right:30px;font:400 18px/23px Gilroy,Arial,sans-serif;opacity:.8}
 
-@media (max-width:1199px){
-  .tb-head__inner{max-width:360px;padding:40px 10px 0}
+@media (max-width:63.99rem){
+  .tb-head__inner{max-width:calc(36rem + var(--gutter) + var(--gutter-r));padding:40px var(--gutter-r) 0 var(--gutter)}
   .tb-head__title{font-size:34px}
   .tb-head__lead{margin-top:15px;font-size:18px;line-height:1.25}
   .tb-features__inner{
-    max-width:360px;
-    padding:0 10px 70px;
+    max-width:calc(36rem + var(--gutter) + var(--gutter-r));
+    padding:40px var(--gutter-r) 70px var(--gutter);
     display:flex;
     flex-direction:column;
     gap:20px;
