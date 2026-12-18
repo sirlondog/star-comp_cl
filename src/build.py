@@ -1000,10 +1000,10 @@ _steps_photo=(f'      <picture class="steps__photo">\n'
         f'        <source type="image/avif" srcset="{srcset(_steps_stem,_steps_ws,"avif")}" sizes="(min-width:64rem) 35rem, 100vw">\n'
         f'        <img src="assets/{_steps_stem}-{_steps_ws[-1]}.webp" srcset="{srcset(_steps_stem,_steps_ws,"webp")}" sizes="(min-width:64rem) 35rem, 100vw" width="{_steps_ws[-1]}" height="{round(_steps_ws[-1]*5/4)}" alt="Сборка компьютера STAR-COMP" loading="lazy" decoding="async">\n'
         f'      </picture>') if os.path.exists(os.path.join(ROOT,'content/photos/steps/steps_1.webp')) else ''
-_wp_stem,_wp_ws=derive('content/photos/workplace/workplace_1.jpg',[480,800,1200],4/3)
+_wp_stem,_wp_ws=derive('content/photos/workplace/workplace_1.jpg',[640,960,1280,1600],4/3)
 _workplace_photo=(f'      <picture class="workplace__photo">\n'
-        f'        <source type="image/avif" srcset="{srcset(_wp_stem,_wp_ws,"avif")}" sizes="(min-width:64rem) 38rem, 100vw">\n'
-        f'        <img src="assets/{_wp_stem}-{_wp_ws[-1]}.webp" srcset="{srcset(_wp_stem,_wp_ws,"webp")}" sizes="(min-width:64rem) 38rem, 100vw" width="{_wp_ws[-1]}" height="{round(_wp_ws[-1]*3/4)}" alt="Готовое рабочее место с компьютером STAR-COMP" loading="lazy" decoding="async">\n'
+        f'        <source type="image/avif" srcset="{srcset(_wp_stem,_wp_ws,"avif")}" sizes="(min-width:64rem) min(72.5rem, calc(100vw - 2.5rem)), calc(100vw - 3rem)">\n'
+        f'        <img src="assets/{_wp_stem}-{_wp_ws[-1]}.webp" srcset="{srcset(_wp_stem,_wp_ws,"webp")}" sizes="(min-width:64rem) min(72.5rem, calc(100vw - 2.5rem)), calc(100vw - 3rem)" width="{_wp_ws[-1]}" height="{round(_wp_ws[-1]*3/4)}" alt="Готовое рабочее место с компьютером STAR-COMP" loading="lazy" decoding="async">\n'
         f'      </picture>') if os.path.exists(os.path.join(ROOT,'content/photos/workplace/workplace_1.jpg')) else ''
 
 body=(fill_text(_body).replace('{{CPU_FILTERS}}',_cpu_filters).replace('{{WHY_PHOTO}}',_why_photo).replace('{{STEPS_PHOTO}}',_steps_photo).replace('{{WORKPLACE_PHOTO}}',_workplace_photo)
