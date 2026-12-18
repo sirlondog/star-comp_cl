@@ -757,7 +757,7 @@ html{scroll-behavior:smooth}
 
 
 /* 100px между указанными блоками на всех ширинах (padding секций 30+30 + margin-top 40) */
-#konfiguracii + #v-nalichii,
+#v-nalichii + #konfiguracii,
 #v-nalichii + #pochemu-my,
 #otzivy,
 #otzivy + #faq,
