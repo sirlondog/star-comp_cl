@@ -341,7 +341,7 @@ html{scroll-behavior:smooth}
 @media (min-width:64rem){
   .workplace__grid{display:block}
   .workplace__photo{margin:0 0 2.5rem}
-  .workplace__photo img{aspect-ratio:auto}
+  .workplace__photo img{aspect-ratio:8/3;object-position:center 35%}
   .workplace__list{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
 }
 
