@@ -41,7 +41,7 @@ ul{list-style:none}
 /* как на страницах сборок: плавающая пилюля поверх контента,
    только логотип и бургер — соцсети, телефон и режим работы убраны */
 .header{position:fixed;left:0;right:0;top:max(var(--gutter),calc((100vw - var(--container))/2));z-index:5;padding-block:0}
-.header__bar{display:flex;align-items:center;gap:1.25rem;height:3.75rem;padding:0 .5rem 0 .625rem;border-radius:1.875rem;background:var(--panel);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.header__bar{display:flex;align-items:center;gap:1.25rem;height:3.75rem;padding:0 .5rem 0 .625rem;border-radius:1.875rem;background:rgba(38,40,54,.2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .logo{display:flex;align-items:center;gap:.875rem;margin-right:auto;text-decoration:none}
 .logo__icon{width:2.875rem;height:2.875rem}
 .logo__word{width:auto;height:1.0625rem}
@@ -92,6 +92,7 @@ ul{list-style:none}
 @keyframes menu-in{from{transform:translateX(2rem);opacity:0}}
 .menu__head{display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .menu__logo{display:block;width:3.75rem;height:3.75rem}
+.menu__logo:focus,.menu__logo:focus-visible{outline:none}
 .menu__logo .logo__icon{display:block;width:3.75rem;height:3.75rem}
 .menu__close{position:relative;display:grid;place-items:center;flex:none;width:2.875rem;height:2.875rem;margin:0;padding:0;border:1px solid var(--line);border-radius:50%;background:none;color:inherit;font-size:0;cursor:pointer}
 .menu__close::before,.menu__close::after{content:"";position:absolute;left:50%;top:50%;width:1.125rem;height:1px;border-radius:1px;background:currentColor}
