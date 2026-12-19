@@ -178,11 +178,27 @@
     else action = fn;
   }
 
+  /* Запуск по тапу на обложку — один тап включает видео: обложка уходит,
+     пробуем играть со звуком через API. Если API не пробился (iPhone — команды
+     внутрь iframe не проходят) или звук заблокирован, через 1.5с перезагружаем
+     плеер прямой ссылкой с autoplay: такой плеер стартует сам (без звука —
+     браузер сам решает), звук включается штатной кнопкой плеера. */
+  function startByTap() {
+    uncover();
+    command(function () {
+      player.unmute();
+      player.play();
+    });
+    setTimeout(function () {
+      if (playing) return;
+      var f = v.querySelector('iframe');
+      if (f) f.src = 'https://kinescope.io/embed/' + id + '?autoplay=1&loop=1&playsinline=1&transparent=1';
+    }, 1500);
+  }
   if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
-    // iPhone (WebKit): команды API не пробиваются внутрь iframe, зато жест
-    // внутри самого плеера всегда работает. Убираем только обложку, дальше
-    // тапы идут прямо в плеер: свои кнопки, звук — кнопкой громкости в панели
-    v.querySelector('.video__play').addEventListener('click', uncover);
+    // iPhone: жест в родителе в iframe не передаётся, поэтому стартуем ролик
+    // прямой ссылкой с autoplay (см. startByTap), управление — у самого плеера
+    v.querySelector('.video__play').addEventListener('click', startByTap);
   } else {
     // тап/клик: включается звук; кнопки (стоп/плей, громкость, на весь экран) показывает сам плеер
     var tap = document.createElement('div');
@@ -190,17 +206,7 @@
     v.appendChild(tap);
     tap.addEventListener('click', function () {
       tap.remove();
-      uncover();
-      command(function () {
-        player.unmute();
-        player.play();
-        // страховка: если за 2с видео так и не начало играть — перезапуск по прямой ссылке
-        setTimeout(function () {
-          if (playing) return;
-          var f = v.querySelector('iframe');
-          if (f) f.src = 'https://kinescope.io/embed/' + id + '?autoplay=1&loop=1&playsinline=1&transparent=1';
-        }, 2000);
-      });
+      startByTap();
     });
   }
 })();
