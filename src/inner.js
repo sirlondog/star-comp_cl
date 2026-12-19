@@ -204,3 +204,17 @@
     });
   }
 })();
+
+(function () {
+  // Блок «Ответы на вопросы» (внутренние страницы): открытие/закрытие ответа.
+  // Тот же обработчик, что на главной в page.js.
+  var list = document.querySelector('.faq__list');
+  if (!list) return;
+  list.addEventListener('click', function (e) {
+    var btn = e.target.closest('.faq__q');
+    if (!btn) return;
+    var item = btn.closest('.faq__item');
+    var open = item.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+})();
