@@ -806,6 +806,7 @@ FILLS={
  '{{SOCIALS}}':socials,
  '{{SOCIALS_MENU}}':socials.replace('mx-','mxm-'),
  '{{SOCIALS_WHITE}}':socials_white,
+ '{{JIVO_HREF}}':_JIVO_HREF,
  '{{ADDRESS_FULL}}':txt(S.get('address_full') or 'г. Санкт-Петербург, Заневский пр. 65 к5, 2 этаж.'),
  '{{MAPS_URL}}':esc(C.get('maps_url') or 'https://yandex.ru/maps/-/CXbR7LiO'),
 }
