@@ -135,7 +135,11 @@
     window.onKinescopeIframeAPIReady = function (factory) {
       factory.create('kinescope-slot', {
         url: 'https://kinescope.io/' + id,
-        behavior: { autoPlay: true, loop: true, muted: true, playsInline: true, preload: 'metadata' }
+        /* на телефоне без автоплея: обложка остаётся, запуск — по тапу;
+           на десктопе — замьюченный автоплей, как раньше */
+        behavior: mobile
+          ? { autoPlay: false, loop: true, muted: true, playsInline: true, preload: 'metadata' }
+          : { autoPlay: true, loop: true, muted: true, playsInline: true, preload: 'metadata' }
       }).then(function (p) {
         player = p;
         // на всякий случай даём фрейму право на автоплей (важно для iPhone)
