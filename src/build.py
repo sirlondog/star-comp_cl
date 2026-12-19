@@ -64,7 +64,11 @@ _STAMP=time.strftime('%Y%m%d%H%M')
 _inner_css_full=(':root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}\n'
                  'img{max-width:100%}\n'+_css+_inner_css)
 def _menu_js_part():
-    return '(function () {\n'+_js[_js.index('  var menu ='):]
+    # Внутренним страницам нужен тот же JS, что и главной: меню + попап контактов.
+    start=_js.index('  var menu =')
+    end=_js.find("// Бейджи-фильтры «AMD/INTEL»")
+    if end<0: end=len(_js)
+    return '(function () {\n'+_js[start:end]
 
 # ---------- карточки «Популярных конфигураций» из content/cards.json ----------
 _cards=load_content('cards.json',{}).get('cards') or []
