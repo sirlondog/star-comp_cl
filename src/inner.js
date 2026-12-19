@@ -150,13 +150,23 @@
     api.src = 'https://player.kinescope.io/latest/iframe.player.js';
     document.head.appendChild(api);
   }
+  /* плеер запускается только после события load самой страницы: его iframe
+     участвует в load родителя, и если стартовать раньше — на мобильном Chrome
+     индикатор загрузки наверху зависает на середине (видео догружается,
+     полоска стоит). Сперва ждём и близость блока, и конец загрузки страницы. */
+  var near=false, booted=false;
+  function maybeBoot(){
+    if (booted || !near || document.readyState!=='complete') return;
+    booted=true; boot();
+  }
+  window.addEventListener('load', maybeBoot);
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
-      if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); boot(); }
+      if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); near=true; maybeBoot(); }
     }, { rootMargin: '400px' });
     io.observe(v);
   } else {
-    boot();
+    near=true; maybeBoot();
   }
 
   function command(fn) {
