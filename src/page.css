@@ -93,13 +93,15 @@ ul{list-style:none}
 .menu__close{display:grid;place-items:center;width:2.875rem;height:2.875rem;margin-left:auto;padding:0;border:1px solid var(--line);border-radius:50%;background:none;color:inherit;font:400 1.5rem/1 var(--font);cursor:pointer}
 .menu nav{display:flex;flex-direction:column;gap:.625rem;margin-top:.75rem}
 .menu nav a{font-weight:400;font-size:1.125rem;line-height:1.3;text-decoration:none}
+.menu__logo{display:block;width:2.5rem;height:2.5rem;margin-bottom:.25rem}
+.menu__logo .logo__icon{display:block;width:2.5rem;height:2.5rem}
 .menu__bottom{display:grid;gap:.3125rem;margin-top:auto;padding-top:2.5rem}
 .menu__address{margin:1.25rem 0 0;font-size:1.125rem;line-height:1.4;color:var(--muted)}
 .menu__address b{color:var(--fg);font-weight:600}
 .menu__note{margin:0;font-size:1.125rem;line-height:1.4;color:var(--muted)}
 .menu__note b{color:var(--fg);font-weight:600}
 .menu .btn{margin-top:.75rem;width:100%}
-.menu .menu__contact{margin-top:0}
+.menu .menu__route{border:1px solid var(--cyan);background:transparent;color:#fff;box-shadow:none}
 
 /* ---------- Адаптив ---------- */
 @media (hover:hover){

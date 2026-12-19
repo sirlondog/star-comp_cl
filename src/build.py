@@ -803,6 +803,7 @@ FILLS={
  '{{CARDS_TITLE}}':_cards_title_html(),
  '{{LOGO_ICON}}':logo_icon,
  '{{LOGO_WORD}}':logo_word,
+ '{{MENU_LOGO_HREF}}':'#top',
  '{{SOCIALS}}':socials,
  '{{SOCIALS_MENU}}':socials.replace('mx-','mxm-'),
  '{{SOCIALS_WHITE}}':socials_white,
@@ -1083,7 +1084,7 @@ _faq_page_head=_faq_page_head.replace('</head>',
 # Шапка — ровно как на главной (логотип, соцсети, телефон, бургер).
 _faq_page_header=body[:body.index('</header>')+len('</header>')]
 # Меню: на отдельной странице якоря ведут на главную (index.html#...).
-_faq_page_menu=fill_text(_body[_body.index('<dialog class="menu"'):]).replace('{{MENU_LINKS}}',menu_links_html(True))
+_faq_page_menu=fill_text(_body[_body.index('<dialog class="menu"'):].replace('{{MENU_LOGO_HREF}}','index.html')).replace('{{MENU_LINKS}}',menu_links_html(True))
 _faq_page=f'''{_faq_page_head}<body>
 {_faq_page_header}
 <main>
@@ -1158,7 +1159,7 @@ write_seo_clone('sborka-kompyuterov-na-zakaz',_SBORKA_TITLE,_SBORKA_DESC,_SBORKA
 # Шапка/футер/попап контактов — как на главной; ниже блока «Как мы работаем»
 # идут секции главной (отзывы/FAQ/контакты) из page.body.html.
 _srv_body = fill_text(open(os.path.join(ROOT,'src','remont.body.html'),encoding='utf-8').read())
-_srv_menu = fill_text(_body[_body.index('<dialog class="menu"'):]).replace('{{MENU_LINKS}}',menu_links_html(True))
+_srv_menu = fill_text(_body[_body.index('<dialog class="menu"'):].replace('{{MENU_LOGO_HREF}}','index.html')).replace('{{MENU_LINKS}}',menu_links_html(True))
 _srv_main = body[:body.index('<main>')+len('<main>')] + '\n' + _srv_body + body[body.index('  <section class="perks wrap"'):body.index('<dialog class="menu"')] + _srv_menu
 _srv_title = 'Ремонт компьютеров и ноутбуков в Санкт-Петербурге — STAR-COMP'
 _srv_desc = 'Ремонт компьютеров и ноутбуков в СПб: диагностика при вас, честная цена до начала работ, гарантия на ремонт и запчасти. Мастерская у м. Ладожская, возможен выезд.'
@@ -1502,7 +1503,7 @@ def body_html(d):
 src=open('page.body.html',encoding='utf-8').read()
 header=src[:src.index('<main>')]
 menu=src[src.index('<dialog'):]
-def fill(x): return fill_text(x.replace('{{MENU_LINKS}}',menu_links_html(True)).replace('{{LOGO_ICON}}',logo_icon).replace('{{LOGO_WORD}}',logo_word).replace('{{SOCIALS}}',socials).replace('{{SOCIALS_MENU}}',socials.replace('mx-','mxm-')))
+def fill(x): return fill_text(x.replace('{{MENU_LINKS}}',menu_links_html(True)).replace('{{LOGO_ICON}}',logo_icon).replace('{{LOGO_WORD}}',logo_word).replace('{{MENU_LOGO_HREF}}','index.html').replace('{{SOCIALS}}',socials).replace('{{SOCIALS_MENU}}',socials.replace('mx-','mxm-')))
 header_i=fill(header)
 menu_i=fill(menu)
 # файлы стилей/скриптов для внутренних страниц пишем заранее (см. блок в конце сборки)

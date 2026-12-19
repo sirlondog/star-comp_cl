@@ -173,12 +173,13 @@
 <dialog class="menu" id="menu" aria-label="Меню">
   <button class="menu__close" type="button" aria-label="Закрыть меню">×</button>
   <nav>
+    <a class="menu__logo" href="{{MENU_LOGO_HREF}}" aria-label="STAR-COMP — на главную">{{LOGO_ICON}}</a>
 {{MENU_LINKS}}
   </nav>
   <div class="menu__bottom">
-    <a class="btn menu__contact" href="{{JIVO_HREF}}" data-jivo-chat>Связаться</a>
     <p class="menu__address"><b>Адрес:</b> {{ADDRESS_FULL}}</p>
     <p class="menu__note"><b>Режим работы:</b> {{MENU_NOTE}}</p>
-    <a class="btn" href="{{MAPS_URL}}" target="_blank" rel="noopener">Построить маршрут</a>
+    <a class="btn menu__contact" href="{{JIVO_HREF}}" data-jivo-chat>Связаться</a>
+    <a class="btn menu__route" href="{{MAPS_URL}}" target="_blank" rel="noopener">Построить маршрут</a>
   </div>
 </dialog>
