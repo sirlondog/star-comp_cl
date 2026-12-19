@@ -7,6 +7,15 @@ TEST_ONLY='--test-only' in sys.argv
 SRC=os.path.dirname(os.path.abspath(__file__))
 ROOT=os.path.dirname(SRC)
 os.chdir(SRC)
+# Обложки роликов: уменьшенные копии poster.jpg с Kinescope (~700 КБ → ~30 КБ)
+# лежат в assets/video-poster/. Если для нового ролика копии нет — создаём.
+if not TEST_ONLY:
+    try:
+        sys.path.insert(0, os.path.join(ROOT, 'tools'))
+        import gen_video_posters
+        gen_video_posters.main()
+    except Exception as _poster_err:
+        print('video posters skipped:', _poster_err)
 A='icons/'
 def svg(name, attrs, folder=None):
     s=open((folder or A)+name,encoding='utf-8').read()
@@ -957,7 +966,9 @@ def showcase_section_html():
                  f'          <img src="assets/{stem}-{ws[-1]}.webp" srcset="{srcset(stem,ws,"webp")}" sizes="{sizes}" width="{ws[-1]}" height="{round(ws[-1]*16/9)}" alt="" loading="lazy" decoding="async">\n'
                  f'        </picture>\n')
         else:
-            pic=(f'        <img src="https://kinescope.io/{esc(vid)}/poster.jpg" width="540" height="960" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">\n')
+            local=f'assets/video-poster/{vid}.webp'
+            poster=local if os.path.exists(os.path.join(ROOT,local)) else f'https://kinescope.io/{vid}/poster.jpg'
+            pic=(f'        <img src="{poster}" width="540" height="960" alt="" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">\n')
         items.append(
             f'      <li class="sc__item" data-kinescope="{esc(vid)}"><button class="sc__video" type="button" aria-label="{label}">\n'
             f'{pic}'
@@ -1359,16 +1370,13 @@ def video_html(d):
     h_id=vcode(v.get('horizontal')); v_id=vcode(v.get('vertical'))
     if not (h_id or v_id): return ''
     name=esc(d['name'])
-    # Статичная обложка — первый кадр прямо с Kinescope (poster.jpg, 4K):
-    # показывается, пока плеер грузится в фоне. Если кадр не отдался — просто чёрный фон.
-    if v_id and not h_id:
-        cls=' video video--vertical'
-        poster=f"https://kinescope.io/{v_id}/poster.jpg"
-        cover=(f'\n          <img src="{poster}" alt="Смотреть видео о сборке {name}" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">')
-    else:
-        cls=' video'
-        poster=f"https://kinescope.io/{(h_id or v_id)}/poster.jpg"
-        cover=(f'\n          <img src="{poster}" alt="Смотреть видео о сборке {name}" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">')
+    # Локальная обложка вместо 4K poster.jpg с Kinescope (~700 КБ, сторонний запрос):
+    # кадр уменьшен до 960px и сохранён в webp (~30 КБ), грузится с нашего домена.
+    pid=(h_id or v_id)
+    local=f'assets/video-poster/{pid}.webp'
+    poster=local if os.path.exists(os.path.join(ROOT,local)) else f'https://kinescope.io/{pid}/poster.jpg'
+    cls=' video video--vertical' if (v_id and not h_id) else ' video'
+    cover=(f'\n          <img src="{poster}" alt="Смотреть видео о сборке {name}" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">')
     return f"""      <div class="about__video">
         <div class="{cls}" id="video" data-h="{esc(h_id or v_id)}" data-v="{esc(v_id or h_id)}" data-title="Видео о сборке {name}" style="background:#0a0a0c url('{poster}') center/cover no-repeat">
           <button class="video__play" type="button">

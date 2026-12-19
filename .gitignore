@@ -23,6 +23,9 @@ assets/*
 !assets/hero-600.webp
 !assets/hero-800.webp
 !assets/hero-1000.webp
+# Локальные обложки видео (уменьшенные копии постеров Kinescope)
+!assets/video-poster/
+!assets/video-poster/*
 # Статическая страница редизайна v1 (не генерируется сборщиком)
 !v1.html
 !assets/v1.css
