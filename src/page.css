@@ -90,11 +90,15 @@ ul{list-style:none}
 .menu::backdrop{background:rgba(0,0,0,.6)}
 .menu[open]{animation:menu-in .25s ease-out}
 @keyframes menu-in{from{transform:translateX(2rem);opacity:0}}
-.menu__close{display:grid;place-items:center;width:2.875rem;height:2.875rem;margin-left:auto;padding:0;border:1px solid var(--line);border-radius:50%;background:none;color:inherit;font:400 1.5rem/1 var(--font);cursor:pointer}
+.menu__head{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.menu__logo{display:block;width:3.75rem;height:3.75rem}
+.menu__logo .logo__icon{display:block;width:3.75rem;height:3.75rem}
+.menu__close{position:relative;display:grid;place-items:center;flex:none;width:2.875rem;height:2.875rem;margin:0;padding:0;border:1px solid var(--line);border-radius:50%;background:none;color:inherit;font-size:0;cursor:pointer}
+.menu__close::before,.menu__close::after{content:"";position:absolute;left:50%;top:50%;width:1.125rem;height:1px;border-radius:1px;background:currentColor}
+.menu__close::before{transform:translate(-50%,-50%) rotate(45deg)}
+.menu__close::after{transform:translate(-50%,-50%) rotate(-45deg)}
 .menu nav{display:flex;flex-direction:column;gap:.625rem;margin-top:.75rem}
 .menu nav a{font-weight:400;font-size:1.125rem;line-height:1.3;text-decoration:none}
-.menu__logo{display:block;width:2.5rem;height:2.5rem;margin-bottom:.25rem}
-.menu__logo .logo__icon{display:block;width:2.5rem;height:2.5rem}
 .menu__bottom{display:grid;gap:.3125rem;margin-top:auto;padding-top:2.5rem}
 .menu__address{margin:1.25rem 0 0;font-size:1.125rem;line-height:1.4;color:var(--muted)}
 .menu__address b{color:var(--fg);font-weight:600}

@@ -171,9 +171,11 @@
 {{FOOTER}}
 
 <dialog class="menu" id="menu" aria-label="Меню">
-  <button class="menu__close" type="button" aria-label="Закрыть меню">×</button>
-  <nav>
+  <div class="menu__head">
     <a class="menu__logo" href="{{MENU_LOGO_HREF}}" aria-label="STAR-COMP — на главную">{{LOGO_ICON}}</a>
+    <button class="menu__close" type="button" aria-label="Закрыть меню">×</button>
+  </div>
+  <nav>
 {{MENU_LINKS}}
   </nav>
   <div class="menu__bottom">
