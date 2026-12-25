@@ -41,17 +41,26 @@
     "cover_v": ""
   },
   "lead": "",
-  "about": "",
   "specs": {
     "cpu": "AMD RYZEN 5 7500F",
+    "cpu_desc": "",
     "gpu": "NVIDIA RTX 5060 Ti 8GB PALIT DUAL",
+    "gpu_desc": "",
     "motherboard": "MSI B650M-P PRO",
-    "ram": "16GB DDR5 ADATA LANCR BLADE",
-    "storage": "SSD M.2 500GB COLORFUL CN600",
+    "motherboard_desc": "",
+    "ram": "16GB DDR5 ADATA LANCER BLADE RGB",
+    "ram_desc": "",
+    "storage": "SSD M.2 500GB COLORFUL CN600 PRO",
+    "storage_desc": "",
     "psu": "DEEPCOOL PF750D V2 80+ SILVER",
+    "psu_desc": "",
     "cooling": "JONSBO TH-240",
-    "case": "JONSBO D34"
+    "cooling_desc": "",
+    "case": "JONSBO D34",
+    "case_desc": ""
   },
+  "about": "",
+  "faq": [],
   "seo": {
     "title": "",
     "description": "Игровой компьютер CRYO M1 на AMD Ryzen 5 7500F и NVIDIA RTX 5060 Ti 8GB — 178 000 ₽. Windows, Office и Касперский на 2 года включены. Доставка бесплатно.",
