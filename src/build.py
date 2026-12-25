@@ -1748,6 +1748,9 @@ def _feed_offer(card):
     # параметры товара — для фильтров и автогенерации текстов
     params='\n'.join(f'        <param name="{_xesc(label)}">{_xesc(str(specs.get(key) or "").strip())}</param>'
                      for key,label in _FEED_SPECS if str(specs.get(key) or '').strip())
+    # характеристики для Товарной галереи (до 10, имя ≤26 символов)
+    properties='\n'.join(f'        <property name="{_xesc(label)}">{_xesc(str(specs.get(key) or "").strip())}</property>'
+                         for key,label in _FEED_SPECS if str(specs.get(key) or '').strip())
     # oldprice: +20% к текущей цене — Директ покажет в объявлении скидку 20%
     # (Яндекс отражает скидку при разнице от 5%).
     oldprice=f'\n        <oldprice>{price*1.2:.2f}</oldprice>'
@@ -1778,6 +1781,7 @@ def _feed_offer(card):
         <delivery>true</delivery>
         <manufacturer_warranty>true</manufacturer_warranty>{video_el}
 {params}
+{properties}
       </offer>'''
 
 _feed_offers=[]
