@@ -546,6 +546,11 @@ collections:
             widget: string
             required: false
             hint: 'Показывается на телефоне. Если его нет, будет горизонтальное'
+          - name: mp4
+            label: MP4 для рекламного фида
+            widget: string
+            required: false
+            hint: 'Прямая ссылка на вертикальный ролик в MP4: до 45 секунд и до 100 МБ (требование Яндекс Директа). Поток Kinescope не подходит — робот его отбрасывает. Если пусто — видео в фид не попадёт'
       - name: lead
         label: Описание сборки
         widget: text

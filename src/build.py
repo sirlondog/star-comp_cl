@@ -1647,6 +1647,161 @@ open(os.path.join(ROOT,'robots.txt'),'w',encoding='utf-8').write(
     'Sitemap: https://star-comp.ru/sitemap.xml\n')
 print('robots.txt: готово')
 
+# ---------- feed.xml: товарный фид для Яндекс Директа («Компьютеры в наличии») ----------
+# Формат YML по требованиям https://yandex.com/support/direct/feeds/requirements-yml.html
+# Источник — content/stock.json: карточки со скрытым флагом «hide» не попадают в фид,
+# новые карточки из админки подхватываются автоматически при каждой сборке.
+# Ссылка фида для Директа: https://star-comp.ru/feed.xml
+from datetime import datetime as _dt
+
+_FEED_URL='https://star-comp.ru'
+
+def _xesc(s):
+    """Экранирование для XML (текст и значения атрибутов)."""
+    return (str(s or '').replace('&','&amp;').replace('<','&lt;').replace('>','&gt;')
+            .replace('"','&quot;').replace("'",'&apos;'))
+
+def _xplain(s,limit=1000):
+    """Чистый текст без HTML-тегов, обрезка по границе предложения."""
+    t=re.sub(r'<[^>]+>',' ',str(s or ''))
+    t=re.sub(r'\s+',' ',t).strip()
+    if len(t)<=limit: return t
+    cut=t[:limit]
+    sp=cut.rfind(' ')
+    if sp>limit*0.6: cut=cut[:sp]
+    dot=cut.rfind('. ')
+    if dot>limit*0.4: cut=cut[:dot+1]
+    return cut
+
+def _feed_type_prefix(subtitle):
+    """typePrefix из подзаголовка: «игровой компьютер на Ryzen 5…» → «Игровой компьютер»."""
+    m=re.search(r'^(.{0,60}?компьютер)\b',str(subtitle or ''),re.I)
+    s=m.group(1).strip() if m else 'Компьютер'
+    return s[:1].upper()+s[1:]
+
+def _feed_id(slug):
+    """id офера: короче полного slug, стабилен между сборками, до 100 знаков."""
+    s=str(slug or '')
+    s=re.sub(r'^(igrovoj-kompyuter-|rabochij-kompyuter-|kompyuter-|sborka-|sbornyij-|sborka\d+-)','',s)
+    return (s[:100] or 'offer')
+
+def _feed_pictures(paths):
+    """До 5 ссылок на картинки ≥450px по стороне: используем готовые нарезки 1600px."""
+    out=[]
+    for p in paths:
+        try:
+            stem,ws=derive(p,[240,640,1024,1600,2400],4/3)
+        except Exception:
+            continue
+        cand=[w for w in ws if w>=450]
+        if not cand: continue
+        w=min(max(cand),1600)
+        out.append(f'{_FEED_URL}/assets/{stem}-{w}.webp')
+        if len(out)==5: break
+    return out
+
+_FEED_SPECS=[('cpu','Процессор'),('gpu','Видеокарта'),('motherboard','Материнская плата'),
+             ('ram','Оперативная память'),('storage','Накопитель'),('psu','Блок питания'),
+             ('cooling','Охлаждение'),('case','Корпус')]
+
+def _feed_offer(card):
+    """Один <offer> по карточке «Компьютеров в наличии» (None — карточку пропускаем)."""
+    slug=(card.get('page') or '').replace('.html','').strip('/')
+    if not slug: return None
+    b=load_content(f'builds/{slug}.json',{})
+    price=card.get('price_from')
+    if price is None:
+        price=b.get('price') if isinstance(b,dict) else None
+    try:
+        price=float(price)
+    except (TypeError,ValueError):
+        return None
+    if price<=0: return None
+    name=str(b.get('name') or card.get('name') or '').strip() if isinstance(b,dict) else str(card.get('name') or '').strip()
+    if not name: return None
+    subtitle=str(b.get('subtitle') or '').strip() if isinstance(b,dict) else ''
+    model=name
+    # картинки: фото галереи сборки, если их нет — картинка карточки
+    if isinstance(b,dict) and b.get('photos'):
+        pics=_feed_pictures([p.get('image') for p in b['photos'] if isinstance(p,dict) and p.get('image')])
+    else:
+        stem,ws=card_image(card)
+        pics=[]
+        cand=[w for w in ws if w>=450]
+        if cand: pics=[f'{_FEED_URL}/assets/{stem}-{min(max(cand),1600)}.webp']
+    if not pics: return None
+    # описание: подзаголовок + конфигурация + сборка/гарантия (без рекламных обещаний и ссылок)
+    lines=[]
+    if subtitle:
+        s=subtitle[0].upper()+subtitle[1:]
+        lines.append(s if s.endswith('.') else s+'.')
+    specs=b.get('specs') if isinstance(b,dict) else None
+    specs=specs if isinstance(specs,dict) else (card.get('specs') or {})
+    _spec_parts=[]
+    for key,label in _FEED_SPECS:
+        _v=str(specs.get(key) or '').strip()
+        if _v: _spec_parts.append(f'{label}: {_v}')
+    spec_txt='; '.join(_spec_parts)
+    if spec_txt: lines.append(spec_txt+'.')
+    lines.append('Компьютер собран, настроен и протестирован в мастерской STAR-COMP в Санкт-Петербурге. Гарантия на весь компьютер по договору.')
+    desc=_xplain(' '.join(lines))
+    # параметры товара — для фильтров и автогенерации текстов
+    params='\n'.join(f'        <param name="{_xesc(label)}">{_xesc(str(specs.get(key) or "").strip())}</param>'
+                     for key,label in _FEED_SPECS if str(specs.get(key) or '').strip())
+    # oldprice: +20% к текущей цене — Директ покажет в объявлении скидку 20%
+    # (Яндекс отражает скидку при разнице от 5%).
+    oldprice=f'\n        <oldprice>{price*1.2:.2f}</oldprice>'
+    # видео: Директ принимает в фиде только прямые MP4 (5–45 с, до 100 МБ).
+    # Поток Kinescope и его оригиналы (200–350 МБ, длиннее 45 с) робот отбрасывает,
+    # поэтому берём ссылку из поля «MP4 для рекламного фида» в админке, когда она заполнена.
+    video_el=''
+    if isinstance(b,dict):
+        _v=b.get('video')
+        if isinstance(_v,dict):
+            _mp4=str(_v.get('mp4') or '').strip()
+            if _mp4[:8].lower()=='https://':
+                video_el=f'\n        <video>{_xesc(_mp4)}</video>'
+    return f'''      <offer id="{_xesc(_feed_id(slug))}" available="true">
+        <url>{_xesc(f'{_FEED_URL}/{slug}')}</url>
+        <price>{price:.2f}</price>{oldprice}
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+{chr(10).join(f'        <picture>{_xesc(p)}</picture>' for p in pics)}
+        <typePrefix>{_xesc(_feed_type_prefix(subtitle))}</typePrefix>
+        <vendor>STAR-COMP</vendor>
+        <model>{_xesc(model)}</model>
+        <name>{_xesc(f'{name} — {subtitle}' if subtitle else name)}</name>
+        <description>{_xesc(desc)}</description>
+        <sales_notes>Оплата после проверки при получении</sales_notes>
+        <store>true</store>
+        <pickup>true</pickup>
+        <delivery>true</delivery>
+        <manufacturer_warranty>true</manufacturer_warranty>{video_el}
+{params}
+      </offer>'''
+
+_feed_offers=[]
+for _card in (_STK.get('cards') or []):
+    if _card.get('hide'): continue
+    _o=_feed_offer(_card)
+    if _o: _feed_offers.append(_o)
+_feed_date=_dt.now().strftime('%Y-%m-%d %H:%M')
+open(os.path.join(ROOT,'feed.xml'),'w',encoding='utf-8').write(
+    '<?xml version="1.0" encoding="UTF-8"?>\n'
+    f'<yml_catalog date="{_feed_date}">\n'
+    '  <shop>\n'
+    '    <name>STAR-COMP</name>\n'
+    '    <company>STAR-COMP</company>\n'
+    f'    <url>{_FEED_URL}/</url>\n'
+    '    <currencies><currency id="RUR" rate="1"/></currencies>\n'
+    '    <categories><category id="1">Компьютеры в наличии</category></categories>\n'
+    '    <offers>\n'
+    +'\n'.join(_feed_offers)+'\n'
+    '    </offers>\n'
+    '  </shop>\n'
+    '</yml_catalog>\n')
+print('feed.xml:',len(_feed_offers),'оферов')
+
 # ---------- внешние стили и скрипты в assets/ (кэшируются между страницами) ----------
 open(os.path.join(ROOT,'assets','style.css'),'w',encoding='utf-8').write(_css)
 open(os.path.join(ROOT,'assets','page.js'),'w',encoding='utf-8').write(_js)
@@ -1682,6 +1837,8 @@ for _dirpath,_dirs,_files in os.walk(_assets_dir,topdown=False):
         _p=os.path.join(_dirpath,_fn)
         # страховка от параллельных сборок: не трогаем файлы, обновлённые после старта сборки
         if os.path.getmtime(_p)>_build_start: continue
+        # обложки видео лежат для фида и будущих роликов, удалять нельзя
+        if _rel.startswith('video-poster/'): continue
         if _rel in _STATIC or _rel in _used: continue
         _freed+=os.path.getsize(_p); os.remove(_p); _removed+=1
     if not os.listdir(_dirpath) and _dirpath!=_assets_dir: os.rmdir(_dirpath)

@@ -11,6 +11,7 @@ index.html
 /*.html
 robots.txt
 sitemap.xml
+feed.xml
 assets/*
 !assets/favicon.svg
 !assets/icon-192.png
