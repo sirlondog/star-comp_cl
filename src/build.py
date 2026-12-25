@@ -1030,7 +1030,7 @@ body=(fill_text(_body).replace('{{CPU_FILTERS}}',_cpu_filters).replace('{{WHY_PH
       .replace('{{GIFTS_SECTION}}',GIFTS_SECTION).replace('{{SHOWCASE_SECTION}}',SHOWCASE_SECTION)
       .replace('{{MENU_LINKS}}',menu_links_html(False)))
 
-_HOME_TITLE='STAR-COMP - сборка компьютеров на заказ'
+_HOME_TITLE='Игровые компьютеры на заказ в СПб, сборка ПК | STAR-COMP'
 _HOME_DESC='Игровые и рабочие компьютеры на заказ в СПб с 2009 года: 20+ готовых ПК в наличии, гарантия до 5 лет. Шоурум у м. Ладожская, доставка 0 ₽.'
 _HOME_KEYWORDS='компьютеры на заказ СПб, игровые компьютеры СПб, сборка ПК на заказ, готовые игровые ПК, STAR-COMP, Стар Комп'
 full=f'''<!doctype html>
@@ -1208,7 +1208,7 @@ _bt_block=fill_text(open(os.path.join(ROOT,'src','blocktest.body.html'),encoding
 _bt_block+= '\n'+GIFTS_SECTION   # подарки показываем и на старой тестовой странице
 _bt_main=full[full.index('<main>'):full.index('</main>')+len('</main>')]
 _bt=full.replace(_bt_main,'<main>\n'+_bt_block+'</main>').replace(
-    '<title>STAR-COMP - сборка компьютеров на заказ</title>',
+    f'<title>{_HOME_TITLE}</title>',
     '<title>Тест блока «7 причин» | STAR-COMP</title>\n<meta name="robots" content="noindex, nofollow">')
 open(os.path.join(ROOT,'blocktest.html'),'w',encoding='utf-8').write(inject_code(_bt))
 print('тестовая страница blocktest',len(_bt))
@@ -1251,7 +1251,7 @@ quiz_build.build(ROOT)
 _test_block=_test_block+'\n'+quiz_build.test_block(_STAMP)
 # Берём только <head> от главной, чтобы сохранить шрифты, метатеги и счётчики.
 _test_head=full[:full.index('<body>')].replace(
-    '<title>STAR-COMP - сборка компьютеров на заказ</title>',
+    f'<title>{_HOME_TITLE}</title>',
     '<title>Тестовые блоки | STAR-COMP</title>\n<meta name="robots" content="noindex, nofollow">').replace(
     f'<link rel="stylesheet" href="assets/style.css?v={_STAMP}">',
     f'<link rel="stylesheet" href="assets/style.css?v={_STAMP}">\n<link rel="stylesheet" href="assets/test.css?v={_STAMP}">')
