@@ -142,6 +142,11 @@ def _encode_crop(crop,base,w,ratio):
     t=crop.resize((w,round(w/ratio)),Image.LANCZOS)
     t.save(_asset_path(base,f'-{w}.webp'),quality=95,method=6)
     t.save(_asset_path(base,f'-{w}.avif'),quality=80)
+def _encode_jpg(path,base,w,ratio):
+    """Кадр `w` по центру исходника в JPG — для ВК и площадок, не принимающих WebP."""
+    im=ImageOps.exif_transpose(Image.open(path)).convert('RGB')
+    t=ImageOps.fit(im,(w,round(w/ratio)),Image.LANCZOS)
+    t.save(_asset_path(base,f'-{w}.jpg'),quality=88,optimize=True,progressive=True)
 def _run_enc_queue():
     """Кодирует всё, что накопилось в очереди, пулом потоков."""
     if not _enc_jobs:
@@ -1686,8 +1691,10 @@ def _feed_id(slug):
     return (s[:100] or 'offer')
 
 def _feed_pictures(paths):
-    """До 5 ссылок на картинки ≥450px по стороне: используем готовые нарезки 1600px."""
+    """До 5 ссылок на картинки ≥450px по стороне, в JPG — его принимают и Директ, и ВКонтакте
+    (WebP ВК не поддерживает). JPG-нарезка создаётся вместе с WebP при первой сборке."""
     out=[]
+    seen=set()
     for p in paths:
         try:
             stem,ws=derive(p,[240,640,1024,1600,2400],4/3)
@@ -1696,7 +1703,12 @@ def _feed_pictures(paths):
         cand=[w for w in ws if w>=450]
         if not cand: continue
         w=min(max(cand),1600)
-        out.append(f'{_FEED_URL}/assets/{stem}-{w}.webp')
+        jpg=_asset_path(stem,f'-{w}.jpg')
+        if not os.path.exists(jpg):
+            _enc(_encode_jpg,os.path.join(ROOT,p.lstrip('/')),stem,w,4/3)
+        url=f'{_FEED_URL}/assets/{stem}-{w}.jpg'
+        if url not in seen:
+            seen.add(url); out.append(url)
         if len(out)==5: break
     return out
 
@@ -1725,10 +1737,8 @@ def _feed_offer(card):
     if isinstance(b,dict) and b.get('photos'):
         pics=_feed_pictures([p.get('image') for p in b['photos'] if isinstance(p,dict) and p.get('image')])
     else:
-        stem,ws=card_image(card)
-        pics=[]
-        cand=[w for w in ws if w>=450]
-        if cand: pics=[f'{_FEED_URL}/assets/{stem}-{min(max(cand),1600)}.webp']
+        img=card.get('image')
+        pics=_feed_pictures([img.get('path') if isinstance(img,dict) else img])
     if not pics: return None
     # описание: подзаголовок + конфигурация + сборка/гарантия (без рекламных обещаний и ссылок)
     lines=[]
@@ -1843,6 +1853,8 @@ for _dirpath,_dirs,_files in os.walk(_assets_dir,topdown=False):
         if os.path.getmtime(_p)>_build_start: continue
         # обложки видео лежат для фида и будущих роликов, удалять нельзя
         if _rel.startswith('video-poster/'): continue
+        # JPG-нарезки для фида (Директ/ВКонтакте) не трогаем
+        if re.search(r'-\d{3,4}\.jpg$',_rel): continue
         if _rel in _STATIC or _rel in _used: continue
         _freed+=os.path.getsize(_p); os.remove(_p); _removed+=1
     if not os.listdir(_dirpath) and _dirpath!=_assets_dir: os.rmdir(_dirpath)
