@@ -73,29 +73,6 @@
       "old_price": null
     },
     {
-      "name": "TITAN R3",
-      "image": {
-        "path": "/content/photos/titan-r3/titan-r3_1.webp",
-        "x": 49,
-        "y": 66,
-        "zoom": 1.2
-      },
-      "alt": "Компьютер в корпусе аквариум с синей подсветкой",
-      "specs": {
-        "cpu": "AMD RYZEN 5 5500X3D",
-        "gpu": "NVIDIA RTX 5060 Ti 8GB"
-      },
-      "price_from": 166000,
-      "show_from": false,
-      "page": "titan-r3-amd-ryzen-5-5500x3d-nvidia-rtx-5060-8gb",
-      "extra": false,
-      "hide": true,
-      "discount_enabled": false,
-      "discount_percent": null,
-      "discount_until": "01.12.2026",
-      "old_price": null
-    },
-    {
       "name": "NEXUS S6",
       "image": {
         "path": "/content/photos/nexus-s6/nexus-s6_1.webp",
@@ -108,7 +85,7 @@
         "cpu": "AMD RYZEN 7 7700",
         "gpu": "NVIDIA RTX 5060 8GB"
       },
-      "price_from": 174400,
+      "price_from": 157800,
       "show_from": false,
       "page": "igrovoj-kompyuter-nexus-s6-adm-ryzen7-7700-nvidia-rtx-5060",
       "extra": false,
@@ -272,6 +249,29 @@
       "price_from": 103700,
       "show_from": false,
       "page": "igrovoj-kompyuter-solar-s2-15865-na-processore-amd-ryzen-5-5500-s-videokartoj-amd-radeon-rx-7600-8gb",
+      "extra": false,
+      "hide": true,
+      "discount_enabled": false,
+      "discount_percent": null,
+      "discount_until": "01.12.2026",
+      "old_price": null
+    },
+    {
+      "name": "TITAN R3",
+      "image": {
+        "path": "/content/photos/titan-r3/titan-r3_1.webp",
+        "x": 49,
+        "y": 66,
+        "zoom": 1.2
+      },
+      "alt": "Компьютер в корпусе аквариум с синей подсветкой",
+      "specs": {
+        "cpu": "AMD RYZEN 5 5500X3D",
+        "gpu": "NVIDIA RTX 5060 Ti 8GB"
+      },
+      "price_from": 166000,
+      "show_from": false,
+      "page": "titan-r3-amd-ryzen-5-5500x3d-nvidia-rtx-5060-8gb",
       "extra": false,
       "hide": true,
       "discount_enabled": false,
