@@ -89,7 +89,7 @@
       "show_from": false,
       "page": "titan-r3-amd-ryzen-5-5500x3d-nvidia-rtx-5060-8gb",
       "extra": false,
-      "hide": false,
+      "hide": true,
       "discount_enabled": false,
       "discount_percent": null,
       "discount_until": "01.12.2026",
