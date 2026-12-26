@@ -169,6 +169,12 @@ ul{list-style:none}
 .card--show .card__pills li{background:rgba(10,10,12,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .card__cover{position:absolute;inset:0;z-index:2;border-radius:inherit}
 .card__cover:focus-visible{outline:0}
+/* «Выполненные работы»: на телефоне карточки листаются вправо */
+@media (max-width:63.99rem){
+  #cards{display:flex;gap:.75rem;margin-top:1.5rem;margin-inline:calc(-1 * var(--gutter)) calc(-1 * var(--gutter-r));padding:0 var(--gutter-r) .25rem var(--gutter);overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);scrollbar-width:none}
+  #cards::-webkit-scrollbar{display:none}
+  #cards .card{flex:0 0 min(78vw,21rem);scroll-snap-align:start}
+}
 .card__foot{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-top:auto;padding-top:.375rem}
 .card__price{display:flex;flex-direction:column}
 .card__price b{font-weight:600;font-size:var(--fs-h3);line-height:1.25;font-variant-numeric:lining-nums}
