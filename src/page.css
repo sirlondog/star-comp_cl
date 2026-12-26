@@ -144,6 +144,8 @@ ul{list-style:none}
 /* зазор между блоками: 40px на мобильном (20px низ + 20px верх), 60px на десктопе (30px + 30px) */
 .section{padding-block:1.875rem}
 .section__title{margin:0;font-weight:600;font-size:var(--fs-h);line-height:1.18;text-wrap:balance}
+/* градиентная часть заголовков: тот же градиент, что в рекламных блоках */
+.txt-grad{background:linear-gradient(62deg,#00d9ff 33%,#ff28b4 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 .section__title em{font-style:normal;color:inherit}
 .section__lead{margin-top:10px;max-width:46rem;text-wrap:balance;color:var(--muted);font-size:var(--fs-l);line-height:1.4}
 #pochemu-my .section__lead{max-width:none}
@@ -789,6 +791,12 @@ html{scroll-behavior:smooth}
 #otzivy,
 #otzivy + #faq,
 #faq + #contakty{margin-top:2.5rem}
+/* мобильный: «В наличии» → «Последние проекты» — ровно 50px (25+25) */
+@media (max-width:63.99rem){
+  #v-nalichii + #konfiguracii{margin-top:0}
+  #v-nalichii{padding-bottom:1.5625rem}
+  #konfiguracii{padding-top:1.5625rem}
+}
 /* Десктоп: от подзаголовка до контента блока — 40px во всех блоках, кроме первого экрана */
 @media (min-width:64rem){
   #pochemu-my .section__lead,#gift .gp__lead,#otzivy .tf-lead{white-space:nowrap}

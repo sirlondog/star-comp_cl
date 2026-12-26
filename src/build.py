@@ -756,8 +756,11 @@ def hero_picture():
             f'<img src="assets/hero-600.webp" width="600" height="750" alt="{alt}" fetchpriority="high" decoding="async">')
 
 def _title_html():
-    """Заголовок главной: все части одной строкой (без цветного акцента)."""
-    parts=[txt(H.get('title_before')), txt(H.get('title_accent')), txt(H.get('title_after'))]
+    """Заголовок главной: акцентная часть (title_accent) — градиентом сайта."""
+    before=txt(H.get('title_before'))
+    accent=txt(H.get('title_accent'))
+    after=txt(H.get('title_after'))
+    parts=[before, f'<span class="txt-grad">{accent}</span>' if accent else '', after]
     h1=' '.join(p for p in parts if p)
     return re.sub(r'&nbsp; ',r'&nbsp;',h1)
 
@@ -766,15 +769,18 @@ def _more_hidden():
     return ' hidden' if not (len(_cards_main) > 8 or any(c.get('extra') for c in _cards_main)) else ''
 
 def _cards_title_html():
-    """Заголовок блока конфигураций (без цветного акцента)."""
-    parts=[txt(H.get('cards_title') or 'Последние проекты нашей'), txt(H.get('cards_title_accent'))]
-    t=' '.join(p for p in parts if p)
+    """Заголовок блока конфигураций: cards_title — градиентная часть,
+    cards_title_accent (если задана) — продолжение обычным цветом."""
+    title=txt(H.get('cards_title') or 'Последние проекты нашей мастерской')
+    accent=txt(H.get('cards_title_accent'))
+    t=('<span class="txt-grad">'+title+'</span>'+(' '+accent if accent else '')) if accent else title
     return re.sub(r'&nbsp; ',r'&nbsp;',t)
 
 def _stock_title_html():
-    """Заголовок блока «Компьютеры в наличии» (без цветного акцента)."""
-    parts=[txt(_STK.get('title') or 'Компьютеры в наличии'), txt(_STK.get('title_accent'))]
-    t=' '.join(p for p in parts if p)
+    """Заголовок «В наличии»: акцентная часть (title_accent) — градиентом сайта."""
+    title=txt(_STK.get('title') or 'Компьютеры в наличии')
+    accent=txt(_STK.get('title_accent'))
+    t=(title+' <span class="txt-grad">'+accent+'</span>') if accent else title
     return re.sub(r'&nbsp; ',r'&nbsp;',t)
 
 # ---------- боковое меню из content/menu.json ----------
