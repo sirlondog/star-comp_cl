@@ -1750,8 +1750,22 @@ _FEED_SPECS=[('cpu','Процессор'),('gpu','Видеокарта'),('mothe
              ('ram','Оперативная память'),('storage','Накопитель'),('psu','Блок питания'),
              ('cooling','Охлаждение'),('case','Корпус')]
 
-def _feed_offer(card):
-    """Один <offer> по карточке «Компьютеров в наличии» (None — карточку пропускаем)."""
+def _feed_about(s,limit=300):
+    """Краткий тезис из подробной статьи о сборке: первые одно-два предложения."""
+    t=re.sub(r'<[^>]+>',' ',str(s or ''))
+    t=re.sub(r'\s+',' ',t).strip()
+    if len(t)<=limit: return t
+    cut=t[:limit]
+    ends=[m.end() for m in re.finditer(r'[.!?](?=\s)',cut)]
+    if ends and ends[-1]>limit*0.4:
+        return cut[:ends[-1]].strip()
+    sp=cut.rfind(' ')
+    return (cut[:sp].rstrip(' ,.-')+'…' if sp>limit*0.5 else cut+'…')
+
+def _feed_offer(card,name_counts):
+    """Один <offer> по карточке «Компьютеров в наличии» (None — карточку пропускаем).
+    name_counts — счётчик названий сборок: id офера = название сборки, а при
+    повторяющихся названиях (копии) — короткий id из ссылки."""
     slug=(card.get('page') or '').replace('.html','').strip('/')
     if not slug: return None
     b=load_content(f'builds/{slug}.json',{})
@@ -1767,6 +1781,8 @@ def _feed_offer(card):
     if not name: return None
     subtitle=str(b.get('subtitle') or '').strip() if isinstance(b,dict) else ''
     model=name
+    # артикул = название сборки (VERCEL V1); id офера — то же самое, если названия уникальны
+    offer_id=name if name_counts.get(name,0)==1 else _feed_id(slug)
     # картинки: фото галереи сборки, если их нет — картинка карточки
     if isinstance(b,dict) and b.get('photos'):
         pics=_feed_pictures([p.get('image') for p in b['photos'] if isinstance(p,dict) and p.get('image')])
@@ -1774,21 +1790,19 @@ def _feed_offer(card):
         img=card.get('image')
         pics=_feed_pictures([img.get('path') if isinstance(img,dict) else img])
     if not pics: return None
-    # описание: подзаголовок + конфигурация + сборка/гарантия (без рекламных обещаний и ссылок)
-    lines=[]
-    if subtitle:
-        s=subtitle[0].upper()+subtitle[1:]
-        lines.append(s if s.endswith('.') else s+'.')
+    # описание: лид со страницы товара (абзац) + конфигурация построчно +
+    # краткий тезис из подробной статьи о сборке; переносы строк сохраняются
     specs=b.get('specs') if isinstance(b,dict) else None
     specs=specs if isinstance(specs,dict) else (card.get('specs') or {})
-    _spec_parts=[]
-    for key,label in _FEED_SPECS:
-        _v=str(specs.get(key) or '').strip()
-        if _v: _spec_parts.append(f'{label}: {_v}')
-    spec_txt='; '.join(_spec_parts)
-    if spec_txt: lines.append(spec_txt+'.')
-    lines.append('Компьютер собран, настроен и протестирован в мастерской STAR-COMP в Санкт-Петербурге. Гарантия на весь компьютер по договору.')
-    desc=_xplain(' '.join(lines))
+    desc=[]
+    lead=_xplain(b.get('lead') if isinstance(b,dict) else '',420)
+    if lead: desc.append(lead)
+    _cfg=[f'{label}: {str(specs.get(key) or "").strip()}' for key,label in _FEED_SPECS if str(specs.get(key) or '').strip()]
+    if _cfg: desc.append('Конфигурация:\n'+'\n'.join(_cfg))
+    about=_feed_about(b.get('about') if isinstance(b,dict) else '',300)
+    if about: desc.append(about)
+    desc.append('Гарантия на весь компьютер по договору.')
+    desc='\n\n'.join(desc)
     # параметры товара — для фильтров и автогенерации текстов
     params='\n'.join(f'        <param name="{_xesc(label)}">{_xesc(str(specs.get(key) or "").strip())}</param>'
                      for key,label in _FEED_SPECS if str(specs.get(key) or '').strip())
@@ -1808,15 +1822,17 @@ def _feed_offer(card):
             _mp4=str(_v.get('mp4') or '').strip()
             if _mp4[:8].lower()=='https://':
                 video_el=f'\n        <video>{_xesc(_mp4)}</video>'
-    return f'''      <offer id="{_xesc(_feed_id(slug))}" available="true">
+    return f'''      <offer id="{_xesc(offer_id)}" available="true">
         <url>{_xesc(f'{_FEED_URL}/{slug}')}</url>
         <price>{price:.2f}</price>{oldprice}
+        <count>1</count>
         <currencyId>RUB</currencyId>
         <categoryId>1</categoryId>
 {chr(10).join(f'        <picture>{_xesc(p)}</picture>' for p in pics)}
         <typePrefix>{_xesc(_feed_type_prefix(subtitle))}</typePrefix>
         <vendor>STAR-COMP</vendor>
         <model>{_xesc(model)}</model>
+        <vendorCode>{_xesc(name)}</vendorCode>
         <name>{_xesc(f'{name} — {subtitle}' if subtitle else name)}</name>
         <description>{_xesc(desc)}</description>
         <sales_notes>Оплата после проверки при получении</sales_notes>
@@ -1828,10 +1844,18 @@ def _feed_offer(card):
 {properties}
       </offer>'''
 
+# Артикул = название сборки: считаем повторы названий (копии) заранее
+_feed_name_counts={}
+for _card in (_STK.get('cards') or []):
+    if _card.get('hide'): continue
+    _slug=(_card.get('page') or '').replace('.html','').strip('/')
+    _b=load_content(f'builds/{_slug}.json',{}) if _slug else {}
+    _n=str((_b.get('name') if isinstance(_b,dict) else '') or _card.get('name') or '').strip()
+    if _n: _feed_name_counts[_n]=_feed_name_counts.get(_n,0)+1
 _feed_offers=[]
 for _card in (_STK.get('cards') or []):
     if _card.get('hide'): continue
-    _o=_feed_offer(_card)
+    _o=_feed_offer(_card,_feed_name_counts)
     if _o: _feed_offers.append(_o)
 _feed_date=_dt.now().strftime('%Y-%m-%d %H:%M')
 open(os.path.join(ROOT,'feed.xml'),'w',encoding='utf-8').write(
