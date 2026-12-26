@@ -848,12 +848,50 @@ def card_cpu(c):
     cpu=(sp.get('cpu') if isinstance(sp,dict) else '') or ''
     return cpu.split()[0].upper() if cpu else ''
 
-def card_html(c,hidden=False):
-    """Одна карточка конфигурации для главной и для блока «Другие конфигурации»."""
+_GPU_VENDORS=r'(?:PALIT|MSI|GIGABYTE|ASUS|GAINWARD|INNO3D|ZOTAC|SAPPHIRE|POWERCOLOR|XFX|GALAX|EVGA|PNY|ASROCK|COLORFUL|DEEPCOOL)'
+def _pill(v):
+    """Короткое название для пилюли: без бренда (AMD/INTEL/NVIDIA), объёма памяти
+    («NVIDIA RTX 3060 12GB» → «RTX 3060») и производителя видеокарты."""
+    full=str(v or '').strip()
+    t=full.upper()
+    t=re.sub(r'^(?:AMD|INTEL|NVIDIA)\s+','',t)
+    t=re.sub(r'\b\d+\s*GB\b','',t)
+    m=re.search(_GPU_VENDORS,t)
+    if m: t=t[:m.start()]
+    t=re.sub(r'\s+',' ',t).strip(' .,-')
+    return esc(t or full.upper())
+
+def card_html(c,hidden=False,compact=False):
+    """Одна карточка конфигурации.
+    compact=False — блок «Компьютеры в наличии»: цена + характеристики.
+    compact=True — остальные блоки («Последние проекты», «Другие конфигурации»):
+    пилюли вместо характеристик, без цены, спокойная прямоугольная кнопка."""
     name=esc(c['name'])
     stem,ws=card_image(c)
     w0=ws[0]; h0=round(w0*3/4)
     alt=txt(c.get('alt') or c['name'])
+    href=esc(c.get('page') or '') or '#podbor'
+    hidden_cls=' card--extra' if hidden else ''   # метка для «Показать ещё» и фильтра
+    hidden_attr=' hidden' if hidden else ''
+    _cpu=f' data-cpu="{esc(card_cpu(c))}"' if card_cpu(c) else ''
+    if compact:
+        sp=c.get('specs') if isinstance(c.get('specs'),dict) else {}
+        pills='\n'.join(f'            <li>{_pill(sp.get(k))}</li>'
+                        for k in ('cpu','gpu') if str(sp.get(k) or '').strip())
+        return f'''      <li class="card{hidden_cls}"{hidden_attr}{_cpu}>
+        <div class="card__media">
+          <picture>
+            <source type="image/avif" srcset="{srcset(stem,ws,'avif')}" sizes="{CARD_SIZES}">
+            <img src="assets/{stem}-{w0}.webp" srcset="{srcset(stem,ws,'webp')}" sizes="{CARD_SIZES}" width="{w0}" height="{h0}" alt="{alt}" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="card__body">
+          <h3 class="card__name"><a href="{href}">{name}</a></h3>
+          <ul class="card__pills">
+{pills}
+          </ul>
+        </div>
+      </li>'''
     def card_specs(c):
         sp = c.get('specs')
         rows = []
@@ -866,10 +904,6 @@ def card_html(c,hidden=False):
                 if s.get('label') and s.get('value'): rows.append((s['label'], s['value']))
         return '\n'.join(f'          <div><dt>{esc(l).rstrip(":")}:</dt><dd>{esc(v)}</dd></div>' for l, v in rows)
     specs = card_specs(c)
-    href=esc(c.get('page') or '') or '#podbor'
-    hidden_cls=' card--extra' if hidden else ''   # метка для «Показать ещё» и фильтра
-    hidden_attr=' hidden' if hidden else ''
-    _cpu=f' data-cpu="{esc(card_cpu(c))}"' if card_cpu(c) else ''
     return f'''      <li class="card{hidden_cls}"{hidden_attr}{_cpu}>
         <div class="card__media">
           <picture>
@@ -891,14 +925,14 @@ def card_html(c,hidden=False):
         </div>
       </li>'''
 
-def cards_html(cards,with_hidden=False):
+def cards_html(cards,with_hidden=False,compact=False):
     """Список карточек; with_hidden включает флаг «показывать только по кнопке "Показать ещё"».
     Правило главной: видно не более 8 карточек (в порядке списка) — остальные под кнопкой."""
-    return '\n'.join(card_html(c,(c.get('extra') or i>=8) and with_hidden) for i,c in enumerate(cards))
+    return '\n'.join(card_html(c,(c.get('extra') or i>=8) and with_hidden,compact) for i,c in enumerate(cards))
 
 def other_builds_html(cards):
     """Блок «Другие конфигурации» внизу страниц сборок — из тех же данных, что и главная."""
-    items='\n'.join(card_html(c) for c in cards)
+    items='\n'.join(card_html(c,compact=True) for c in cards)
     return f'''  <section class="section section--other wrap" aria-labelledby="other-title">
     <h2 class="section__title" id="other-title">Другие конфигурации</h2>
     <p class="section__lead">Соберём под ваш бюджет и задачи</p>
@@ -1063,7 +1097,7 @@ full=f'''<!doctype html>
 <link rel="stylesheet" href="assets/style.css?v={_STAMP}">
 </head>
 <body>
-{body.replace('{{CARDS_LIST}}',cards_html(_cards_main,True)).replace('{{MORE_HIDDEN}}',_more_hidden()).replace('{{STOCK_SECTION}}',stock_section_html()).replace('{{FOOTER}}',FOOTER_MAIN)}
+{body.replace('{{CARDS_LIST}}',cards_html(_cards_main,True,compact=True)).replace('{{MORE_HIDDEN}}',_more_hidden()).replace('{{STOCK_SECTION}}',stock_section_html()).replace('{{FOOTER}}',FOOTER_MAIN)}
 <script src="assets/page.js?v={_STAMP}"></script>
 {CONTACT_POPUP}
 </body>
@@ -1191,7 +1225,7 @@ _srv_head = full[:full.index('<body>')].replace(
 _srv_ld = {"@context":"https://schema.org","@type":"Service","name":"Ремонт компьютеров и ноутбуков","provider":{"@type":"LocalBusiness","name":"STAR-COMP","telephone":S.get('phone_tel') or '+79939845505',"url":"https://star-comp.ru"},"areaServed":"Санкт-Петербург","url":"https://star-comp.ru/remont-kompyuterov-spb","description":_srv_desc}
 _srv_head = _srv_head.replace('</head>', f'<script type="application/ld+json">{json.dumps(_srv_ld,ensure_ascii=False,separators=(",",":")).replace("</","<\\/")}</script>\n</head>')
 _srv = f'''{_srv_head}<body>
-{_srv_main.replace('{{CARDS_LIST}}',cards_html(_cards_main,True)).replace('{{MORE_HIDDEN}}',_more_hidden()).replace('{{STOCK_SECTION}}',stock_section_html()).replace('{{FOOTER}}',FOOTER_MAIN)}
+{_srv_main.replace('{{CARDS_LIST}}',cards_html(_cards_main,True,compact=True)).replace('{{MORE_HIDDEN}}',_more_hidden()).replace('{{STOCK_SECTION}}',stock_section_html()).replace('{{FOOTER}}',FOOTER_MAIN)}
 <script src="assets/page.js?v={_STAMP}"></script>
 {CONTACT_POPUP}
 </body>
@@ -1326,7 +1360,7 @@ frag=f'''<title>STAR-COMP</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 {_css}</style>
-{body.replace('{{CARDS_LIST}}',cards_html(_cards_main,True)).replace('{{MORE_HIDDEN}}',_more_hidden()).replace('{{STOCK_SECTION}}',stock_section_html()).replace('{{FOOTER}}',FOOTER_MAIN)}
+{body.replace('{{CARDS_LIST}}',cards_html(_cards_main,True,compact=True)).replace('{{MORE_HIDDEN}}',_more_hidden()).replace('{{STOCK_SECTION}}',stock_section_html()).replace('{{FOOTER}}',FOOTER_MAIN)}
 <script>
 {_js}</script>
 '''
