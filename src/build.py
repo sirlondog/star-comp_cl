@@ -785,9 +785,18 @@ def hero_media():
         stem,ws=focal_derive(cover,[600,800,1000],9/16,f,z)
         av=', '.join(f'assets/{stem}-{w}.avif {w}w' for w in ws)
         wp=', '.join(f'assets/{stem}-{w}.webp {w}w' for w in ws)
-        poster=(f'<source type="image/avif" srcset="{av}" sizes="{sizes}">'
-                f'<source type="image/webp" srcset="{wp}" sizes="{sizes}">'
-                f'<img src="assets/{stem}-{ws[0]}.webp" width="{ws[0]}" height="{round(ws[0]*16/9)}" alt="{alt}" decoding="async">')
+        # Если в админке задана отдельная точка телефона — свой кадр 9/16 для мобильного экрана
+        msrc=''
+        if isinstance(cover_raw,dict) and cover_raw.get('mx') is not None and cover_raw.get('my') is not None:
+            mstem,mws=focal_derive(cover,[600,800,1000],9/16,(cover_raw.get('mx',50) or 50,cover_raw.get('my',50) or 50),z,tag='m')
+            mav=', '.join(f'assets/{mstem}-{w}.avif {w}w' for w in mws)
+            mwp=', '.join(f'assets/{mstem}-{w}.webp {w}w' for w in mws)
+            msrc=(f'<source media="(max-width:63.99rem)" type="image/avif" srcset="{mav}" sizes="{sizes}">'
+                  f'<source media="(max-width:63.99rem)" type="image/webp" srcset="{mwp}" sizes="{sizes}">')
+        poster=(msrc
+                + f'<source type="image/avif" srcset="{av}" sizes="{sizes}">'
+                + f'<source type="image/webp" srcset="{wp}" sizes="{sizes}">'
+                + f'<img src="assets/{stem}-{ws[0]}.webp" width="{ws[0]}" height="{round(ws[0]*16/9)}" alt="{alt}" decoding="async">')
     else:
         local=f'assets/video-poster/{pid}.webp'
         if os.path.exists(os.path.join(ROOT,local)):
