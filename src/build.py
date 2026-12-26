@@ -864,6 +864,38 @@ def _pill(v):
     t=re.sub(r'\s+',' ',t).strip(' .,-')
     return esc(t or full.upper())
 
+def _card_crops(c,ratio=3/4):
+    """Кадры фото карточки: основной (десктоп) и, если в админке задана отдельная
+    точка центрирования для телефона (mx,my), отдельный мобильный кадр.
+    Возвращает (stem, ws, mstem, mws); если мобильная точка не задана — кадры совпадают."""
+    img=c.get('image')
+    if isinstance(img,dict):
+        f=(img.get('x',50) or 50, img.get('y',50) or 50)
+        z=img.get('zoom',1)
+        stem,ws=focal_derive(img.get('path',''),[480,960],ratio,f,z)
+        mstem,mws=stem,ws
+        try:
+            mx=img.get('mx'); my=img.get('my')
+            if mx is not None and my is not None and (abs(float(mx)-float(f[0]))>0.5 or abs(float(my)-float(f[1]))>0.5):
+                mstem,mws=focal_derive(img.get('path',''),[480,960],ratio,(mx,my),z)
+        except (TypeError,ValueError):
+            pass
+        return stem,ws,mstem,mws
+    stem,ws=derive(img or '',[480,960],ratio)
+    return stem,ws,stem,ws
+
+def _card_picture(stem,ws,mstem,mws,alt,w0,h0):
+    """<picture> карточки: при отдельной мобильной точке — свои avif/webp-кадры
+    для экранов уже 64rem, остальным — общий кадр."""
+    mobile=''
+    if mstem!=stem:
+        mobile=(f'            <source media="(max-width:63.99rem)" type="image/avif" srcset="{srcset(mstem,mws,"avif")}" sizes="{CARD_SIZES}">\n'
+                f'            <source media="(max-width:63.99rem)" type="image/webp" srcset="{srcset(mstem,mws,"webp")}" sizes="{CARD_SIZES}">\n')
+    return f'''          <picture>
+{mobile}            <source type="image/avif" srcset="{srcset(stem,ws,'avif')}" sizes="{CARD_SIZES}">
+            <img src="assets/{stem}-{w0}.webp" srcset="{srcset(stem,ws,'webp')}" sizes="{CARD_SIZES}" width="{w0}" height="{h0}" alt="{alt}" loading="lazy" decoding="async">
+          </picture>'''
+
 def card_html(c,hidden=False,compact=False):
     """Одна карточка конфигурации.
     compact=False — блок «Компьютеры в наличии»: цена + характеристики.
@@ -878,40 +910,31 @@ def card_html(c,hidden=False,compact=False):
     if compact:
         # Информационная карточка: только вертикальное фото + пилюли, без названия и кнопки.
         # Вертикальный кадр 3/4 — фото крупнее, формат под телефоны.
-        img=c.get('image')
-        if isinstance(img,dict):
-            stem,ws=focal_derive(img.get('path',''),[480,960],3/4,(img.get('x',50) or 50,img.get('y',50) or 50),img.get('zoom',1))
-        else:
-            stem,ws=derive(img or '',[480,960],3/4)
+        stem,ws,mstem,mws=_card_crops(c)
         w0=ws[0]; h0=round(w0*4/3)
         sp=c.get('specs') if isinstance(c.get('specs'),dict) else {}
         pills='\n'.join(f'            <li>{_pill(sp.get(k))}</li>'
                         for k in ('cpu','gpu') if str(sp.get(k) or '').strip())
         return f'''      <li class="card card--show{hidden_cls}"{hidden_attr}{_cpu}>
         <div class="card__media">
-          <picture>
-            <source type="image/avif" srcset="{srcset(stem,ws,'avif')}" sizes="{CARD_SIZES}">
-            <img src="assets/{stem}-{w0}.webp" srcset="{srcset(stem,ws,'webp')}" sizes="{CARD_SIZES}" width="{w0}" height="{h0}" alt="{alt}" loading="lazy" decoding="async">
-          </picture>
+{_card_picture(stem,ws,mstem,mws,alt,w0,h0)}
           <ul class="card__pills">
 {pills}
           </ul>
         </div>
         <a class="card__cover" href="{href}" aria-label="Открыть страницу: {name}"></a>
       </li>'''
-    # конфигурация в пилюлях (короткие названия), цена остаётся в этом блоке
+    # конфигурация в пилюлях (короткие названия), цена остаётся в этом блоке;
+    # фото — крупное вертикальное 3/4 по фокусной точке, как в «Последних проектах»
     sp=c.get('specs') if isinstance(c.get('specs'),dict) else {}
     pills='\n'.join(f'            <li>{_pill(sp.get(k))}</li>'
                     for k in ('cpu','gpu') if str(sp.get(k) or '').strip())
     specs = pills
-    stem,ws=card_image(c)
-    w0=ws[0]; h0=round(w0*3/4)
-    return f'''      <li class="card{hidden_cls}"{hidden_attr}{_cpu}>
+    stem,ws,mstem,mws=_card_crops(c)
+    w0=ws[0]; h0=round(w0*4/3)
+    return f'''      <li class="card card--stock{hidden_cls}"{hidden_attr}{_cpu}>
         <div class="card__media">
-          <picture>
-            <source type="image/avif" srcset="{srcset(stem,ws,'avif')}" sizes="{CARD_SIZES}">
-            <img src="assets/{stem}-{w0}.webp" srcset="{srcset(stem,ws,'webp')}" sizes="{CARD_SIZES}" width="{w0}" height="{h0}" alt="{alt}" loading="lazy" decoding="async">
-          </picture>
+{_card_picture(stem,ws,mstem,mws,alt,w0,h0)}
         </div>
         <div class="card__body">
           <h3 class="card__name"><a href="{href}">{name}</a></h3>
@@ -956,7 +979,7 @@ def stock_section_html(exclude_slug=None):
     return f'''  <section class="section wrap" id="v-nalichii" aria-labelledby="stock-title">
     <h2 class="section__title" id="stock-title">{_stock_title_html()}</h2>{lead}
     <!-- Карточки собираются из content/stock.json — страница «Компьютеры в наличии» в админке -->
-    <ul class="cards">
+    <ul class="cards cards--stock">
 {cards_html(cards,False)}
     </ul>
   </section>'''
@@ -1538,6 +1561,8 @@ def body_html(d):
     _p_from='от&nbsp;' if _p_show_from else ''
     _price_html=('\n        <p class="product__label">Стоимость:</p>'
                  '\n        <p class="product__price">'+_p_from+money(_p_price)+'</p>' if _in_stock else '')
+    # без цены блок — только кнопка: 20px до неё, без «высокого экрана» надбавки
+    _noprice='' if _in_stock else ' product__cost--noprice'
     return f"""<main>
   <section class="product wrap">
     <div class="product__gallery">
@@ -1546,7 +1571,8 @@ def body_html(d):
 
     <div class="product__info">
       <h1>{name}{sub}</h1>
-      <div class="product__cost">{_price_html}
+      <div class="product__cost{_noprice}">
+        {_price_html}
         <a class="tf-ya-btn product__contact" href="{_JIVO_HREF}" data-contact-popup>Связаться</a>
       </div>
       {note}
