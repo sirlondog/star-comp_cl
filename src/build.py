@@ -790,8 +790,7 @@ def hero_media():
         else:
             poster=f'<img src="https://kinescope.io/{esc(pid)}/poster.jpg" alt="{alt}" decoding="async" onerror="this.style.display=\'none\'">'
             cover_bg=f'https://kinescope.io/{esc(pid)}/poster.jpg'
-    return (f'<div class="video" id="video" data-h="{esc(h_id or v_id)}" data-v="{esc(v_id or h_id)}" '
-            f'data-title="{alt}" style="background:#0a0a0c url(\'{cover_bg}\') center/cover no-repeat">'
+    return (f'<div class="video" id="video" data-v="{esc(v_id or h_id)}" data-title="{alt}">'
             f'<button class="video__play" type="button">'
             f'<picture>{poster}</picture>'
             f'<span class="video__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.500z"/></svg></span>'

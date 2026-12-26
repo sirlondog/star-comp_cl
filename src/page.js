@@ -220,14 +220,14 @@
 })();
 
 (function () {
-  // Видео в первом экране (id="video"): как на страницах сборок.
-  // Десктоп — горизонтальный автоплей без звука после загрузки страницы;
-  // телефон — вертикальная версия, запуск по тапу (один тап включает видео).
+  // Видео в первом экране (id="video"): вертикальный ролик на всех экранах,
+  // он заполняет правую колонку целиком. Десктоп — автоплей без звука после
+  // загрузки страницы; телефон — запуск по тапу (один тап включает видео).
   // Элементы управления плеера скрыты (ui.controls=false).
   var v = document.getElementById('video');
-  if (!v || !v.dataset.h && !v.dataset.v) return;
+  if (!v || !(v.dataset.v || v.dataset.h)) return;
   var mobile = window.matchMedia('(max-width:63.99rem)').matches;
-  var id = (mobile ? (v.dataset.v || v.dataset.h) : (v.dataset.h || v.dataset.v) || '').trim();
+  var id = (v.dataset.v || v.dataset.h || '').trim();
   if (!id) return;
 
   var slot = document.createElement('div');
@@ -256,9 +256,7 @@
     window.onKinescopeIframeAPIReady = function (factory) {
       factory.create('kinescope-slot', {
         url: 'https://kinescope.io/' + id,
-        behavior: mobile
-          ? { autoPlay: false, loop: true, muted: true, playsInline: true, preload: 'metadata' }
-          : { autoPlay: true, loop: true, muted: true, playsInline: true, preload: 'metadata' },
+        behavior: { autoPlay: !mobile, loop: true, muted: true, playsInline: true, preload: 'metadata' },
         ui: { controls: false, mainPlayButton: false }
       }).then(function (p) {
         player = p;
