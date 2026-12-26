@@ -14,6 +14,7 @@
 
 *{box-sizing:border-box}
 html,body{margin:0;background:#0A0A0C}
+:root{--gutter:max(1rem,env(safe-area-inset-left,0px));--gutter-r:max(1rem,env(safe-area-inset-right,0px));--container:72.5rem}
 body{color:#F2F4F7;font-family:'Inter Display',Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 a{color:inherit}
 
@@ -21,10 +22,11 @@ a{color:inherit}
 .v1-canvas{position:absolute;top:0;left:50%;width:1440px;height:1332px;margin-left:-720px;transform:scale(var(--v1-scale,1));transform-origin:top center;background:#0A0A0C}
 .v1-hero{position:absolute;inset:0;overflow:hidden;background:#0A0A0C}
 
-/* Шапка с основного сайта: та же пилюля с логотипом и бургером */
-.v1-hero .header{position:absolute;left:0;right:0;top:2%;z-index:5;padding-block:0}
-.v1-hero .wrap{width:100%;max-width:1208px;margin-inline:auto;padding:0 24px}
-.v1-hero .header__bar{display:flex;align-items:center;gap:1.25rem;height:3.75rem;padding:0 .5rem 0 .625rem;border-radius:1.875rem;background:rgba(10,10,12,.3);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+/* Шапка — точная копия основной версии: фиксированная плавающая пилюля
+   с логотипом и бургером, позиции и отступы как на главной */
+.v1-hero .header{position:fixed;left:0;right:0;top:max(var(--gutter),calc((100vw - var(--container))/2));z-index:5;padding-block:0}
+.v1-hero .wrap{width:100%;max-width:calc(var(--container) + var(--gutter) + var(--gutter-r));margin-inline:auto;padding-left:var(--gutter);padding-right:var(--gutter-r)}
+.v1-hero .header__bar{display:flex;align-items:center;gap:1.25rem;height:3.75rem;padding:0 .5rem 0 .625rem;border-radius:1.875rem;background:rgba(38,40,54,.2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .v1-hero .logo{display:flex;align-items:center;gap:.875rem;margin-right:auto;text-decoration:none}
 .v1-hero .logo__icon{width:2.875rem;height:2.875rem}
 .v1-hero .logo__word{width:auto;height:1.0625rem}

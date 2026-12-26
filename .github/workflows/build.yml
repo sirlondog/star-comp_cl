@@ -35,7 +35,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: assets
-          key: assets-${{ hashFiles('content/photos/**', 'src/build.py', 'content/builds/**', 'content/cards.json', 'content/stock.json') }}
+          key: assets-${{ hashFiles('content/photos/**', 'src/build.py', 'content/builds/**', 'content/cards.json', 'content/stock.json', 'assets/v1.css') }}
           restore-keys: assets-
       - run: python src/rename_photos.py
       - run: python src/build.py
