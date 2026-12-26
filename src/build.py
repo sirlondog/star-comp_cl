@@ -855,6 +855,9 @@ def _pill(v):
     full=str(v or '').strip()
     t=full.upper()
     t=re.sub(r'^(?:AMD|INTEL|NVIDIA)\s+','',t)
+    t=re.sub(r'^CORE\s+','',t)   # INTEL CORE I7-13700KF → I7-13700KF, чтобы пилюля была короче
+    t=re.sub(r'\bRADEON\s+','',t)  # AMD RADEON RX 9060 → RX 9060
+    t=t.replace('RYZEN','AMD')     # RYZEN 5 5500 → AMD 5 5500 — пилюли короче, влезают в ряд
     t=re.sub(r'\b\d+\s*GB\b','',t)
     m=re.search(_GPU_VENDORS,t)
     if m: t=t[:m.start()]
@@ -865,32 +868,36 @@ def card_html(c,hidden=False,compact=False):
     """Одна карточка конфигурации.
     compact=False — блок «Компьютеры в наличии»: цена + характеристики.
     compact=True — остальные блоки («Последние проекты», «Другие конфигурации»):
-    пилюли вместо характеристик, без цены, спокойная прямоугольная кнопка."""
+    только вертикальное фото и пилюли, без названия, цены и кнопки."""
     name=esc(c['name'])
-    stem,ws=card_image(c)
-    w0=ws[0]; h0=round(w0*3/4)
     alt=txt(c.get('alt') or c['name'])
     href=esc(c.get('page') or '') or '#podbor'
     hidden_cls=' card--extra' if hidden else ''   # метка для «Показать ещё» и фильтра
     hidden_attr=' hidden' if hidden else ''
     _cpu=f' data-cpu="{esc(card_cpu(c))}"' if card_cpu(c) else ''
     if compact:
+        # Информационная карточка: только вертикальное фото + пилюли, без названия и кнопки.
+        # Вертикальный кадр 3/4 — фото крупнее, формат под телефоны.
+        img=c.get('image')
+        if isinstance(img,dict):
+            stem,ws=focal_derive(img.get('path',''),[480,960],3/4,(img.get('x',50) or 50,img.get('y',50) or 50),img.get('zoom',1))
+        else:
+            stem,ws=derive(img or '',[480,960],3/4)
+        w0=ws[0]; h0=round(w0*4/3)
         sp=c.get('specs') if isinstance(c.get('specs'),dict) else {}
         pills='\n'.join(f'            <li>{_pill(sp.get(k))}</li>'
                         for k in ('cpu','gpu') if str(sp.get(k) or '').strip())
-        return f'''      <li class="card{hidden_cls}"{hidden_attr}{_cpu}>
+        return f'''      <li class="card card--show{hidden_cls}"{hidden_attr}{_cpu}>
         <div class="card__media">
           <picture>
             <source type="image/avif" srcset="{srcset(stem,ws,'avif')}" sizes="{CARD_SIZES}">
             <img src="assets/{stem}-{w0}.webp" srcset="{srcset(stem,ws,'webp')}" sizes="{CARD_SIZES}" width="{w0}" height="{h0}" alt="{alt}" loading="lazy" decoding="async">
           </picture>
-        </div>
-        <div class="card__body">
-          <h3 class="card__name"><a href="{href}">{name}</a></h3>
           <ul class="card__pills">
 {pills}
           </ul>
         </div>
+        <a class="card__cover" href="{href}" aria-label="Открыть страницу: {name}"></a>
       </li>'''
     def card_specs(c):
         sp = c.get('specs')
@@ -904,6 +911,8 @@ def card_html(c,hidden=False,compact=False):
                 if s.get('label') and s.get('value'): rows.append((s['label'], s['value']))
         return '\n'.join(f'          <div><dt>{esc(l).rstrip(":")}:</dt><dd>{esc(v)}</dd></div>' for l, v in rows)
     specs = card_specs(c)
+    stem,ws=card_image(c)
+    w0=ws[0]; h0=round(w0*3/4)
     return f'''      <li class="card{hidden_cls}"{hidden_attr}{_cpu}>
         <div class="card__media">
           <picture>
