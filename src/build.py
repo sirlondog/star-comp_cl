@@ -899,18 +899,11 @@ def card_html(c,hidden=False,compact=False):
         </div>
         <a class="card__cover" href="{href}" aria-label="Открыть страницу: {name}"></a>
       </li>'''
-    def card_specs(c):
-        sp = c.get('specs')
-        rows = []
-        if isinstance(sp, dict):
-            # новый формат карточек: ровно две строки — процессор и видеокарта
-            if sp.get('cpu'): rows.append(('Процессор', sp['cpu']))
-            if sp.get('gpu'): rows.append(('Видеокарта', sp['gpu']))
-        else:
-            for s in sp or []:
-                if s.get('label') and s.get('value'): rows.append((s['label'], s['value']))
-        return '\n'.join(f'          <div><dt>{esc(l).rstrip(":")}:</dt><dd>{esc(v)}</dd></div>' for l, v in rows)
-    specs = card_specs(c)
+    # конфигурация в пилюлях (короткие названия), цена остаётся в этом блоке
+    sp=c.get('specs') if isinstance(c.get('specs'),dict) else {}
+    pills='\n'.join(f'            <li>{_pill(sp.get(k))}</li>'
+                    for k in ('cpu','gpu') if str(sp.get(k) or '').strip())
+    specs = pills
     stem,ws=card_image(c)
     w0=ws[0]; h0=round(w0*3/4)
     return f'''      <li class="card{hidden_cls}"{hidden_attr}{_cpu}>
@@ -922,9 +915,9 @@ def card_html(c,hidden=False,compact=False):
         </div>
         <div class="card__body">
           <h3 class="card__name"><a href="{href}">{name}</a></h3>
-          <dl class="specs">
+          <ul class="card__pills">
 {specs}
-          </dl>
+          </ul>
           <div class="card__foot">
             <div class="card__foot-left">
               <p class="card__price"><span>Стоимость:</span><b>{'от&nbsp;' if c.get('show_from') is not False else ''}{money(c['price_from'])}</b></p>
@@ -1522,17 +1515,29 @@ def body_html(d):
     _p_show_from = d.get('show_from') is not False
     # Price source of truth: card in "Блоки на главной" (stock/cards), fallback to build json.
     _slug = d.get('slug') or ''
-    for _src in (_STK.get('cards', []) if isinstance(_STK, dict) else [], _cards):
-        for _c in _src:
+    # Цена на странице товара показывается только у компьютеров «В наличии»
+    # (карточка в stock.json и не скрыта); у «выполненных работ» цены нет.
+    _in_stock=False
+    for _c in (_STK.get('cards', []) if isinstance(_STK, dict) else []):
+        if str(_c.get('page') or '') == _slug:
+            if _c.get('price_from') is not None:
+                try: _p_price = int(_c['price_from'])
+                except Exception: pass
+            _p_show_from = _c.get('show_from') is not False
+            if not _c.get('hide'): _in_stock=True
+            break
+    if not _in_stock:
+        # цены нет в «В наличии» — берём из карточки «Последних проектов», но на странице не показываем
+        for _c in _cards:
             if str(_c.get('page') or '') == _slug:
                 if _c.get('price_from') is not None:
                     try: _p_price = int(_c['price_from'])
                     except Exception: pass
                 _p_show_from = _c.get('show_from') is not False
                 break
-        else:
-            continue
-        break
+    _p_from='от&nbsp;' if _p_show_from else ''
+    _price_html=('\n        <p class="product__label">Стоимость:</p>'
+                 '\n        <p class="product__price">'+_p_from+money(_p_price)+'</p>' if _in_stock else '')
     return f"""<main>
   <section class="product wrap">
     <div class="product__gallery">
@@ -1541,9 +1546,7 @@ def body_html(d):
 
     <div class="product__info">
       <h1>{name}{sub}</h1>
-      <div class="product__cost">
-        <p class="product__label">Стоимость:</p>
-        <p class="product__price">{'от&nbsp;' if _p_show_from else ''}{money(_p_price)}</p>
+      <div class="product__cost">{_price_html}
         <a class="tf-ya-btn product__contact" href="{_JIVO_HREF}" data-contact-popup>Связаться</a>
       </div>
       {note}
