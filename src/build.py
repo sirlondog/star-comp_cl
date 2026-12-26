@@ -214,17 +214,19 @@ def derive(src,widths,ratio):
         _enc(_encode_width,path,base,w,ratio)
     return base,ws
 
-def focal_derive(src,widths,ratio,focal,zoom=1):
+def focal_derive(src,widths,ratio,focal,zoom=1,tag=''):
     """Обрезка фото вокруг фокусной точки. focal=(x,y) — проценты исходного фото (50/50 — центр).
     zoom — увеличение (1 — без увеличения, 2 — видна половина ширины, максимум 4); то же считает admin/custom-fields.js.
     Имя файла включает точку фокуса и увеличение: сменишь фокус в админке — сменится и файл, кэш не помешает.
+    tag — суффикс имени: нужен, когда у одного фото несколько кадров с одной точкой,
+    но разной пропорцией (десктоп 16/9 и телефон 3/4) — чтобы файлы не перезаписали друг друга.
     Кадры пересоздаются при каждой сборке, потому что результат зависит от данных."""
     path=os.path.join(ROOT,src.lstrip('/'))
     X=int(round(max(0,min(100,focal[0]))))
     Y=int(round(max(0,min(100,focal[1]))))
     try: Z=max(1.0,min(4.0,float(zoom or 1)))
     except (TypeError,ValueError): Z=1.0
-    base=asset_base(src)+f'-f{X}x{Y}'+(f'z{round(Z*10)}' if Z>1 else '')
+    base=asset_base(src)+f'-f{X}x{Y}'+(f'z{round(Z*10)}' if Z>1 else '')+(f'-{tag}' if tag else '')
     with Image.open(path) as im:
         W,H=ImageOps.exif_transpose(im).size
     cw=round(min(W,int(H*ratio))/Z)  # ширина рамки кадрирования
@@ -796,10 +798,11 @@ def hero_media():
             f'</button></div>')
 
 def _title_html():
-    """Заголовок главной: акцентная часть (title_accent) — градиентом сайта."""
-    before=txt(H.get('title_before'))
-    accent=txt(H.get('title_accent'))
-    after=txt(H.get('title_after'))
+    """Заголовок главной: приоритет у «Главного блока» (content/hero.json),
+    при отсутствии полей — из home.json. Акцентная часть — градиентом сайта."""
+    before=txt(_HERO.get('title') or H.get('title_before'))
+    accent=txt(_HERO.get('title_accent') or H.get('title_accent'))
+    after=txt(_HERO.get('title_after') or H.get('title_after'))
     parts=[before, f'<span class="txt-grad">{accent}</span>' if accent else '', after]
     h1=' '.join(p for p in parts if p)
     return re.sub(r'&nbsp; ',r'&nbsp;',h1)
@@ -1133,13 +1136,30 @@ _steps_photo=(f'      <picture class="steps__photo">\n'
         f'        <img src="assets/{_steps_stem}-{_steps_ws[-1]}.webp" srcset="{srcset(_steps_stem,_steps_ws,"webp")}" sizes="(min-width:64rem) 35rem, 100vw" width="{_steps_ws[-1]}" height="{round(_steps_ws[-1]*5/4)}" alt="Сборка компьютера STAR-COMP" loading="lazy" decoding="async">\n'
         f'      </picture>') if os.path.exists(os.path.join(ROOT,'content/photos/steps/steps_1.webp')) else ''
 # «Рабочее место под ключ»: галерея из content/workplace.json (админка → вкладка «Рабочее место под ключ»).
-# Одно фото — широкая картинка как раньше; два и больше — галерея: вертикальные кадры 3/4
-# с точкой фокуса (и отдельной точкой для телефона), на мобильном — лента со свайпом.
+# Одно фото — широкая картинка как раньше; два и больше — галерея. Кадры: десктоп —
+# горизонтальный 16/9, телефон — вертикальный 3/4 (свой файл, суффикс -m, чтобы не пересекались).
 _WPD=load_content('workplace.json',{})
 _wp_images=[p for p in (_WPD.get('images') or []) if p.get('image')]
+def _wp_crops(ph):
+    img=ph.get('image')
+    if isinstance(img,dict):
+        f=(img.get('x',50) or 50,img.get('y',50) or 50); z=img.get('zoom',1)
+        stem,ws=focal_derive(img.get('path',''),[480,960],16/9,f,z)
+        try:
+            mx=img.get('mx'); my=img.get('my')
+            if mx is not None and my is not None:
+                mstem,mws=focal_derive(img.get('path',''),[480,960],3/4,(mx,my),z,tag='m')
+            else:
+                mstem,mws=focal_derive(img.get('path',''),[480,960],3/4,f,z,tag='m')
+        except (TypeError,ValueError):
+            mstem,mws=stem,ws
+        return stem,ws,mstem,mws
+    # строка-путь без фокуса: телефон берёт тот же кадр (CSS обрежет по пропорции)
+    stem,ws=derive(img or '',[480,960],16/9)
+    return stem,ws,stem,ws
 def _wp_shot(ph,n):
-    stem,ws,mstem,mws=_card_crops(ph,3/4)
-    w0=ws[0]; h0=round(w0*4/3)
+    stem,ws,mstem,mws=_wp_crops(ph)
+    w0=ws[0]; h0=round(w0*9/16)
     alt=txt(ph.get('alt') or f'Рабочее место с компьютером STAR-COMP — фото {n}')
     mobile=''
     if mstem!=stem:
@@ -1157,8 +1177,8 @@ if len(_wp_images)>=2:
     _shots='\n'.join(_wp_shot(p,i+1) for i,p in enumerate(_wp_images))
     _workplace_photo=f'      <div class="workplace__gallery">\n{_shots}\n      </div>'
 elif len(_wp_images)==1:
-    stem,ws,mstem,mws=_card_crops(_wp_images[0],4/3)
-    w0=ws[0]; h0=round(w0*3/4)
+    stem,ws,mstem,mws=_wp_crops(_wp_images[0])
+    w0=ws[0]; h0=round(w0*9/16)
     alt=txt(_wp_images[0].get('alt') or 'Готовое рабочее место с компьютером STAR-COMP')
     mobile=''
     if mstem!=stem:

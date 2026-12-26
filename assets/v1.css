@@ -20,7 +20,7 @@ a{color:inherit}
 
 .v1-stage{position:relative;min-height:100svh;min-height:calc(1332px * var(--v1-scale,1));overflow:hidden;background:#0A0A0C}
 .v1-canvas{position:absolute;top:0;left:50%;width:1440px;height:1332px;margin-left:-720px;transform:scale(var(--v1-scale,1));transform-origin:top center;background:#0A0A0C}
-.v1-hero{position:absolute;inset:0;overflow:hidden;background:#0A0A0C}
+.v1-hero{position:relative;width:1440px;height:1332px;margin:0 auto;overflow:hidden;background:#0A0A0C}
 
 /* Шапка — точная копия основной версии: фиксированная плавающая пилюля
    с логотипом и бургером, позиции и отступы как на главной */
@@ -86,7 +86,7 @@ a{color:inherit}
    та же фиксированная пилюля, что на основной версии. */
 @media (max-width:1439.98px){
   .v1-stage{min-height:100svh}
-  .v1-hero{position:static;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:calc(4.75rem + 1rem) 1rem 2.5rem;text-align:center}
+  .v1-hero{position:static;width:auto;height:auto;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:calc(4.75rem + 1rem) 1rem 2.5rem;text-align:center}
   .v1-badge{position:static;width:auto;height:auto;margin:0 0 1rem;padding:.5rem 1.125rem}
   .v1-title{position:static;width:auto;height:auto;margin:0 0 .875rem;font-size:2.375rem;line-height:1.08;letter-spacing:-.02em}
   .v1-title span+span{margin-top:.3em}
