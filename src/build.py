@@ -1092,11 +1092,43 @@ _steps_photo=(f'      <picture class="steps__photo">\n'
         f'        <source type="image/avif" srcset="{srcset(_steps_stem,_steps_ws,"avif")}" sizes="(min-width:64rem) 35rem, 100vw">\n'
         f'        <img src="assets/{_steps_stem}-{_steps_ws[-1]}.webp" srcset="{srcset(_steps_stem,_steps_ws,"webp")}" sizes="(min-width:64rem) 35rem, 100vw" width="{_steps_ws[-1]}" height="{round(_steps_ws[-1]*5/4)}" alt="Сборка компьютера STAR-COMP" loading="lazy" decoding="async">\n'
         f'      </picture>') if os.path.exists(os.path.join(ROOT,'content/photos/steps/steps_1.webp')) else ''
-_wp_stem,_wp_ws=derive('content/photos/workplace/workplace_1.jpg',[640,960,1280,1600],4/3)
-_workplace_photo=(f'      <picture class="workplace__photo">\n'
-        f'        <source type="image/avif" srcset="{srcset(_wp_stem,_wp_ws,"avif")}" sizes="(min-width:64rem) min(72.5rem, calc(100vw - 2.5rem)), calc(100vw - 3rem)">\n'
-        f'        <img src="assets/{_wp_stem}-{_wp_ws[-1]}.webp" srcset="{srcset(_wp_stem,_wp_ws,"webp")}" sizes="(min-width:64rem) min(72.5rem, calc(100vw - 2.5rem)), calc(100vw - 3rem)" width="{_wp_ws[-1]}" height="{round(_wp_ws[-1]*3/4)}" alt="Готовое рабочее место с компьютером STAR-COMP" loading="lazy" decoding="async">\n'
-        f'      </picture>') if os.path.exists(os.path.join(ROOT,'content/photos/workplace/workplace_1.jpg')) else ''
+# «Рабочее место под ключ»: галерея из content/workplace.json (админка → вкладка «Рабочее место под ключ»).
+# Одно фото — широкая картинка как раньше; два и больше — галерея: вертикальные кадры 3/4
+# с точкой фокуса (и отдельной точкой для телефона), на мобильном — лента со свайпом.
+_WPD=load_content('workplace.json',{})
+_wp_images=[p for p in (_WPD.get('images') or []) if p.get('image')]
+def _wp_shot(ph,n):
+    stem,ws,mstem,mws=_card_crops(ph,3/4)
+    w0=ws[0]; h0=round(w0*4/3)
+    alt=txt(ph.get('alt') or f'Рабочее место с компьютером STAR-COMP — фото {n}')
+    mobile=''
+    if mstem!=stem:
+        mobile=(f'            <source media="(max-width:63.99rem)" type="image/avif" srcset="{srcset(mstem,mws,"avif")}" sizes="calc(100vw - 3rem)">\n'
+                f'            <source media="(max-width:63.99rem)" type="image/webp" srcset="{srcset(mstem,mws,"webp")}" sizes="calc(100vw - 3rem)">\n')
+    return (f'      <figure class="workplace__shot">\n'
+            f'        <picture>\n'
+            f'{mobile}'
+            f'            <source type="image/avif" srcset="{srcset(stem,ws,"avif")}" sizes="(min-width:64rem) 23rem, calc(100vw - 3rem)">\n'
+            f'            <img src="assets/{stem}-{w0}.webp" srcset="{srcset(stem,ws,"webp")}" sizes="(min-width:64rem) 23rem, calc(100vw - 3rem)" width="{w0}" height="{h0}" alt="{alt}" loading="lazy" decoding="async">\n'
+            f'        </picture>\n'
+            f'      </figure>')
+_workplace_photo=''
+if len(_wp_images)>=2:
+    _shots='\n'.join(_wp_shot(p,i+1) for i,p in enumerate(_wp_images))
+    _workplace_photo=f'      <div class="workplace__gallery">\n{_shots}\n      </div>'
+elif len(_wp_images)==1:
+    stem,ws,mstem,mws=_card_crops(_wp_images[0],4/3)
+    w0=ws[0]; h0=round(w0*3/4)
+    alt=txt(_wp_images[0].get('alt') or 'Готовое рабочее место с компьютером STAR-COMP')
+    mobile=''
+    if mstem!=stem:
+        mobile=(f'            <source media="(max-width:63.99rem)" type="image/avif" srcset="{srcset(mstem,mws,"avif")}" sizes="calc(100vw - 3rem)">\n'
+                f'            <source media="(max-width:63.99rem)" type="image/webp" srcset="{srcset(mstem,mws,"webp")}" sizes="calc(100vw - 3rem)">\n')
+    _workplace_photo=(f'      <picture class="workplace__photo">\n'
+            f'{mobile}'
+            f'        <source type="image/avif" srcset="{srcset(stem,ws,"avif")}" sizes="(min-width:64rem) min(72.5rem, calc(100vw - 2.5rem)), calc(100vw - 3rem)">\n'
+            f'        <img src="assets/{stem}-{w0}.webp" srcset="{srcset(stem,ws,"webp")}" sizes="(min-width:64rem) min(72.5rem, calc(100vw - 2.5rem)), calc(100vw - 3rem)" width="{w0}" height="{h0}" alt="{alt}" loading="lazy" decoding="async">\n'
+            f'      </picture>')
 
 body=(fill_text(_body).replace('{{CPU_FILTERS}}',_cpu_filters).replace('{{WHY_PHOTO}}',_why_photo).replace('{{STEPS_PHOTO}}',_steps_photo).replace('{{WORKPLACE_PHOTO}}',_workplace_photo)
       .replace('{{GIFTS_SECTION}}',GIFTS_SECTION).replace('{{SHOWCASE_SECTION}}',SHOWCASE_SECTION)

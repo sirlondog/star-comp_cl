@@ -53,6 +53,32 @@ singletons:
             label: Фото
             widget: image
 
+  - name: workplace
+    label: Рабочее место под ключ
+    icon: desk
+    description: 'Блок «Рабочее место под ключ» на главной: галерея фото с центрированием отдельно для телефона и десктопа'
+    file: content/workplace.json
+    format: json
+    fields:
+      - name: images
+        label: Галерея
+        label_singular: фото
+        widget: list
+        max: 6
+        required: false
+        summary: '{{alt}}'
+        hint: 'Добавляйте фото рабочих мест. Порядок в списке = порядок на странице. Можно задать отдельную точку центрирования для телефона (розовая рамка)'
+        fields:
+          - name: image
+            label: Фото
+            widget: imageFocal
+            hint: 'Выбери файл, кликни по фото — туда встанет центр кадра, ползунком «Увеличение» приблизь. Переключатель «Точка: телефон» задаёт отдельное центрирование для мобильной версии'
+          - name: alt
+            label: Что на фото
+            widget: string
+            required: false
+            hint: 'Коротко, без названия: «рабочее место с монитором 27"». Нужно поисковикам и незрячим'
+
   - name: menu
     label: Боковое меню
     icon: menu

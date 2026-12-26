@@ -461,6 +461,15 @@ html{scroll-behavior:smooth}
 .workplace__grid{margin-top:2.5rem}
 .workplace__photo{display:block;margin:0 0 1.25rem;border:1px solid var(--line);border-radius:1.25rem;overflow:hidden;background:#0a0a0c}
 .workplace__photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+/* галерея рабочих мест: на мобильном лента со свайпом, на десктопе сетка */
+.workplace__gallery{display:flex;gap:.75rem;margin-inline:calc(-1 * var(--gutter)) calc(-1 * var(--gutter-r));padding:0 var(--gutter-r) .25rem var(--gutter);overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);scrollbar-width:none}
+.workplace__gallery::-webkit-scrollbar{display:none}
+.workplace__shot{flex:0 0 min(78vw,21rem);margin:0;scroll-snap-align:start;border:1px solid var(--line);border-radius:1.25rem;overflow:hidden;background:#0a0a0c}
+.workplace__shot img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+@media (min-width:64rem){
+  .workplace__gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(19rem,23rem));gap:1rem;margin-inline:0;padding:0;overflow:visible}
+  .workplace__shot{flex:none}
+}
 .workplace__list{display:grid;gap:1rem;margin:0;padding:0;list-style:none}
 .workplace__item{min-width:0;padding:1.5rem 1.75rem 1.75rem;border:1px solid var(--line);border-radius:1.25rem;background:#0a0a0c}
 .workplace__icon{display:grid;place-items:center;width:2.75rem;height:2.75rem;margin-bottom:1rem;border-radius:.875rem;background:rgba(0,217,255,.08);color:var(--cyan)}
