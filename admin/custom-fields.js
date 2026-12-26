@@ -9,7 +9,8 @@
  * Зарегистрированы два типа поля:
  *   imageFocal     — десктоп и телефон: вертикальный кадр 3/4 (карточки сборок);
  *   imageFocalWide — десктоп: горизонтальный кадр 16/9, телефон: вертикальный 3/4
- *                    («Рабочее место под ключ»).
+ *                    («Рабочее место под ключ»);
+ *   imageFocalHero — вертикальный кадр 9/16 на всех экранах (обложка видео в «Главном блоке»).
  *
  * Значение хранится как объект: { "path": "…", "x": 50, "y": 50, "zoom": 1,
  * "mx": null, "my": null }, где x/y — точка десктопа, mx/my — телефона
@@ -275,4 +276,5 @@
 
   CMS.registerFieldType({ name: 'imageFocal', controlComponent: makeFocalControl('3/4', '3/4') });
   CMS.registerFieldType({ name: 'imageFocalWide', controlComponent: makeFocalControl('16/9', '3/4') });
+  CMS.registerFieldType({ name: 'imageFocalHero', controlComponent: makeFocalControl('9/16', '9/16') });
 })();

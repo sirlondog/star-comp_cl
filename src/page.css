@@ -83,6 +83,11 @@ ul{list-style:none}
 .hero__media{position:relative;justify-self:center;width:100%;max-width:31.25rem;aspect-ratio:4/5;border:1px solid var(--line);border-radius:1.25rem;overflow:hidden;background:#0a0a0c;box-shadow:-1.375rem 1.375rem 6.25rem -.875rem rgba(255,61,174,.18)}
 .hero__media img{width:100%;height:100%;object-fit:cover;background:var(--bg)}
 .hero__media figcaption{position:absolute;left:1.25rem;bottom:1.25rem;max-width:min(16rem,calc(100% - 2.5rem));padding:.875rem 1.375rem;border:1px solid var(--line);border-radius:1.25rem;background:rgba(10,10,12,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:var(--fs-m);line-height:1.5}
+/* Первый экран с видео: блок 9/16, видео заполняет его целиком, одна обводка 20%.
+   Кнопка Play и обложка всегда строго по центру видимого блока. */
+.hero__media--video{aspect-ratio:9/16;border:1px solid rgba(242,242,247,.2);border-radius:1.25rem;box-shadow:none}
+.hero__media--video>.video{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0}
+.hero__media--video figcaption{border:0;background:rgba(10,10,12,.5)}
 
 .facts{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;color:var(--muted);font-size:var(--fs-l);line-height:1.3}
 .facts li{display:flex;align-items:center;gap:.75rem}
@@ -137,6 +142,7 @@ ul{list-style:none}
   .hero__media{grid-column:2;grid-row:1/3;justify-self:end;align-self:start;border-radius:1.875rem;
     /* на низких экранах (ноутбуки) фото не вылезает за первый экран */
     max-height:max(26rem,calc(100svh - 9.5rem))}
+  .hero__media--video{max-height:none;border-radius:1.875rem}
   .hero__media figcaption{left:auto;right:1.875rem;bottom:1.875rem}
   .btn{margin-top:2.25rem}
 }

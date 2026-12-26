@@ -765,31 +765,35 @@ _HERO=load_content('hero.json',{})
 def _vcode(x):
     x=str(x or '').strip()
     return x.split('/')[-1].split('?')[0] if x else ''
+_HERO_V=_HERO.get('video') or {}
+_HERO_HAS_VIDEO=bool(_vcode(_HERO_V.get('vertical')) or _vcode(_HERO_V.get('horizontal')))
 def hero_media():
-    v=_HERO.get('video') or {}
+    v=_HERO_V
     h_id=_vcode(v.get('horizontal')); v_id=_vcode(v.get('vertical'))
     if not (h_id or v_id):
         return f'<picture>{hero_picture()}</picture>'
     alt=esc(_HERO.get('cover_alt') or 'Как мы собираем компьютеры STAR-COMP')
-    pid=(h_id or v_id)
+    pid=(v_id or h_id)
     sizes='(min-width: 532px) 500px, calc(100vw - 32px)'
-    cover=(_HERO.get('cover') or '').strip()
+    cover_raw=_HERO.get('cover')
+    cover=cover_raw.get('path','') if isinstance(cover_raw,dict) else str(cover_raw or '').strip()
     if cover and os.path.exists(os.path.join(ROOT,cover.lstrip('/'))):
-        stem,ws=derive(cover,[600,800,1000],0.8)
+        # Обложка 9/16 вокруг точки фокуса из админки («Главный блок» → «Своя обложка»).
+        # Старые записи без объекта {x,y,zoom} режутся по центру.
+        f=(cover_raw.get('x',50) or 50,cover_raw.get('y',50) or 50) if isinstance(cover_raw,dict) else (50,50)
+        z=cover_raw.get('zoom',1) if isinstance(cover_raw,dict) else 1
+        stem,ws=focal_derive(cover,[600,800,1000],9/16,f,z)
         av=', '.join(f'assets/{stem}-{w}.avif {w}w' for w in ws)
         wp=', '.join(f'assets/{stem}-{w}.webp {w}w' for w in ws)
         poster=(f'<source type="image/avif" srcset="{av}" sizes="{sizes}">'
                 f'<source type="image/webp" srcset="{wp}" sizes="{sizes}">'
-                f'<img src="assets/{stem}-{ws[0]}.webp" width="{ws[0]}" height="{round(ws[0]*1.25)}" alt="{alt}" decoding="async">')
-        cover_bg=f'assets/{stem}-{ws[0]}.webp'
+                f'<img src="assets/{stem}-{ws[0]}.webp" width="{ws[0]}" height="{round(ws[0]*16/9)}" alt="{alt}" decoding="async">')
     else:
         local=f'assets/video-poster/{pid}.webp'
         if os.path.exists(os.path.join(ROOT,local)):
             poster=f'<img src="{local}" alt="{alt}" decoding="async">'
-            cover_bg=local
         else:
             poster=f'<img src="https://kinescope.io/{esc(pid)}/poster.jpg" alt="{alt}" decoding="async" onerror="this.style.display=\'none\'">'
-            cover_bg=f'https://kinescope.io/{esc(pid)}/poster.jpg'
     return (f'<div class="video" id="video" data-v="{esc(v_id or h_id)}" data-title="{alt}">'
             f'<button class="video__play" type="button">'
             f'<picture>{poster}</picture>'
@@ -860,6 +864,7 @@ FILLS={
  '{{HERO_LEAD}}':txt(H.get('lead') or ''),
  '{{HERO_BUTTON}}':txt(H.get('button') or 'Подобрать компьютер'),
  '{{HERO_CAPTION}}':txt(H.get('hero_caption') or ''),
+ '{{HERO_MEDIA_CLASS}}':' hero__media--video' if _HERO_HAS_VIDEO else '',
  '{{HERO_MEDIA}}':hero_media(),
  '{{CARDS_LEAD}}':txt(H.get('cards_lead') or ''),
  '{{CARDS_TITLE}}':_cards_title_html(),

@@ -5,6 +5,13 @@
     "horizontal": "",
     "vertical": "https://kinescope.io/k2zS7LLRGxdgMY3NwMLoFW"
   },
-  "cover": "/content/photos/blade-r1/blade-r1_1.webp",
+  "cover": {
+    "path": "/content/photos/blade-r1/blade-r1_1.webp",
+    "x": 50,
+    "y": 50,
+    "zoom": 1,
+    "mx": null,
+    "my": null
+  },
   "cover_alt": "Как мы собираем компьютеры STAR-COMP"
 }
