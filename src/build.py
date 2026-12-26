@@ -518,7 +518,7 @@ for _n,_r in enumerate(_reviews):
           </div>
         </article>"""
 REVIEWS_HTML=f'''  <section class="tf-section tf-reviews" id="otzivy" aria-label="Отзывы">
-    <h2 class="tf-title">Доверие, подтверждённое отзывами</h2>
+    <h2 class="tf-title">Доверие, <span class="txt-grad">подтверждённое отзывами</span></h2>
     <p class="tf-lead">Каждый компьютер собирается с вниманием к деталям, а лучшая оценка нашей работы — рекомендации и отзывы клиентов.</p>
     <div class="tf-reviews__grid">
 {_reviews_cards}
@@ -656,9 +656,9 @@ for _k,_f,_l in [('telegram','tg-white.svg','Написать в Telegram'),('vk
 _social_white_defs=[('max','max-white.svg','Написать в MAX'),('telegram','tg-white.svg','Написать в Telegram'),('vk','vk-white.svg','Группа ВКонтакте')]
 socials_white='\n'.join(f'<a class="social" href="{esc(_soc.get(k,""))}" target="_blank" rel="noopener" aria-label="{label}"><img src="assets/footer/{f}" alt="" loading="lazy" decoding="async"></a>'
                         for k,f,label in _social_white_defs if _soc.get(k))
-_tf_title=txt(C.get('title') or 'Личная консультация там, где удобно вам')
-_tf_accent=txt(C.get('title_accent') or '')
-_tf_title_full=(' '.join(x for x in [_tf_title,_tf_accent] if x))
+_tf_title=txt(C.get('title') or 'Личная консультация там')
+_tf_accent=txt(C.get('title_accent') or 'где удобно вам')
+_tf_title_full=(_tf_title+' <span class="txt-grad">'+_tf_accent+'</span>') if _tf_accent else _tf_title
 _tf_lead=txt(C.get('lead') or 'Проконсультируем по телефону, в мессенджере или при встрече в мастерской.')
 FOOTER=f'''<footer class="tfooter">
   <div class="wrap">
@@ -1045,7 +1045,9 @@ def showcase_section_html():
             f'        <span class="sc__play" aria-hidden="true"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="30"/><path d="M41 29.75 24 19.25v21z"/></svg></span>\n'
             f'      </button></li>')
     if not items: return ''
-    title=txt(_SC.get('title') or 'Компьютеры, которые хочется рассматривать')
+    title=txt(_SC.get('title') or 'Посмотрите')
+    title_accent=txt(_SC.get('title_accent') or '')
+    title=(title+' <span class="txt-grad">'+title_accent+'</span>') if title_accent else title
     lead=f'\n    <p class="section__lead">{txt(_SC.get("lead"))}</p>' if _SC.get('lead') else ''
     return (f'  <section class="section wrap sc" id="video-sborok" aria-labelledby="sc-title">\n'
             f'    <h2 class="section__title" id="sc-title">{title}</h2>{lead}\n'
