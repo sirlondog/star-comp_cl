@@ -33,6 +33,16 @@ def collect_ids():
         m = re.search(r'([A-Za-z0-9]{20,})', str(row.get('video') or ''))
         if m:
             ids.add(m.group(1))
+    # первый экран (content/hero.json): коды роликов главного блока
+    try:
+        he = json.load(open(os.path.join(ROOT, 'content', 'hero.json'), encoding='utf-8'))
+        hv = he.get('video') or {}
+        for key in ('horizontal', 'vertical'):
+            m = re.search(r'([A-Za-z0-9]{20,})', str(hv.get(key) or ''))
+            if m:
+                ids.add(m.group(1))
+    except (OSError, ValueError):
+        pass
     return sorted(ids)
 
 

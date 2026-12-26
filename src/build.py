@@ -755,6 +755,46 @@ def hero_picture():
             f'<source type="image/webp" srcset="assets/hero-600.webp 600w, assets/hero-800.webp 800w, assets/hero-1000.webp 1000w" sizes="{sizes}">'
             f'<img src="assets/hero-600.webp" width="600" height="750" alt="{alt}" fetchpriority="high" decoding="async">')
 
+# Первый экран: если в content/hero.json задан ролик Kinescope — видео вместо фото.
+# Десктоп — горизонтальная версия с автоплеем без звука после загрузки страницы,
+# телефон — вертикальная, запуск по тапу. Обложка — свой файл из админки или
+# уменьшенный первый кадр с Kinescope. Элементы управления плеера скрыты.
+_HERO=load_content('hero.json',{})
+def _vcode(x):
+    x=str(x or '').strip()
+    return x.split('/')[-1].split('?')[0] if x else ''
+def hero_media():
+    v=_HERO.get('video') or {}
+    h_id=_vcode(v.get('horizontal')); v_id=_vcode(v.get('vertical'))
+    if not (h_id or v_id):
+        return f'<picture>{hero_picture()}</picture>'
+    alt=esc(_HERO.get('cover_alt') or 'Как мы собираем компьютеры STAR-COMP')
+    pid=(h_id or v_id)
+    sizes='(min-width: 532px) 500px, calc(100vw - 32px)'
+    cover=(_HERO.get('cover') or '').strip()
+    if cover and os.path.exists(os.path.join(ROOT,cover.lstrip('/'))):
+        stem,ws=derive(cover,[600,800,1000],0.8)
+        av=', '.join(f'assets/{stem}-{w}.avif {w}w' for w in ws)
+        wp=', '.join(f'assets/{stem}-{w}.webp {w}w' for w in ws)
+        poster=(f'<source type="image/avif" srcset="{av}" sizes="{sizes}">'
+                f'<source type="image/webp" srcset="{wp}" sizes="{sizes}">'
+                f'<img src="assets/{stem}-{ws[0]}.webp" width="{ws[0]}" height="{round(ws[0]*1.25)}" alt="{alt}" decoding="async">')
+        cover_bg=f'assets/{stem}-{ws[0]}.webp'
+    else:
+        local=f'assets/video-poster/{pid}.webp'
+        if os.path.exists(os.path.join(ROOT,local)):
+            poster=f'<img src="{local}" alt="{alt}" decoding="async">'
+            cover_bg=local
+        else:
+            poster=f'<img src="https://kinescope.io/{esc(pid)}/poster.jpg" alt="{alt}" decoding="async" onerror="this.style.display=\'none\'">'
+            cover_bg=f'https://kinescope.io/{esc(pid)}/poster.jpg'
+    return (f'<div class="video" id="video" data-h="{esc(h_id or v_id)}" data-v="{esc(v_id or h_id)}" '
+            f'data-title="{alt}" style="background:#0a0a0c url(\'{cover_bg}\') center/cover no-repeat">'
+            f'<button class="video__play" type="button">'
+            f'<picture>{poster}</picture>'
+            f'<span class="video__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.500z"/></svg></span>'
+            f'</button></div>')
+
 def _title_html():
     """Заголовок главной: акцентная часть (title_accent) — градиентом сайта."""
     before=txt(H.get('title_before'))
@@ -818,7 +858,7 @@ FILLS={
  '{{HERO_LEAD}}':txt(H.get('lead') or ''),
  '{{HERO_BUTTON}}':txt(H.get('button') or 'Подобрать компьютер'),
  '{{HERO_CAPTION}}':txt(H.get('hero_caption') or ''),
- '{{HERO_PICTURE}}':hero_picture(),
+ '{{HERO_MEDIA}}':hero_media(),
  '{{CARDS_LEAD}}':txt(H.get('cards_lead') or ''),
  '{{CARDS_TITLE}}':_cards_title_html(),
  '{{LOGO_ICON}}':logo_icon,

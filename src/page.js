@@ -218,3 +218,84 @@
     });
   });
 })();
+
+(function () {
+  // Видео в первом экране (id="video"): как на страницах сборок.
+  // Десктоп — горизонтальный автоплей без звука после загрузки страницы;
+  // телефон — вертикальная версия, запуск по тапу (один тап включает видео).
+  // Элементы управления плеера скрыты (ui.controls=false).
+  var v = document.getElementById('video');
+  if (!v || !v.dataset.h && !v.dataset.v) return;
+  var mobile = window.matchMedia('(max-width:63.99rem)').matches;
+  var id = (mobile ? (v.dataset.v || v.dataset.h) : (v.dataset.h || v.dataset.v) || '').trim();
+  if (!id) return;
+
+  var slot = document.createElement('div');
+  slot.id = 'kinescope-slot';
+  v.insertBefore(slot, v.firstChild);
+
+  var player = null, action = null, playing = false;
+  function uncover() {
+    var b = v.querySelector('.video__play');
+    if (b) b.remove();
+  }
+  function uncoverSmooth() { setTimeout(uncover, 1200); }
+
+  function startByTap() {
+    uncover();
+    command(function () { player.unmute(); player.play(); });
+    setTimeout(function () {
+      if (playing) return;
+      var f = v.querySelector('iframe');
+      if (f) f.src = 'https://kinescope.io/embed/' + id + '?autoplay=1&loop=1&playsinline=1&transparent=1&controls=0';
+    }, 1500);
+  }
+  function command(fn) { if (player) fn(); else action = fn; }
+
+  function boot() {
+    window.onKinescopeIframeAPIReady = function (factory) {
+      factory.create('kinescope-slot', {
+        url: 'https://kinescope.io/' + id,
+        behavior: mobile
+          ? { autoPlay: false, loop: true, muted: true, playsInline: true, preload: 'metadata' }
+          : { autoPlay: true, loop: true, muted: true, playsInline: true, preload: 'metadata' },
+        ui: { controls: false, mainPlayButton: false }
+      }).then(function (p) {
+        player = p;
+        var f = v.querySelector('iframe');
+        if (f) f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+        p.on(p.Events.Playing, function () { playing = true; uncoverSmooth(); });
+        if (action) { var a = action; action = null; a(); }
+      });
+    };
+    var api = document.createElement('script');
+    api.src = 'https://player.kinescope.io/latest/iframe.player.js';
+    document.head.appendChild(api);
+  }
+
+  /* плеер стартует только после события load страницы: иначе его iframe
+     задерживает load, и индикатор загрузки в Chrome висит на середине */
+  var near = false, booted = false;
+  function maybeBoot() {
+    if (booted || !near || document.readyState !== 'complete') return;
+    booted = true; boot();
+  }
+  window.addEventListener('load', maybeBoot);
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); near = true; maybeBoot(); }
+    }, { rootMargin: '200px' });
+    io.observe(v);
+  } else {
+    near = true; maybeBoot();
+  }
+
+  if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+    v.querySelector('.video__play').addEventListener('click', startByTap);
+  } else {
+    var tap = document.createElement('div');
+    tap.style.cssText = 'position:absolute;inset:0;z-index:2;cursor:pointer';
+    v.appendChild(tap);
+    tap.addEventListener('click', function () { tap.remove(); startByTap(); });
+  }
+})();

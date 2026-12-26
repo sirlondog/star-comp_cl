@@ -53,6 +53,41 @@ singletons:
             label: Фото
             widget: image
 
+  - name: hero
+    label: Главный блок
+    icon: home
+    description: 'Первый экран главной: видео вместо фото. Горизонтальная версия — на компьютере (автозапуск без звука), вертикальная — на телефоне (по тапу). Элементы управления плеера скрыты'
+    file: content/hero.json
+    format: json
+    fields:
+      - name: video
+        label: Видео (Kinescope)
+        widget: object
+        required: false
+        collapsed: true
+        hint: 'Если оба поля пустые — на первом экране остаётся фото. Обложка делается из первого кадра автоматически'
+        fields:
+          - name: horizontal
+            label: Код горизонтального видео
+            widget: string
+            required: false
+            hint: 'Буквы и цифры из ссылки kinescope.io/… — показывается на компьютере, автозапуск без звука'
+          - name: vertical
+            label: Код вертикального видео
+            widget: string
+            required: false
+            hint: 'Буквы и цифры из ссылки kinescope.io/… — показывается на телефоне, запуск по тапу'
+      - name: cover
+        label: Своя обложка (необязательно)
+        widget: image
+        required: false
+        hint: 'Если загрузить — обложкой будет это фото вместо первого кадра ролика'
+      - name: cover_alt
+        label: Описание обложки
+        widget: string
+        required: false
+        hint: 'Коротко, для поисковиков и незрячих: «как мы собираем компьютер»'
+
   - name: workplace
     label: Рабочее место под ключ
     icon: desk
