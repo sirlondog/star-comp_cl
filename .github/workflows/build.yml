@@ -37,6 +37,9 @@ jobs:
           path: assets
           key: assets-${{ hashFiles('content/photos/**', 'src/build.py', 'content/builds/**', 'content/cards.json', 'content/stock.json', 'assets/v1.css') }}
           restore-keys: assets-
+      # кэш может содержать устаревшие версии закоммиченных файлов (v1.css и др.) —
+      # возвращаем их из checkout поверх восстановленного кэша
+      - run: git checkout HEAD -- assets/
       - run: python src/rename_photos.py
       - run: python src/build.py
       # переименованные фото и обновлённые ссылки коммитим обратно в репозиторий
