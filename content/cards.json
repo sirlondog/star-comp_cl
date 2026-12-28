@@ -44,7 +44,7 @@
       "show_from": false,
       "page": "igrovoj-kompyuter-na-ryzen-5-7500f-i-rtx-5060-ti-msi-gaming",
       "extra": false,
-      "hide": true
+      "hide": false
     },
     {
       "name": "VERCEL V1",
