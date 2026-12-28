@@ -364,6 +364,27 @@
       "old_price": null
     },
     {
+      "name": "NEXUS S1",
+      "image": {
+        "path": "/content/photos/nexus-s1/nexus-s1_1.webp",
+        "x": 77,
+        "y": 61,
+        "zoom": 1,
+        "mx": null,
+        "my": null
+      },
+      "alt": "Компьютер в корпусе аквариум с синей подсветкой",
+      "specs": {
+        "cpu": "INTEL CORE i5-14400F",
+        "gpu": "NVIDIA RTX 5060 8GB"
+      },
+      "price_from": 153500,
+      "show_from": false,
+      "page": "nexus-01-bazovyj-minimum-dlya-vsekh-sovremennyh-igr",
+      "extra": false,
+      "hide": false
+    },
+    {
       "name": "MARS X8",
       "image": {
         "path": "/content/photos/mars_x8/mars_x8_1.webp",
