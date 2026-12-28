@@ -4,56 +4,6 @@
   "lead": "Полностью собраны, настроены и протестированы. Можно забрать сегодня или заказать доставку с подключением.",
   "cards": [
     {
-      "name": "VERCEL V1",
-      "image": {
-        "path": "/content/photos/vercel-v1/vercel-v1_1.webp",
-        "x": 62,
-        "y": 63,
-        "zoom": 1.1,
-        "mx": 58,
-        "my": 63
-      },
-      "alt": "Компьютер в корпусе аквариум с синей подсветкой",
-      "specs": {
-        "cpu": "AMD RYZEN 5 5500",
-        "gpu": "NVIDIA RTX 3060 12GB"
-      },
-      "price_from": 114600,
-      "show_from": false,
-      "page": "vercel-v1-igrovoj-kompyuter-amd-ryzen-5-5500-nvidia-rtx-3060-12gb",
-      "extra": false,
-      "hide": true,
-      "discount_enabled": false,
-      "discount_percent": null,
-      "discount_until": "01.12.2026",
-      "old_price": null
-    },
-    {
-      "name": "VERCEL V3",
-      "image": {
-        "path": "/content/photos/vercel_v3/vercel_v3_1.webp",
-        "x": 60,
-        "y": 57,
-        "zoom": 1,
-        "mx": null,
-        "my": null
-      },
-      "alt": "Компьютер в корпусе аквариум с синей подсветкой",
-      "specs": {
-        "cpu": "INTEL CORE i5-12400F",
-        "gpu": "NVIDIA RTX 3060 12GB"
-      },
-      "price_from": 117400,
-      "show_from": false,
-      "page": "vercel-v3-igrovoj-kompyuter-na-intel-core-i5-12400f-i-rtx-3060-12gb",
-      "extra": false,
-      "hide": true,
-      "discount_enabled": false,
-      "discount_percent": null,
-      "discount_until": "01.12.2026",
-      "old_price": null
-    },
-    {
       "name": "NEXUS S6",
       "image": {
         "path": "/content/photos/nexus-s6/nexus-s6_1.webp",
@@ -98,31 +48,6 @@
       "page": "cryo-m1-amd-ryzen-5-7500f-nvidia-rtx-5060-ti-8gb",
       "extra": false,
       "hide": false,
-      "discount_enabled": false,
-      "discount_percent": null,
-      "discount_until": "01.12.2026",
-      "old_price": null
-    },
-    {
-      "name": "ORION X4",
-      "image": {
-        "path": "/content/photos/orion-x4/orion-x4_1.webp",
-        "x": 65,
-        "y": 60,
-        "zoom": 1,
-        "mx": null,
-        "my": null
-      },
-      "alt": "Компьютер в корпусе аквариум с красной подсветкой",
-      "specs": {
-        "cpu": "AMD RYZEN 5 7500F",
-        "gpu": "NVIDIA RTX 5060 Ti 8GB"
-      },
-      "price_from": 191700,
-      "show_from": false,
-      "page": "igrovoj-kompyuter-na-ryzen-5-7500f-i-rtx-5060-ti-msi-gaming",
-      "extra": false,
-      "hide": true,
       "discount_enabled": false,
       "discount_percent": null,
       "discount_until": "01.12.2026",
