@@ -44,7 +44,7 @@
       "show_from": false,
       "page": "igrovoj-kompyuter-na-ryzen-5-7500f-i-rtx-5060-ti-msi-gaming",
       "extra": false,
-      "hide": false
+      "hide": true
     },
     {
       "name": "VERCEL V1",
@@ -163,7 +163,7 @@
       "show_from": false,
       "page": "vercel-v3-igrovoj-kompyuter-na-intel-core-i5-12400f-i-rtx-3060-12gb",
       "extra": false,
-      "hide": true
+      "hide": false
     },
     {
       "name": "№13434",
