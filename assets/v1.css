@@ -76,13 +76,14 @@ a{color:inherit}
 
 /* ---------- Мобильная и планшетная версия (<1440px): обычный поток ---------- */
 /* Макет 1440x1332 держится только на широких экранах; ниже контент складывается
-   в колонку: бейдж, заголовок, подзаголовок, рейтинг, кнопки, фото. Шапка —
+   в колонку: заголовок, подзаголовок, рейтинг, кнопки, фото. Шапка —
    та же фиксированная пилюля, что на основной версии. */
 @media (max-width:1439.98px){
   .v1-stage{min-height:100svh}
-  .v1-hero{position:static;width:auto;height:auto;min-height:100svh;display:flex;flex-direction:column;align-items:stretch;padding:calc(4.75rem + 1rem) 1rem 2.5rem;text-align:center}
+  /* 20px от нижнего края шапки: --gutter + 60px пилюля + 20px зазор */
+  .v1-hero{position:static;width:auto;height:auto;min-height:100svh;display:flex;flex-direction:column;align-items:stretch;padding:calc(var(--gutter) + 5rem) 1rem 2.5rem;text-align:center}
   .v1-title{position:static;width:auto;height:auto;margin:0;font-size:2.375rem;line-height:1.05;letter-spacing:-.02em}
-  .v1-subtitle{position:static;width:auto;height:auto;margin:0 0 .75rem;font-size:1.0625rem;line-height:1.4;white-space:normal}
+  .v1-subtitle{position:static;width:auto;height:auto;margin:20px 0 .75rem;font-size:1.0625rem;line-height:1.4;white-space:normal}
   .v1-rating{position:static;width:auto;height:auto;margin:0 0 1.75rem;font-size:.9375rem;line-height:1.35;white-space:normal}
   .v1-btn{position:static;width:100%;height:3.75rem;margin:0 0 .75rem;font-size:1.125rem;line-height:1.2;border-radius:62.5rem}
   .v1-photo{position:static;width:100%;max-width:24rem;height:auto;aspect-ratio:4/5;margin:1.25rem auto 0;border-radius:1.25rem}
