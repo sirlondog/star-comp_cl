@@ -191,6 +191,27 @@
       "old_price": null
     },
     {
+      "name": "TITAN R3",
+      "image": {
+        "path": "/content/photos/titan-r3/titan-r3_1.webp",
+        "x": 64,
+        "y": 68,
+        "zoom": 1.2,
+        "mx": null,
+        "my": null
+      },
+      "alt": "Компьютер в корпусе аквариум с синей подсветкой",
+      "specs": {
+        "cpu": "AMD RYZEN 5 5500X3D",
+        "gpu": "NVIDIA RTX 5060 Ti 8GB"
+      },
+      "price_from": 166000,
+      "show_from": false,
+      "page": "titan-r3-amd-ryzen-5-5500x3d-nvidia-rtx-5060-8gb",
+      "extra": false,
+      "hide": false
+    },
+    {
       "name": "CORONA N6",
       "image": {
         "path": "/content/photos/15790_sale_corona_n6/15790_sale_corona_n6_1.webp",
