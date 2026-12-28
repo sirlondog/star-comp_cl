@@ -152,29 +152,6 @@
       "old_price": null
     },
     {
-      "name": "NEXUS S1",
-      "image": {
-        "path": "/content/photos/nexus-s1/nexus-s1_1.webp",
-        "x": 50,
-        "y": 50,
-        "zoom": 1
-      },
-      "alt": "Компьютер в корпусе аквариум с синей подсветкой",
-      "specs": {
-        "cpu": "INTEL CORE i5-14400F",
-        "gpu": "NVIDIA RTX 5060 8GB"
-      },
-      "price_from": 153500,
-      "show_from": false,
-      "page": "nexus-01-bazovyj-minimum-dlya-vsekh-sovremennyh-igr",
-      "extra": false,
-      "hide": true,
-      "discount_enabled": false,
-      "discount_percent": null,
-      "discount_until": "01.12.2026",
-      "old_price": null
-    },
-    {
       "name": "SOLAR S2",
       "image": {
         "path": "/content/photos/15865_solar_s2/15865_solar_s2_1.webp",
@@ -190,29 +167,6 @@
       "price_from": 103700,
       "show_from": false,
       "page": "igrovoj-kompyuter-solar-s2-15865-na-processore-amd-ryzen-5-5500-s-videokartoj-amd-radeon-rx-7600-8gb",
-      "extra": false,
-      "hide": true,
-      "discount_enabled": false,
-      "discount_percent": null,
-      "discount_until": "01.12.2026",
-      "old_price": null
-    },
-    {
-      "name": "TITAN R3",
-      "image": {
-        "path": "/content/photos/titan-r3/titan-r3_1.webp",
-        "x": 49,
-        "y": 66,
-        "zoom": 1.2
-      },
-      "alt": "Компьютер в корпусе аквариум с синей подсветкой",
-      "specs": {
-        "cpu": "AMD RYZEN 5 5500X3D",
-        "gpu": "NVIDIA RTX 5060 Ti 8GB"
-      },
-      "price_from": 166000,
-      "show_from": false,
-      "page": "titan-r3-amd-ryzen-5-5500x3d-nvidia-rtx-5060-8gb",
       "extra": false,
       "hide": true,
       "discount_enabled": false,
