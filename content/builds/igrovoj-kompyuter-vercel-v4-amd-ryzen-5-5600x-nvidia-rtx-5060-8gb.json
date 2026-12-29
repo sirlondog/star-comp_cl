@@ -26,7 +26,11 @@
       "alt": "Корпусные вентиляторы"
     }
   ],
-  "video": null,
+  "video": {
+    "horizontal": "",
+    "vertical": "https://kinescope.io/42wSVAP4Kjtoe7ZzZXJLVB",
+    "mp4": ""
+  },
   "lead": "",
   "specs": {
     "cpu": "AMD RYZEN 5 5600X",
