@@ -1,0 +1,53 @@
+{
+  "name": "VERCEL V4",
+  "subtitle": "игровой компьютер на AMD RYZEN 5 5600X и RTX 5060 8GB",
+  "slug": "igrovoj-kompyuter-vercel-v4-amd-ryzen-5-5600x-nvidia-rtx-5060-8gb",
+  "price": 149700,
+  "note": "Собран, настроен и протестирован. Можно изменить или дополнить конфигурацию. Забирайте сегодня или закажите доставку с подключением.",
+  "photos": [
+    {
+      "image": "/content/photos/vercel_v4/vercel_v4_1.webp",
+      "alt": "Общий вид компьютера"
+    },
+    {
+      "image": "/content/photos/vercel_v4/vercel_v4_5.webp",
+      "alt": "Система охлаждения компьютера"
+    },
+    {
+      "image": "/content/photos/vercel_v4/vercel_v4_2.webp",
+      "alt": "Оперативная память"
+    },
+    {
+      "image": "/content/photos/vercel_v4/vercel_v4_3.webp",
+      "alt": "Видеокарта"
+    },
+    {
+      "image": "/content/photos/vercel_v4/vercel_v4_4.webp",
+      "alt": "Корпусные вентиляторы"
+    }
+  ],
+  "video": null,
+  "lead": "",
+  "specs": {
+    "cpu": "AMD RYZEN 5 5600X",
+    "cpu_desc": "",
+    "gpu": "NVIDIA RTX 5060 8GB MSI GAMING",
+    "gpu_desc": "",
+    "motherboard": "MSI H610M-G PRO",
+    "motherboard_desc": "",
+    "ram": "16GB DDR4 NETAC SHADOW III",
+    "ram_desc": "",
+    "storage": "SSD M.2 500GB COLORFUL CN600 PRO",
+    "storage_desc": "",
+    "psu": "DEEPCOOL PF750D V2 80+ SILVER",
+    "psu_desc": "",
+    "cooling": "DEEPCOOL AG400",
+    "cooling_desc": "",
+    "case": "OCYPUS GAMMA C52",
+    "case_desc": ""
+  },
+  "about": "",
+  "faq": [],
+  "seo": null,
+  "show_from": true
+}
