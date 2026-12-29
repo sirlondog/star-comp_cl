@@ -34,7 +34,11 @@
       "alt": "логотип корпуса"
     }
   ],
-  "video": null,
+  "video": {
+    "horizontal": "",
+    "vertical": "https://kinescope.io/k538WhSaycBfDk6gPbS8Xt",
+    "mp4": ""
+  },
   "lead": "",
   "specs": {
     "cpu": "AMD RYZEN 5 7500F",
