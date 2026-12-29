@@ -4,6 +4,31 @@
   "lead": "Полностью собраны, настроены и протестированы. Можно забрать сегодня или заказать доставку с подключением.",
   "cards": [
     {
+      "name": "VERCEL V4",
+      "image": {
+        "path": "/content/photos/vercel_v4/vercel_v4_1.webp",
+        "x": 57,
+        "y": 62,
+        "zoom": 1,
+        "mx": 57,
+        "my": 60
+      },
+      "alt": "Компьютер в корпусе с оранжевой подсветкой",
+      "specs": {
+        "cpu": "AMD RYZEN 5 5600X",
+        "gpu": "NVIDIA RTX 5060 8GB"
+      },
+      "price_from": 149700,
+      "show_from": false,
+      "page": "igrovoj-kompyuter-vercel-v4-amd-ryzen-5-5600x-nvidia-rtx-5060-8gb",
+      "extra": false,
+      "hide": false,
+      "discount_enabled": false,
+      "discount_percent": null,
+      "discount_until": "01.12.2026",
+      "old_price": null
+    },
+    {
       "name": "NEXUS S6",
       "image": {
         "path": "/content/photos/nexus-s6/nexus-s6_1.webp",
