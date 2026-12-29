@@ -1,0 +1,53 @@
+{
+  "name": "VOID U3",
+  "subtitle": "игровой компьютер на AMD RYZEN 5 7500F и RTX 5060 8GB",
+  "slug": "igrovoj-kompyuter-void-u3-amd-ryzen-5-7500f-nvidia-rtx-5060-8gb",
+  "price": 182500,
+  "note": "Собран, настроен и протестирован. Можно изменить или дополнить конфигурацию. Забирайте сегодня или закажите доставку с подключением.",
+  "photos": [
+    {
+      "image": "/content/photos/void_u3/void_u3_1.webp",
+      "alt": "Общий вид компьютера"
+    },
+    {
+      "image": "/content/photos/vercel_v4/vercel_v4_5.webp",
+      "alt": "Система охлаждения компьютера"
+    },
+    {
+      "image": "/content/photos/vercel_v4/vercel_v4_2.webp",
+      "alt": "Оперативная память"
+    },
+    {
+      "image": "/content/photos/vercel_v4/vercel_v4_3.webp",
+      "alt": "Видеокарта"
+    },
+    {
+      "image": "/content/photos/vercel_v4/vercel_v4_4.webp",
+      "alt": "Корпусные вентиляторы"
+    }
+  ],
+  "video": null,
+  "lead": "",
+  "specs": {
+    "cpu": "AMD RYZEN 5 7500F",
+    "cpu_desc": "",
+    "gpu": "NVIDIA RTX 5060 8GB PALIT DUAL",
+    "gpu_desc": "",
+    "motherboard": "B840M-P MSI PRO",
+    "motherboard_desc": "",
+    "ram": "16GB DDR5 ADATA LANCER BLADE RGB",
+    "ram_desc": "",
+    "storage": "SSD M.2 500GB SANDISK OPTIMUS 5100",
+    "storage_desc": "",
+    "psu": "1STPLAYER ACK 750W 80+ GOLD",
+    "psu_desc": "",
+    "cooling": "THERMALRIGHT CORE VISION",
+    "cooling_desc": "",
+    "case": "THERMALRIGHT M10",
+    "case_desc": ""
+  },
+  "about": "",
+  "faq": [],
+  "seo": null,
+  "show_from": true
+}
