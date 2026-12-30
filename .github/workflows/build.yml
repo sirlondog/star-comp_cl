@@ -95,6 +95,7 @@ jobs:
     # сначала обновляем тестовую версию на GitHub Pages, и только потом — бой
     needs: deploy
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

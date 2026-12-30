@@ -66,10 +66,16 @@ _inner_js=open('inner.js',encoding='utf-8-sig').read()
 # ---------- внешние файлы стилей и скриптов ----------
 # Раньше CSS/JS вшивались в каждую страницу (25–43 КБ на страницу). Теперь они
 # лежат в assets/ отдельными файлами: браузер скачивает их один раз и кэширует
-# при переходах между страницами. Метка времени в адресе (?v=...) сбрасывает
-# кэш после каждой сборки — посетители всегда видят свежие стили.
-import time
-_STAMP=time.strftime('%Y%m%d%H%M')
+# при переходах между страницами. Метка в адресе (?v=...) — короткий хэш содержимого
+# конкретного файла: меняется только при изменении самого CSS/JS. Поэтому правка
+# текста в админке не меняет ссылки на стили во всех HTML, и на хостинг уходит
+# только то, что реально поменялось.
+import time,hashlib
+def _ver(*parts):
+    h=hashlib.sha256()
+    for p in parts: h.update(p.encode('utf-8'))
+    return h.hexdigest()[:10]
+_test_css=open('test.css',encoding='utf-8').read()
 _inner_css_full=(':root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}\n'
                  'img{max-width:100%}\n'+_css+_inner_css)
 def _menu_js_part():
@@ -1232,11 +1238,11 @@ full=f'''<!doctype html>
 <script type="application/ld+json">{ld.replace('</','<\\/')}</script>
 <link rel="preload" href="assets/gilroy-semibold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/gilroy-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v={_STAMP}">
+<link rel="stylesheet" href="assets/style.css?v={_ver(_css)}">
 </head>
 <body>
 {body.replace('{{CARDS_LIST}}',cards_html(_cards_main,True,compact=True)).replace('{{MORE_HIDDEN}}',_more_hidden()).replace('{{STOCK_SECTION}}',stock_section_html()).replace('{{FOOTER}}',FOOTER_MAIN)}
-<script src="assets/page.js?v={_STAMP}"></script>
+<script src="assets/page.js?v={_ver(_js)}"></script>
 {CONTACT_POPUP}
 </body>
 </html>
@@ -1283,7 +1289,7 @@ _faq_page=f'''{_faq_page_head}<body>
 
 {_faq_page_menu}
 {CONTACT_POPUP}
-<script src="assets/page.js?v={_STAMP}"></script>
+<script src="assets/page.js?v={_ver(_js)}"></script>
 </body>
 </html>
 '''
@@ -1364,7 +1370,7 @@ _srv_ld = {"@context":"https://schema.org","@type":"Service","name":"Ремон�
 _srv_head = _srv_head.replace('</head>', f'<script type="application/ld+json">{json.dumps(_srv_ld,ensure_ascii=False,separators=(",",":")).replace("</","<\\/")}</script>\n</head>')
 _srv = f'''{_srv_head}<body>
 {_srv_main.replace('{{CARDS_LIST}}',cards_html(_cards_main,True,compact=True)).replace('{{MORE_HIDDEN}}',_more_hidden()).replace('{{STOCK_SECTION}}',stock_section_html()).replace('{{FOOTER}}',FOOTER_MAIN)}
-<script src="assets/page.js?v={_STAMP}"></script>
+<script src="assets/page.js?v={_ver(_js)}"></script>
 {CONTACT_POPUP}
 </body>
 </html>
@@ -1425,14 +1431,14 @@ _test_block=(fill_text(open(os.path.join(ROOT,'src','test.body.html'),encoding='
     .replace('{{POPUP_VK}}',svg('vk-white.svg','aria-hidden="true"',os.path.join(ROOT,'assets','footer')+os.sep)))
 import quiz_build
 quiz_build.build(ROOT)
-_test_block=_test_block+'\n'+quiz_build.test_block(_STAMP)
+_test_block=_test_block+'\n'+quiz_build.test_block(ROOT)
 # Берём только <head> от главной, чтобы сохранить шрифты, метатеги и счётчики.
 _test_head=full[:full.index('<body>')].replace(
     f'<title>{_HOME_TITLE}</title>',
     '<title>Тестовые блоки | STAR-COMP</title>\n<meta name="robots" content="noindex, nofollow">').replace(
-    f'<link rel="stylesheet" href="assets/style.css?v={_STAMP}">',
-    f'<link rel="stylesheet" href="assets/style.css?v={_STAMP}">\n<link rel="stylesheet" href="assets/test.css?v={_STAMP}">')
-_test=f'{_test_head}<body>\n<main>\n{_test_block}\n</main>\n<script src="assets/page.js?v={_STAMP}"></script>\n</body>\n</html>\n'
+    f'<link rel="stylesheet" href="assets/style.css?v={_ver(_css)}">',
+    f'<link rel="stylesheet" href="assets/style.css?v={_ver(_css)}">\n<link rel="stylesheet" href="assets/test.css?v={_ver(_test_css)}">')
+_test=f'{_test_head}<body>\n<main>\n{_test_block}\n</main>\n<script src="assets/page.js?v={_ver(_js)}"></script>\n</body>\n</html>\n'
 open(os.path.join(ROOT,'test.html'),'w',encoding='utf-8').write(inject_code(_test))
 print('тестовая страница test',len(_test))
 
@@ -1441,7 +1447,7 @@ print('тестовая страница test',len(_test))
 # только три внешних файла, от которых зависит test.html.
 if TEST_ONLY:
     _run_enc_queue()   # фото, нарезанные для тестовых блоков
-    for _f,_data in [('style.css',_css),('page.js',_js),('test.css',open('test.css',encoding='utf-8').read())]:
+    for _f,_data in [('style.css',_css),('page.js',_js),('test.css',_test_css)]:
         open(os.path.join(ROOT,'assets',_f),'w',encoding='utf-8').write(_data)
     print('быстрая сборка: готово test.html + assets/style.css, page.js, test.css')
     raise SystemExit(0)
@@ -1755,7 +1761,7 @@ def page_html(d):
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')}</script>
 <link rel="preload" href="assets/gilroy-semibold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/gilroy-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/inner.css?v={_STAMP}">
+<link rel="stylesheet" href="assets/inner.css?v={_ver(_inner_css_full)}">
 </head>
 <body>
 {header_i}
@@ -1765,7 +1771,7 @@ def page_html(d):
 
 {menu_i}
 {CONTACT_POPUP}
-<script src="assets/inner.js?v={_STAMP}"></script>
+<script src="assets/inner.js?v={_ver(_inner_js_full)}"></script>
 </body>
 </html>
 """
@@ -2030,8 +2036,8 @@ open(os.path.join(ROOT,'assets','style.css'),'w',encoding='utf-8').write(_css)
 open(os.path.join(ROOT,'assets','page.js'),'w',encoding='utf-8').write(_js)
 open(os.path.join(ROOT,'assets','inner.css'),'w',encoding='utf-8').write(_inner_css_full)
 open(os.path.join(ROOT,'assets','inner.js'),'w',encoding='utf-8').write(_inner_js_full)
-open(os.path.join(ROOT,'assets','test.css'),'w',encoding='utf-8').write(open('test.css',encoding='utf-8').read())
-print('стили/скрипты: assets/style.css, page.js, inner.css, inner.js, test.css (метка',_STAMP+')')
+open(os.path.join(ROOT,'assets','test.css'),'w',encoding='utf-8').write(_test_css)
+print('стили/скрипты: assets/style.css, page.js, inner.css, inner.js, test.css (версии — хэши содержимого)')
 
 # ---------- чистка assets: удаляем файлы, на которые не ссылается ни одна страница ----------
 # Сначала дописываем отложенную нарезку фото (пул потоков) — чистка видит готовые файлы.

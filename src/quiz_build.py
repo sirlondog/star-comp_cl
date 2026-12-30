@@ -4,6 +4,7 @@
 Шаги редактирует владелец в админке, вкладка «Квиз».
 """
 import glob
+import hashlib
 import json
 import os
 import shutil
@@ -74,12 +75,16 @@ def build(root):
     print('квиз: шагов', len(steps))
 
 
-def test_block(stamp):
+def test_block(root):
+    """Блок квиза для test.html: метки ?v= — хэши содержимого уже записанных файлов."""
+    def v(name):
+        with open(os.path.join(root, 'assets', name), 'rb') as f:
+            return hashlib.sha256(f.read()).hexdigest()[:10]
     return (
-        f'<link rel="stylesheet" href="assets/quiz.css?v={stamp}">\n'
+        f'<link rel="stylesheet" href="assets/quiz.css?v={v("quiz.css")}">\n'
         '<section class="wrap" style="padding-block:3rem;text-align:center">\n'
         '  <button type="button" class="quiz-open" data-quiz-open>Подобрать компьютер</button>\n'
         '</section>\n'
-        f'<script src="assets/quiz-data.js?v={stamp}"></script>\n'
-        f'<script src="assets/quiz.js?v={stamp}"></script>\n'
+        f'<script src="assets/quiz-data.js?v={v("quiz-data.js")}"></script>\n'
+        f'<script src="assets/quiz.js?v={v("quiz.js")}"></script>\n'
     )
