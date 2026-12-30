@@ -73,6 +73,16 @@ html{overflow-x:clip}
 .cfg__opt small{color:var(--muted);font-size:.875rem;line-height:1.3}
 .cfg__opt[aria-pressed="true"]{border-color:var(--cyan);background:rgba(0,217,255,.06);box-shadow:0 0 1.25rem rgba(0,217,255,.22)}
 .cfg__opt[aria-pressed="true"] small{color:var(--cyan)}
+/* страница с выбором комплектующих: заголовок, выбор, цена и кнопка — по одному левому краю */
+.product__info--cfg{align-items:flex-start;text-align:left}
+.product__info.product__info--cfg>h1{margin-inline:0}
+.product__info--cfg h1 span{margin-inline:0}
+.product__info--cfg .cfg{margin-inline:0}
+.product__info--cfg .product__cost{align-items:flex-start;margin-inline:0;text-align:left}
+.product__info--cfg .product__contact{align-self:flex-start}
+.product__info--cfg .product__note{margin-inline:0}
+@media (min-width:64rem){.product__info.product__info--cfg{padding-left:76px}}
+@media (max-width:63.99rem){.product__info--cfg .product__contact{align-self:stretch}}
 .cfg__opt:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 @media (hover:hover){.cfg__opt:hover{border-color:rgba(0,217,255,.5)}}
 /* примечание и кнопка: без разделителя, просто воздух — как на Тильде */

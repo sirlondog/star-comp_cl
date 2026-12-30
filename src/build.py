@@ -1571,8 +1571,22 @@ def video_html(d):
         </div>
       </div>"""
 
+def cfg_groups(d):
+    """Группы выбора из админки (только с вариантами). Доплата прибавляется к цене,
+    вариант «По умолчанию» уже входит в цену карточки — его доплата всегда 0."""
+    out=[]
+    for g in (d.get('configurator') or {}).get('groups') or []:
+        if not isinstance(g,dict) or not g.get('key'): continue
+        opts=[o for o in (g.get('options') or []) if isinstance(o,dict) and o.get('label')]
+        if not opts: continue
+        dflt=next((o for o in opts if o.get('default')), opts[0])
+        items=[{'label':o['label'],'extra':0 if o is dflt else int(o.get('extra') or 0),'default':o is dflt} for o in opts]
+        out.append({'key':g['key'],'label':g.get('label') or g['key'],'items':items})
+    return out
+
 def body_html(d):
     name=esc(d['name'])
+    _cfg_groups=cfg_groups(d)
     sub=f' <i class="sr-only">— </i><span>{txt(d["subtitle"])}</span>' if d.get('subtitle') else ''
     note=f'\n      <p class="product__note">{txt(d["note"])}</p>' if d.get('note') else ''
     # Комплектующие: новый формат — объект {cpu: '…', gpu: '…', …} (из админки,
@@ -1594,9 +1608,15 @@ def body_html(d):
         return f'<span class="spec-desc">{desc}</span>' if desc else ''
     def spec_attr(k):
         return f' data-spec="{k}"' if k else ''
+    _sp=d.get('specs')
+    if isinstance(_sp,dict):
+        # строка характеристики = вариант по умолчанию из выбора комплектующих
+        _sp=dict(_sp)
+        for _g in _cfg_groups:
+            _sp[_g['key']]=next(i['label'] for i in _g['items'] if i['default'])
     specs='\n'.join(
         f'      <div><dt>{esc(l).rstrip(":")}:</dt><dd{spec_attr(k)}>{esc(v)}{spec_desc(desc)}</dd></div>'
-        for l, v, desc, k in spec_rows(d.get('specs'), d.get('spec_descriptions'))
+        for l, v, desc, k in spec_rows(_sp, d.get('spec_descriptions'))
     )
     # Блок «О сборке»: короткое описание и видео; статья о сборке идёт после «Конфигурации»
     lead=f'\n        <p class="section__lead">{txt(d["lead"])}</p>' if d.get('lead') else ''
@@ -1682,28 +1702,23 @@ def body_html(d):
     _p_from='от&nbsp;' if _p_show_from else ''
     _price_html=('\n        <p class="product__label">Стоимость:</p>'
                  f'\n        <p class="product__price" data-base="{int(_p_price)}" data-prefix="{_p_from}">'+_p_from+money(_p_price)+'</p>' if _in_stock else '')
-    # Выбор комплектующих над ценой (только для «В наличии»). Доплата = цена варианта минус цена варианта по умолчанию
+    # Выбор комплектующих над ценой (только для «В наличии»): к цене прибавляется доплата варианта
     _cfg_html=''
-    if _in_stock:
-        _cfg_groups=[g for g in ((d.get('configurator') or {}).get('groups') or [])
-                     if isinstance(g,dict) and g.get('key') and [o for o in (g.get('options') or []) if o.get('label')]]
+    if _in_stock and _cfg_groups:
         _cfg_parts=[]
         for g in _cfg_groups:
-            _opts=[o for o in g['options'] if o.get('label')]
-            _dflt=next((o for o in _opts if o.get('default')), _opts[0])
-            _base_cost=int(_dflt.get('price') or 0)
             _btns=[]
-            for o in _opts:
-                _is_d=o is _dflt
-                _delta=int(o.get('price') or 0)-_base_cost
-                if _is_d: _hint='в базовой цене'
+            for it in g['items']:
+                _delta=it['extra']
+                if it['default']: _hint='в базовой цене'
                 elif _delta>0: _hint='+'+money(_delta)
-                elif _delta<0: _hint='−'+money(-_delta)
                 else: _hint='без доплаты'
-                _btns.append(f'<button class="cfg__opt" type="button" aria-pressed="{"true" if _is_d else "false"}" data-group="{esc(g["key"])}" data-label="{esc(o["label"])}" data-delta="{_delta}"><b>{esc(o["label"])}</b><small>{_hint}</small></button>')
-            _cfg_parts.append(f'<div class="cfg__group"><p class="cfg__title">{esc(g.get("label") or g["key"])}</p><div class="cfg__opts">{"".join(_btns)}</div></div>')
-        if _cfg_parts:
-            _cfg_html='\n      <div class="cfg" aria-label="Выбор комплектующих">\n        '+'\n        '.join(_cfg_parts)+'\n      </div>'
+                _is_d=it['default']
+                _btns.append(f'<button class="cfg__opt" type="button" aria-pressed="{"true" if _is_d else "false"}" data-group="{esc(g["key"])}" data-label="{esc(it["label"])}" data-delta="{_delta}"><b>{esc(it["label"])}</b><small>{_hint}</small></button>')
+            _cfg_parts.append(f'<div class="cfg__group"><p class="cfg__title">{esc(g["label"])}</p><div class="cfg__opts">{"".join(_btns)}</div></div>')
+        _cfg_html='\n      <div class="cfg" aria-label="Выбор комплектующих">\n        '+'\n        '.join(_cfg_parts)+'\n      </div>'
+    # с выбором комплектующих блок товара выравнивается по левому краю (как заголовок и галерея)
+    _info_cls=' product__info--cfg' if _cfg_html else ''
     # без цены блок — только кнопка: 20px до неё, без «высокого экрана» надбавки
     _noprice='' if _in_stock else ' product__cost--noprice'
     return f"""<main>
@@ -1712,7 +1727,7 @@ def body_html(d):
 {gallery_html(d)}
     </div>
 
-    <div class="product__info">
+    <div class="product__info{_info_cls}">
       <h1>{name}{sub}</h1>{_cfg_html}
       <div class="product__cost{_noprice}">
         {_price_html}
