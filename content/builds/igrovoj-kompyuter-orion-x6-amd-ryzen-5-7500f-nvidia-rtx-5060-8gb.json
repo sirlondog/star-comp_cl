@@ -41,7 +41,7 @@
     "motherboard_desc": "",
     "ram": "16GB DDR5",
     "ram_desc": "",
-    "storage": "SSD M.2 500GB SANDISK OPTIMUS 5100",
+    "storage": "SSD M.2 500GB",
     "storage_desc": "",
     "psu": "1STPLAYER NGDP 750W 80+ GOLD",
     "psu_desc": "",
@@ -72,8 +72,8 @@
         "key": "storage",
         "label": "Накопитель",
         "options": [
-          { "label": "SSD M.2 500GB SANDISK OPTIMUS 5100", "price": 3000, "default": true },
-          { "label": "SSD M.2 1000GB SANDISK OPTIMUS 5100", "price": 5000, "default": false }
+          { "label": "SSD M.2 500GB", "price": 3000, "default": true },
+          { "label": "SSD M.2 1000GB", "price": 5000, "default": false }
         ]
       }
     ]
