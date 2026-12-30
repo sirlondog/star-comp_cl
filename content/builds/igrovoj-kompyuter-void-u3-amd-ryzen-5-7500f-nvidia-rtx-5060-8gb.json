@@ -58,6 +58,43 @@
     "case": "THERMALRIGHT M10",
     "case_desc": ""
   },
+  "configurator": {
+    "groups": [
+      {
+        "key": "cpu",
+        "label": "Процессор",
+        "options": [
+          {
+            "label": "AMD RYZEN 7 7700",
+            "price": 9500,
+            "default": false
+          }
+        ]
+      },
+      {
+        "key": "ram",
+        "label": "Память",
+        "options": [
+          {
+            "label": "32GB DDR5",
+            "price": 28700,
+            "default": false
+          }
+        ]
+      },
+      {
+        "key": "storage",
+        "label": "Накопитель",
+        "options": [
+          {
+            "label": "1000GB",
+            "price": 13500,
+            "default": false
+          }
+        ]
+      }
+    ]
+  },
   "about": "",
   "faq": [],
   "seo": null,
