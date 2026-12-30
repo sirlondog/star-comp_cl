@@ -68,6 +68,27 @@
       "hide": false
     },
     {
+      "name": "NEXUS S6",
+      "image": {
+        "path": "/content/photos/nexus-s6/nexus-s6_1.webp",
+        "x": 62,
+        "y": 65,
+        "zoom": 1.1,
+        "mx": 61,
+        "my": 64
+      },
+      "alt": "Компьютер в корпусе с оранжевой подсветкой",
+      "specs": {
+        "cpu": "AMD RYZEN 7 7700",
+        "gpu": "NVIDIA RTX 5060 8GB"
+      },
+      "price_from": 177800,
+      "show_from": false,
+      "page": "igrovoj-kompyuter-nexus-s6-adm-ryzen7-7700-nvidia-rtx-5060",
+      "extra": false,
+      "hide": false
+    },
+    {
       "name": "GOLDEN V1",
       "image": {
         "path": "/content/photos/15819_golden_v1/15819_golden_v1_1.webp",
