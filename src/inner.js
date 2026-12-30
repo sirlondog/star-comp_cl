@@ -224,3 +224,32 @@
     btn.setAttribute('aria-expanded', String(open));
   });
 })();
+
+/* Выбор комплектующих на карточке сборки: пересчёт цены и строки «Конфигурация».
+   Доплаты уже посчитаны в build.py, здесь только сумма выбранных вариантов. */
+(function () {
+  var root = document.querySelector('.cfg');
+  var price = document.querySelector('.product__cost .product__price');
+  if (!root || !price) return;
+  var base = Number(price.getAttribute('data-base')) || 0;
+  var prefix = price.getAttribute('data-prefix') || '';
+  function fmt(n) {
+    return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0₽';
+  }
+  function refresh() {
+    var total = base;
+    var on = root.querySelectorAll('.cfg__opt[aria-pressed="true"]');
+    for (var i = 0; i < on.length; i++) total += Number(on[i].getAttribute('data-delta')) || 0;
+    price.textContent = prefix.replace(/&nbsp;/g, '\u00a0') + fmt(total);
+  }
+  root.addEventListener('click', function (e) {
+    var btn = e.target.closest('.cfg__opt');
+    if (!btn || !root.contains(btn)) return;
+    var group = btn.getAttribute('data-group');
+    var same = root.querySelectorAll('.cfg__opt[data-group="' + group + '"]');
+    for (var i = 0; i < same.length; i++) same[i].setAttribute('aria-pressed', String(same[i] === btn));
+    var cell = document.querySelector('dd[data-spec="' + group + '"]');
+    if (cell && cell.firstChild && cell.firstChild.nodeType === 3) cell.firstChild.textContent = btn.getAttribute('data-label');
+    refresh();
+  });
+})();

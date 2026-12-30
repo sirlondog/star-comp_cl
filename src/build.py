@@ -1585,16 +1585,18 @@ def body_html(d):
             descs=descriptions if isinstance(descriptions, dict) else {}
             # Описание можно хранить рядом с деталью (cpu_desc) или в отдельном
             # объекте spec_descriptions — старые варианты тоже читаются.
-            return [(label, specs.get(key), specs.get(key + '_desc') or descs.get(key))
+            return [(label, specs.get(key), specs.get(key + '_desc') or descs.get(key), key)
                     for key, label in _SPEC_FIELDS if specs.get(key)]
-        return [(x.get('label'), x.get('value'), x.get('description') or x.get('desc'))
+        return [(x.get('label'), x.get('value'), x.get('description') or x.get('desc'), None)
                 for x in specs or [] if x.get('label') and x.get('value')]
     def spec_desc(desc):
         desc=txt(desc) if desc else ''
         return f'<span class="spec-desc">{desc}</span>' if desc else ''
+    def spec_attr(k):
+        return f' data-spec="{k}"' if k else ''
     specs='\n'.join(
-        f'      <div><dt>{esc(l).rstrip(":")}:</dt><dd>{esc(v)}{spec_desc(desc)}</dd></div>'
-        for l, v, desc in spec_rows(d.get('specs'), d.get('spec_descriptions'))
+        f'      <div><dt>{esc(l).rstrip(":")}:</dt><dd{spec_attr(k)}>{esc(v)}{spec_desc(desc)}</dd></div>'
+        for l, v, desc, k in spec_rows(d.get('specs'), d.get('spec_descriptions'))
     )
     # Блок «О сборке»: короткое описание и видео; статья о сборке идёт после «Конфигурации»
     lead=f'\n        <p class="section__lead">{txt(d["lead"])}</p>' if d.get('lead') else ''
@@ -1679,7 +1681,29 @@ def body_html(d):
                 break
     _p_from='от&nbsp;' if _p_show_from else ''
     _price_html=('\n        <p class="product__label">Стоимость:</p>'
-                 '\n        <p class="product__price">'+_p_from+money(_p_price)+'</p>' if _in_stock else '')
+                 f'\n        <p class="product__price" data-base="{int(_p_price)}" data-prefix="{_p_from}">'+_p_from+money(_p_price)+'</p>' if _in_stock else '')
+    # Выбор комплектующих над ценой (только для «В наличии»). Доплата = цена варианта минус цена варианта по умолчанию
+    _cfg_html=''
+    if _in_stock:
+        _cfg_groups=[g for g in ((d.get('configurator') or {}).get('groups') or [])
+                     if isinstance(g,dict) and g.get('key') and [o for o in (g.get('options') or []) if o.get('label')]]
+        _cfg_parts=[]
+        for g in _cfg_groups:
+            _opts=[o for o in g['options'] if o.get('label')]
+            _dflt=next((o for o in _opts if o.get('default')), _opts[0])
+            _base_cost=int(_dflt.get('price') or 0)
+            _btns=[]
+            for o in _opts:
+                _is_d=o is _dflt
+                _delta=int(o.get('price') or 0)-_base_cost
+                if _is_d: _hint='в базовой цене'
+                elif _delta>0: _hint='+'+money(_delta)
+                elif _delta<0: _hint='−'+money(-_delta)
+                else: _hint='без доплаты'
+                _btns.append(f'<button class="cfg__opt" type="button" aria-pressed="{"true" if _is_d else "false"}" data-group="{esc(g["key"])}" data-label="{esc(o["label"])}" data-delta="{_delta}"><b>{esc(o["label"])}</b><small>{_hint}</small></button>')
+            _cfg_parts.append(f'<div class="cfg__group"><p class="cfg__title">{esc(g.get("label") or g["key"])}</p><div class="cfg__opts">{"".join(_btns)}</div></div>')
+        if _cfg_parts:
+            _cfg_html='\n      <div class="cfg" aria-label="Выбор комплектующих">\n        '+'\n        '.join(_cfg_parts)+'\n      </div>'
     # без цены блок — только кнопка: 20px до неё, без «высокого экрана» надбавки
     _noprice='' if _in_stock else ' product__cost--noprice'
     return f"""<main>
@@ -1689,7 +1713,7 @@ def body_html(d):
     </div>
 
     <div class="product__info">
-      <h1>{name}{sub}</h1>
+      <h1>{name}{sub}</h1>{_cfg_html}
       <div class="product__cost{_noprice}">
         {_price_html}
         <a class="tf-ya-btn product__contact" href="{_JIVO_HREF}" data-contact-popup>Связаться</a>

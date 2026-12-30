@@ -64,6 +64,17 @@ html{overflow-x:clip}
 /* без цены блок — только кнопка: ровно 20px от подзаголовка на всех экранах */
 .product__cost--noprice{margin-top:20px}
 .product__cost--noprice .product__contact{margin-top:0}
+/* выбор комплектующих над ценой: карточки в стиле «Choose your build» */
+.cfg{display:grid;gap:1.25rem;width:100%;max-width:37.5rem;margin-top:1.75rem;text-align:left}
+.cfg__title{margin:0 0 .625rem;color:var(--muted);font-size:var(--fs-m);line-height:1.3}
+.cfg__opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.75rem}
+.cfg__opt{display:flex;flex-direction:column;align-items:flex-start;gap:.3rem;min-width:0;padding:.875rem 1rem;border:1px solid var(--line);border-radius:1rem;background:var(--panel);color:var(--fg);font:inherit;text-align:left;cursor:pointer;transition:border-color .2s,box-shadow .2s,background-color .2s}
+.cfg__opt b{font-weight:600;font-size:var(--fs-m);line-height:1.3;overflow-wrap:anywhere}
+.cfg__opt small{color:var(--muted);font-size:.875rem;line-height:1.3}
+.cfg__opt[aria-pressed="true"]{border-color:var(--cyan);background:rgba(0,217,255,.06);box-shadow:0 0 1.25rem rgba(0,217,255,.22)}
+.cfg__opt[aria-pressed="true"] small{color:var(--cyan)}
+.cfg__opt:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media (hover:hover){.cfg__opt:hover{border-color:rgba(0,217,255,.5)}}
 /* примечание и кнопка: без разделителя, просто воздух — как на Тильде */
 .product__note{margin-top:1.5rem;max-width:37.5rem;text-wrap:balance;color:var(--muted);font-size:var(--fs-m);line-height:1.4;-webkit-text-stroke:.012em currentColor}
 .product__info .btn{align-self:center;width:18.75rem;margin-top:1.5rem}

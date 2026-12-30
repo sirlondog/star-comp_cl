@@ -753,6 +753,55 @@ collections:
             label: Описание корпуса
             widget: text
             required: false
+      - name: configurator
+        label: Выбор комплектующих на сайте
+        widget: object
+        required: false
+        collapsed: true
+        hint: 'Кнопки над ценой: клиент выбирает вариант, цена пересчитывается. Работает только у компьютеров «В наличии». Доплата = стоимость варианта минус стоимость варианта «По умолчанию» (он уже входит в цену карточки)'
+        fields:
+          - name: groups
+            label: Группы выбора
+            label_singular: группу
+            widget: list
+            required: false
+            collapsed: true
+            summary: '{{label}}'
+            fields:
+              - name: key
+                label: Что меняем
+                widget: select
+                options:
+                  - {label: 'Процессор', value: cpu}
+                  - {label: 'Оперативная память', value: ram}
+                  - {label: 'Накопитель', value: storage}
+              - name: label
+                label: Название группы
+                widget: string
+                hint: 'Например: Оперативная память'
+              - name: options
+                label: Варианты
+                label_singular: вариант
+                widget: list
+                min: 1
+                summary: '{{label}}'
+                hint: 'Один вариант отмечается «По умолчанию» — он входит в цену карточки. Остальные — с доплатой'
+                fields:
+                  - name: label
+                    label: Название (как в «Конфигурации»)
+                    widget: string
+                    hint: 'Полная строка характеристики, например: 32GB DDR5 ADATA LANCER BLADE RGB'
+                  - name: price
+                    label: Стоимость комплектующего, ₽
+                    widget: number
+                    value_type: int
+                    min: 0
+                    hint: 'Цена этой детали в сборке, без пробелов: 11000'
+                  - name: default
+                    label: По умолчанию
+                    widget: boolean
+                    required: false
+                    default: false
       - name: about
         label: Текст о сборке
         widget: richText
