@@ -39,7 +39,7 @@
     "gpu_desc": "",
     "motherboard": "ASROCK A620MA PRO RS WFI",
     "motherboard_desc": "",
-    "ram": "16GB DDR5 ADATA LANCER BLADE RGB",
+    "ram": "16GB DDR5",
     "ram_desc": "",
     "storage": "SSD M.2 500GB SANDISK OPTIMUS 5100",
     "storage_desc": "",
@@ -64,8 +64,8 @@
         "key": "ram",
         "label": "Оперативная память",
         "options": [
-          { "label": "16GB DDR5 ADATA LANCER BLADE RGB", "price": 6000, "default": true },
-          { "label": "32GB DDR5 ADATA LANCER BLADE RGB", "price": 11000, "default": false }
+          { "label": "16GB DDR5", "price": 6000, "default": true },
+          { "label": "32GB DDR5", "price": 11000, "default": false }
         ]
       },
       {
