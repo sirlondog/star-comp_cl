@@ -79,6 +79,27 @@
       "old_price": null
     },
     {
+      "name": "ORION X4",
+      "image": {
+        "path": "/content/photos/orion-x4/orion-x4_1.webp",
+        "x": 65,
+        "y": 60,
+        "zoom": 1,
+        "mx": null,
+        "my": null
+      },
+      "alt": "Компьютер в корпусе аквариум с красной подсветкой",
+      "specs": {
+        "cpu": "AMD RYZEN 5 7500F",
+        "gpu": "NVIDIA RTX 5060 Ti 8GB"
+      },
+      "price_from": 191700,
+      "show_from": false,
+      "page": "igrovoj-kompyuter-na-ryzen-5-7500f-i-rtx-5060-ti-msi-gaming",
+      "extra": false,
+      "hide": false
+    },
+    {
       "name": "CRYO M1",
       "image": {
         "path": "/content/photos/06.11.2026_15805_cryo_m1/06_11_2026_15805_cryo_m1_1.webp",
