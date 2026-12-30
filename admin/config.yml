@@ -784,9 +784,9 @@ collections:
                 label: Варианты
                 label_singular: вариант
                 widget: list
-                min: 1
+                min: 0
                 summary: '{{label}}'
-                hint: 'Один вариант отмечается «По умолчанию» — он входит в цену карточки. Остальные — с доплатой'
+                hint: 'Базовый вариант (деталь из «Комплектующих» выше) на сайте добавляется сам. Здесь — альтернативы с доплатой'
                 fields:
                   - name: label
                     label: Название (как в «Конфигурации»)
@@ -798,11 +798,7 @@ collections:
                     value_type: int
                     required: false
                     hint: 'Сумма, которая прибавится к цене карточки, если выбрали этот вариант. Например: 5000. Для варианта «По умолчанию» не учитывается — он уже входит в цену'
-                  - name: default
-                    label: По умолчанию
-                    widget: boolean
-                    required: false
-                    default: false
+
       - name: about
         label: Текст о сборке
         widget: richText

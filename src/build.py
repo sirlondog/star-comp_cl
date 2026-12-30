@@ -1572,15 +1572,26 @@ def video_html(d):
       </div>"""
 
 def cfg_groups(d):
-    """Группы выбора из админки (только с вариантами). Доплата прибавляется к цене,
-    вариант «По умолчанию» уже входит в цену карточки — его доплата всегда 0."""
+    """Группы выбора. Базовый вариант — деталь из «Комплектующих» (она уже входит в цену карточки),
+    он всегда первый и без доплаты. Варианты из админки — альтернативы с доплатой («extra»;
+    старое поле «price» тоже читается). Группа без альтернатив на сайте не показывается."""
     out=[]
+    specs=d.get('specs') if isinstance(d.get('specs'),dict) else {}
     for g in (d.get('configurator') or {}).get('groups') or []:
         if not isinstance(g,dict) or not g.get('key'): continue
-        opts=[o for o in (g.get('options') or []) if isinstance(o,dict) and o.get('label')]
-        if not opts: continue
-        dflt=next((o for o in opts if o.get('default')), opts[0])
-        items=[{'label':o['label'],'extra':0 if o is dflt else int(o.get('extra') or 0),'default':o is dflt} for o in opts]
+        opts=[o for o in (g.get('options') or []) if isinstance(o,dict) and str(o.get('label') or '').strip()]
+        base=str(specs.get(g['key']) or '').strip()
+        if not base:
+            base=next((str(o['label']).strip() for o in opts if o.get('default')), '') or (str(opts[0]['label']).strip() if opts else '')
+        if not base: continue
+        alts=[]
+        for o in opts:
+            lab=str(o['label']).strip()
+            if lab.lower()==base.lower() or any(a['label'].lower()==lab.lower() for a in alts): continue
+            raw=o.get('extra') if o.get('extra') is not None else o.get('price')
+            alts.append({'label':lab,'extra':int(raw or 0),'default':False})
+        if not alts: continue
+        items=[{'label':base,'extra':0,'default':True}]+alts
         out.append({'key':g['key'],'label':g.get('label') or g['key'],'items':items})
     return out
 
