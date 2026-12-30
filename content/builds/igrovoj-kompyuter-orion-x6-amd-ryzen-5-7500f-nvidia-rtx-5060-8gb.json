@@ -26,14 +26,18 @@
       "alt": "Корпусные вентиляторы"
     }
   ],
-  "video": null,
+  "video": {
+    "horizontal": "",
+    "vertical": "https://kinescope.io/6L5cgM1eLsQ6H1y3bbmWgd",
+    "mp4": ""
+  },
   "lead": "",
   "specs": {
     "cpu": "AMD RYZEN 5 7500F",
     "cpu_desc": "",
     "gpu": "NVIDIA RTX 5060 8GB PALIT DUAL",
     "gpu_desc": "",
-    "motherboard": "MSI B550M-P PRO WIFI6E",
+    "motherboard": "ASROCK A620MA PRO RS WFI",
     "motherboard_desc": "",
     "ram": "16GB DDR5 ADATA LANCER BLADE RGB",
     "ram_desc": "",
