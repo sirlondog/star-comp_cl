@@ -56,24 +56,54 @@
         "key": "cpu",
         "label": "Процессор",
         "options": [
-          { "label": "AMD RYZEN 5 7500F", "extra": 0, "default": true },
-          { "label": "AMD RYZEN 7 7700", "extra": 10000, "default": false }
+          {
+            "label": "AMD RYZEN 5 7500F",
+            "price": 0,
+            "default": true,
+            "extra": 0
+          },
+          {
+            "label": "AMD RYZEN 7 7700",
+            "price": 9500,
+            "default": false,
+            "extra": 10000
+          }
         ]
       },
       {
         "key": "ram",
         "label": "Оперативная память",
         "options": [
-          { "label": "16GB DDR5", "extra": 0, "default": true },
-          { "label": "32GB DDR5", "extra": 5000, "default": false }
+          {
+            "label": "16GB DDR5",
+            "price": 0,
+            "default": true,
+            "extra": 0
+          },
+          {
+            "label": "32GB DDR5",
+            "price": 29800,
+            "default": false,
+            "extra": 5000
+          }
         ]
       },
       {
         "key": "storage",
         "label": "Накопитель",
         "options": [
-          { "label": "SSD M.2 500GB", "extra": 0, "default": true },
-          { "label": "SSD M.2 1000GB", "extra": 2000, "default": false }
+          {
+            "label": "SSD M.2 500GB",
+            "price": 0,
+            "default": true,
+            "extra": 0
+          },
+          {
+            "label": "SSD M.2 1000GB",
+            "price": 14700,
+            "default": false,
+            "extra": 2000
+          }
         ]
       }
     ]
