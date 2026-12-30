@@ -29,6 +29,31 @@
       "old_price": null
     },
     {
+      "name": "ORION X6",
+      "image": {
+        "path": "/content/photos/orion-x6/orion-x6_1.webp",
+        "x": 67,
+        "y": 58,
+        "zoom": 1,
+        "mx": null,
+        "my": null
+      },
+      "alt": "Компьютер в корпусе с оранжевой подсветкой",
+      "specs": {
+        "cpu": "AMD RYZEN 5 7500F",
+        "gpu": "NVIDIA RTX 5060 8GB"
+      },
+      "price_from": 172400,
+      "show_from": false,
+      "page": "igrovoj-kompyuter-orion-x6-amd-ryzen-5-7500f-nvidia-rtx-5060-8gb",
+      "extra": false,
+      "hide": false,
+      "discount_enabled": false,
+      "discount_percent": null,
+      "discount_until": "01.12.2026",
+      "old_price": null
+    },
+    {
       "name": "NEXUS S6",
       "image": {
         "path": "/content/photos/nexus-s6/nexus-s6_1.webp",
