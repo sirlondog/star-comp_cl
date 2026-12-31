@@ -71,6 +71,10 @@
           {
             "label": "SSD M.2 1000GB",
             "price": 8500
+          },
+          {
+            "label": "SSD M.2 2000GB",
+            "price": 16500
           }
         ]
       }
