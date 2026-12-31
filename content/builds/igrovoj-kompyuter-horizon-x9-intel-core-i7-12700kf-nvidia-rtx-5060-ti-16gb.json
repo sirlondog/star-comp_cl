@@ -66,11 +66,15 @@
       {
         "key": "storage",
         "label": "Накопитель",
-        "base_label": "",
+        "base_label": "SSD M.2 500GB",
         "options": [
           {
             "label": "SSD M.2 1000GB",
             "price": 8500
+          },
+          {
+            "label": "SSD M.2 2000GB",
+            "price": 16500
           }
         ]
       }
