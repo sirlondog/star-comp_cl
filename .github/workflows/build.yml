@@ -31,12 +31,13 @@ jobs:
         with:
           python-version: '3.13'
       - run: pip install "pillow>=11.3"
-      # кэш нарезанных фото: без него каждая сборка пересоздаёт все картинки заново (~10 минут)
+      # кэш нарезанных фото: ключ только от фото и кода сборки, поэтому правки цен,
+      # характеристик и наличия картинки не пересоздают. Без restore-keys: при смене
+      # фото кэш не подхватывается, иначе остались бы нарезки старого фото
       - uses: actions/cache@v4
         with:
           path: assets
-          key: assets-${{ hashFiles('content/photos/**', 'src/build.py', 'content/builds/**', 'content/cards.json', 'content/stock.json', 'assets/v1.css') }}
-          restore-keys: assets-
+          key: assets-${{ hashFiles('content/photos/**', 'src/build.py', 'assets/v1.css') }}
       # кэш может содержать устаревшие версии закоммиченных файлов (v1.css и др.) —
       # возвращаем их из checkout поверх восстановленного кэша
       - run: git checkout HEAD -- assets/
