@@ -66,7 +66,7 @@
       {
         "key": "storage",
         "label": "Накопитель",
-        "base_label": "SSD M.2 1000GB",
+        "base_label": "",
         "options": [
           {
             "label": "SSD M.2 1000GB",
