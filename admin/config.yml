@@ -53,6 +53,24 @@ singletons:
             label: Фото
             widget: image
 
+  - name: notice
+    label: Верхнее уведомление
+    icon: campaign
+    description: 'Розовая плашка вверху всех страниц сайта: текст уведомления и крестик закрытия. После закрытия плашка не появляется до тех пор, пока вы не измените текст'
+    file: content/notice.json
+    format: json
+    fields:
+      - name: enabled
+        label: Показывать уведомление
+        widget: boolean
+        default: false
+        hint: 'Включите, чтобы плашка появилась на сайте. Текст ниже должен быть заполнен'
+      - name: text
+        label: Текст уведомления
+        widget: text
+        required: false
+        hint: 'Например: «Новогодние скидки на сборки — до 15%». Перенос строки сохраняется. Как только текст изменится, плашка снова покажется тем, кто её закрыл'
+
   - name: hero
     label: Главный блок
     icon: home

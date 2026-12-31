@@ -46,15 +46,18 @@ _codes=load_content('codes.json',{})          # коды счётчиков дл
 _JIVO_HREF="javascript:jivo_api.open({start:'menu'})"
 
 def inject_code(html):
-    """Вставляет коды из CMS: head_code — перед </head>, body_code — перед </body>.
+    """Вставляет коды из CMS: head_code — перед </head>, body_code — перед </body>,
+    а также верхнее уведомление на все страницы сайта.
     Значение может быть строкой или объектом {code, lang} (так сохраняет виджет кода)."""
     def text(v):
         if isinstance(v,dict): v=v.get('code') or ''
         return (v or '').strip()
+    if _notice_css: html=html.replace('</head>',_notice_css+'\n</head>',1)
+    if _notice_html: html=html.replace('<body>','<body>\n'+_notice_html,1)
     head=text(_codes.get('head_code'))
     body=text(_codes.get('body_code'))
-    if head: html=html.replace('</head>',head+'\n</head>')
-    if body: html=html.replace('</body>',body+'\n</body>')
+    if head: html=html.replace('</head>',head+'\n</head>',1)
+    if body: html=html.replace('</body>',body+'\n</body>',1)
     return html
 
 _css=open('page.css',encoding='utf-8-sig').read()
@@ -173,6 +176,57 @@ def typo(x):
     return x
 def txt(x): return typo(esc(x))
 def money(n): return f'{int(n):,}'.replace(',','&nbsp;')+'&nbsp;₽'
+
+# ---------- Верхнее уведомление (розовая плашка, управляется в админке) ----------
+# content/notice.json: {enabled, text}. Плашка вставляется на все страницы через
+# inject_code(), закрывается крестиком и запоминается в localStorage по хэшу текста —
+# поэтому после правки текста в админке она покажется снова даже тем, кто её закрыл.
+_N=load_content('notice.json',{})
+_notice_text=str(_N.get('text') or '').strip()
+_notice_css=''
+_notice_html=''
+if _N.get('enabled') and _notice_text:
+    _notice_key=hashlib.sha256(_notice_text.encode('utf-8')).hexdigest()[:10]
+    _notice_css='''<style>
+/* Розовая плашка уведомления: поверх страницы, шапка и контент сдвигаются на её высоту */
+html.has-notice{--notice-h:40px}
+html.has-notice body{padding-top:var(--notice-h)}
+html.has-notice .header{top:calc(max(var(--gutter),calc((100vw - var(--container))/2)) + var(--notice-h))}
+@media (min-width:64rem){html.has-notice .header{top:calc(2% + var(--notice-h))}}
+.notice{position:fixed;left:0;right:0;top:0;z-index:30;background:#ff3dae;color:#0a0a0c}
+.notice__in{max-width:calc(var(--container) + var(--gutter) + var(--gutter-r));margin-inline:auto;
+  padding:.625rem calc(var(--gutter-r) + 2.25rem) .625rem var(--gutter);
+  font-size:1rem;line-height:1.35;font-weight:600;text-align:center}
+.notice__text{white-space:pre-line}
+.notice__close{position:absolute;top:50%;right:max(.75rem,var(--gutter-r));transform:translateY(-50%);
+  width:2rem;height:2rem;padding:0;border:0;border-radius:50%;background:rgba(10,10,12,.12);
+  color:#0a0a0c;cursor:pointer;display:grid;place-items:center;transition:background .2s}
+.notice__close svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media (hover:hover){.notice__close:hover{background:rgba(10,10,12,.24)}}
+</style>'''
+    _notice_html=('''<div class="notice" id="site-notice" role="region" aria-label="Уведомление">
+  <div class="notice__in"><p class="notice__text">__TEXT__</p></div>
+  <button class="notice__close" type="button" aria-label="Закрыть уведомление"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<script>
+(function(){
+  var key='star-comp-notice-__KEY__', bar=document.getElementById('site-notice');
+  if(!bar) return;
+  var root=document.documentElement;
+  try{ if(localStorage.getItem(key)){ bar.remove(); return; } }catch(e){}
+  function size(){ root.style.setProperty('--notice-h',bar.offsetHeight+'px'); }
+  root.classList.add('has-notice');
+  size();
+  window.addEventListener('resize',size);
+  bar.addEventListener('click',function(e){
+    if(!e.target.closest('.notice__close')) return;
+    bar.remove();
+    root.classList.remove('has-notice');
+    root.style.removeProperty('--notice-h');
+    try{ localStorage.setItem(key,'1'); }catch(e){}
+  });
+})();
+</script>''').replace('__TEXT__',esc(_notice_text)).replace('__KEY__',_notice_key)
 
 # бейджи-фильтры по процессору (AMD/INTEL) над карточками на главной:
 # показываются, только если у сборок встречается больше одного бренда
@@ -1581,6 +1635,17 @@ def _spec_for(key,base_spec,label):
             return _CAP_RE.sub(cap.group(0),base_spec,count=1)
     return label
 
+def _short_spec(key,spec):
+    """Короткая подпись базовой кнопки, если «Короткое название» в админке не заполнено:
+    для памяти и SSD оставляем объём/тип без бренда и модели (как на других кнопках)."""
+    if key=='ram':
+        m=re.match(r'(\d+\s?GB\s+DDR\d+)',spec,re.I)
+        if m: return m.group(1)
+    elif key=='storage':
+        m=re.match(r'(SSD\s+M\.2\s+\d+\s?(?:GB|TB))',spec,re.I)
+        if m: return m.group(1)
+    return spec
+
 def cfg_groups(d):
     """Группы выбора. Базовый вариант — деталь из «Комплектующих» (уже в цене карточки), первый,
     без доплаты. Альтернативы — варианты этой сборки с доплатой из поля «Доплата, ₽» (price).
@@ -1592,7 +1657,7 @@ def cfg_groups(d):
         key=str(g['key'])
         opts=[o for o in (g.get('options') or []) if isinstance(o,dict) and str(o.get('label') or '').strip()]
         base_spec=str(specs.get(key) or '').strip()
-        base=str(g.get('base_label') or '').strip() or base_spec
+        base=str(g.get('base_label') or '').strip() or _short_spec(key,base_spec) or base_spec
         if not base:
             base=next((str(o['label']).strip() for o in opts if o.get('default')), '') or (str(opts[0]['label']).strip() if opts else '')
         if not base: continue
