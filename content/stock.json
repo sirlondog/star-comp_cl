@@ -19,7 +19,7 @@
         "gpu": "NVIDIA RTX 5060 8GB"
       },
       "price_from": 149700,
-      "show_from": false,
+      "show_from": true,
       "page": "igrovoj-kompyuter-vercel-v4-amd-ryzen-5-5600x-nvidia-rtx-5060-8gb",
       "extra": false,
       "hide": false,
