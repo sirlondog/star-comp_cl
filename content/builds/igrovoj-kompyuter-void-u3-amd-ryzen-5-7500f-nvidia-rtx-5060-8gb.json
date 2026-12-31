@@ -63,6 +63,7 @@
       {
         "key": "cpu",
         "label": "Процессор",
+        "base_label": "",
         "options": [
           {
             "label": "AMD RYZEN 7 7700",
@@ -73,8 +74,8 @@
       },
       {
         "key": "ram",
-        "base_label": "16GB DDR5",
         "label": "Память",
+        "base_label": "16GB DDR5",
         "options": [
           {
             "label": "32GB DDR5",
@@ -85,12 +86,12 @@
       },
       {
         "key": "storage",
-        "base_label": "SSD M.2 500GB",
         "label": "Накопитель",
+        "base_label": "SSD M.2 500GB",
         "options": [
           {
             "label": "SSD M.2 1000GB",
-            "price": 13500,
+            "price": 8500,
             "default": false
           }
         ]
