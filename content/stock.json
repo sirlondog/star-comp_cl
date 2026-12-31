@@ -139,8 +139,8 @@
         "cpu": "INTEL CORE i7-12700KF",
         "gpu": "NVIDIA RTX 5060 Ti 16GB"
       },
-      "price_from": 249500,
-      "show_from": false,
+      "price_from": 229500,
+      "show_from": true,
       "page": "igrovoj-kompyuter-horizon-x9-intel-core-i7-12700kf-nvidia-rtx-5060-ti-16gb",
       "extra": false,
       "hide": false
