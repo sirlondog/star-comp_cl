@@ -55,6 +55,7 @@
       {
         "key": "cpu",
         "label": "Процессор",
+        "base_label": "",
         "options": [
           {
             "label": "AMD RYZEN 7 7700",
@@ -80,7 +81,7 @@
         "options": [
           {
             "label": "SSD M.2 1000GB",
-            "price": 14700
+            "price": 8500
           }
         ]
       }
