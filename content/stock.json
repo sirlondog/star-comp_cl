@@ -44,7 +44,7 @@
         "gpu": "NVIDIA RTX 5060 8GB"
       },
       "price_from": 172400,
-      "show_from": false,
+      "show_from": true,
       "page": "igrovoj-kompyuter-orion-x6-amd-ryzen-5-7500f-nvidia-rtx-5060-8gb",
       "extra": false,
       "hide": false,
@@ -94,7 +94,7 @@
         "gpu": "NVIDIA RTX 5060 8GB"
       },
       "price_from": 182400,
-      "show_from": false,
+      "show_from": true,
       "page": "igrovoj-kompyuter-void-u3-amd-ryzen-5-7500f-nvidia-rtx-5060-8gb",
       "extra": false,
       "hide": false,
