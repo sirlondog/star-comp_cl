@@ -1571,28 +1571,39 @@ def video_html(d):
         </div>
       </div>"""
 
+_CAP_RE=re.compile(r'\d+\s?(?:GB|TB|ГБ|ТБ)',re.I)
+
+def _spec_for(key,base_spec,label):
+    """Строка «Конфигурации»: для памяти и накопителя меняется только объём, модель остаётся."""
+    if key in ('ram','storage') and base_spec:
+        cap=_CAP_RE.search(label)
+        if cap and _CAP_RE.search(base_spec):
+            return _CAP_RE.sub(cap.group(0),base_spec,count=1)
+    return label
+
 def cfg_groups(d):
-    """Группы выбора. Базовый вариант — деталь из «Комплектующих» (она уже входит в цену карточки),
-    он всегда первый и без доплаты. Варианты из админки — альтернативы с доплатой («extra»;
-    старое поле «price» тоже читается). Группа без альтернатив на сайте не показывается."""
+    """Группы выбора. Базовый вариант — деталь из «Комплектующих» (уже в цене карточки), первый,
+    без доплаты. Альтернативы — варианты этой сборки с доплатой из поля «Доплата, ₽» (price).
+    Группа без альтернатив не показывается."""
     out=[]
     specs=d.get('specs') if isinstance(d.get('specs'),dict) else {}
     for g in (d.get('configurator') or {}).get('groups') or []:
         if not isinstance(g,dict) or not g.get('key'): continue
+        key=str(g['key'])
         opts=[o for o in (g.get('options') or []) if isinstance(o,dict) and str(o.get('label') or '').strip()]
-        base=str(specs.get(g['key']) or '').strip()
+        base_spec=str(specs.get(key) or '').strip()
+        base=str(g.get('base_label') or '').strip() or base_spec
         if not base:
             base=next((str(o['label']).strip() for o in opts if o.get('default')), '') or (str(opts[0]['label']).strip() if opts else '')
         if not base: continue
         alts=[]
         for o in opts:
             lab=str(o['label']).strip()
-            if lab.lower()==base.lower() or any(a['label'].lower()==lab.lower() for a in alts): continue
-            raw=o.get('extra') if o.get('extra') is not None else o.get('price')
-            alts.append({'label':lab,'extra':int(raw or 0),'default':False})
+            if lab.lower() in (base.lower(),base_spec.lower()) or any(a['label'].lower()==lab.lower() for a in alts): continue
+            alts.append({'label':lab,'extra':int(o.get('price') or 0),'spec':_spec_for(key,base_spec,lab),'default':False})
         if not alts: continue
-        items=[{'label':base,'extra':0,'default':True}]+alts
-        out.append({'key':g['key'],'label':g.get('label') or g['key'],'items':items})
+        items=[{'label':base,'extra':0,'spec':base_spec or base,'default':True}]+alts
+        out.append({'key':key,'label':g.get('label') or key,'items':items})
     return out
 
 def body_html(d):
@@ -1624,7 +1635,7 @@ def body_html(d):
         # строка характеристики = вариант по умолчанию из выбора комплектующих
         _sp=dict(_sp)
         for _g in _cfg_groups:
-            _sp[_g['key']]=next(i['label'] for i in _g['items'] if i['default'])
+            _sp[_g['key']]=next(i['spec'] for i in _g['items'] if i['default'])
     specs='\n'.join(
         f'      <div><dt>{esc(l).rstrip(":")}:</dt><dd{spec_attr(k)}>{esc(v)}{spec_desc(desc)}</dd></div>'
         for l, v, desc, k in spec_rows(_sp, d.get('spec_descriptions'))
@@ -1725,7 +1736,7 @@ def body_html(d):
                 elif _delta>0: _hint='+'+money(_delta)
                 else: _hint='без доплаты'
                 _is_d=it['default']
-                _btns.append(f'<button class="cfg__opt" type="button" aria-pressed="{"true" if _is_d else "false"}" data-group="{esc(g["key"])}" data-label="{esc(it["label"])}" data-delta="{_delta}"><b>{esc(it["label"])}</b><small>{_hint}</small></button>')
+                _btns.append(f'<button class="cfg__opt" type="button" aria-pressed="{"true" if _is_d else "false"}" data-group="{esc(g["key"])}" data-spec="{esc(it["spec"])}" data-delta="{_delta}"><b>{esc(it["label"])}</b><small>{_hint}</small></button>')
             _cfg_parts.append(f'<div class="cfg__group"><p class="cfg__title">{esc(g["label"])}</p><div class="cfg__opts">{"".join(_btns)}</div></div>')
         _cfg_html='\n      <div class="cfg" aria-label="Выбор комплектующих">\n        '+'\n        '.join(_cfg_parts)+'\n      </div>'
     # с выбором комплектующих блок товара выравнивается по левому краю (как заголовок и галерея)

@@ -249,7 +249,7 @@
     var same = root.querySelectorAll('.cfg__opt[data-group="' + group + '"]');
     for (var i = 0; i < same.length; i++) same[i].setAttribute('aria-pressed', String(same[i] === btn));
     var cell = document.querySelector('dd[data-spec="' + group + '"]');
-    if (cell && cell.firstChild && cell.firstChild.nodeType === 3) cell.firstChild.textContent = btn.getAttribute('data-label');
+    if (cell && cell.firstChild && cell.firstChild.nodeType === 3) cell.firstChild.textContent = btn.getAttribute('data-spec');
     refresh();
   });
 })();

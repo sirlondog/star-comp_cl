@@ -73,6 +73,7 @@
       },
       {
         "key": "ram",
+        "base_label": "16GB DDR5",
         "label": "Память",
         "options": [
           {
@@ -84,10 +85,11 @@
       },
       {
         "key": "storage",
+        "base_label": "SSD M.2 500GB",
         "label": "Накопитель",
         "options": [
           {
-            "label": "1000GB",
+            "label": "SSD M.2 1000GB",
             "price": 13500,
             "default": false
           }
