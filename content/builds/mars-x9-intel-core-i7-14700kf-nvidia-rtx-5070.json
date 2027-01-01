@@ -33,21 +33,57 @@
   "video": {
     "horizontal": "",
     "vertical": "https://kinescope.io/moVjJhAQqKKnbw8LdofmwR",
+    "mp4": "https://kinescope.io/nmFXC568KZ4TAvLPGw41p5",
     "cover_h": "",
     "cover_v": ""
   },
   "lead": "",
-  "about": "",
   "specs": {
     "cpu": "INTEL CORE i5-14600KF",
+    "cpu_desc": "",
     "gpu": "NVIDIA RTX 5070 12GB GIGABYTE GAMING",
+    "gpu_desc": "",
     "motherboard": "ASUS TUF GAMING B760M BTF WIFI",
+    "motherboard_desc": "",
     "ram": "16GB DDR5 KINGSTON FURY RGB",
-    "storage": "SSD M.2 1000GB WD GREEN",
+    "ram_desc": "",
+    "storage": "SSD M.2 500GB SANDISK OPTIMUS 5100",
+    "storage_desc": "",
     "psu": "DEEPCOOL PQ850G 850W 80+ GOLD",
+    "psu_desc": "",
     "cooling": "THERMALRIGHT TROFEO VISION",
-    "case": "JONSBO D300"
+    "cooling_desc": "",
+    "case": "JONSBO D300",
+    "case_desc": ""
   },
+  "configurator": {
+    "groups": [
+      {
+        "key": "ram",
+        "label": "Оперативная память",
+        "base_label": "16GB DDR5",
+        "options": [
+          {
+            "label": "32GB DDR5",
+            "price": 28500
+          }
+        ]
+      },
+      {
+        "key": "storage",
+        "label": "Накопитель",
+        "base_label": "SSD M.2 500GB",
+        "options": [
+          {
+            "label": "SSD M.2 1000GB",
+            "price": 8500
+          }
+        ]
+      }
+    ]
+  },
+  "about": "",
+  "faq": [],
   "seo": {
     "title": "",
     "description": "Игровой ПК MARS X9 (Intel Core i7-14700KF, NVIDIA RTX 5070 12GB) — 218 000 ₽. Только новые комплектующие, тихая и холодная сборка, готов к работе из коробки.",
