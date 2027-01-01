@@ -28,7 +28,8 @@
   ],
   "video": {
     "horizontal": "https://kinescope.io/a13TJv5sTYu4XABwg5XHw7",
-    "vertical": "https://kinescope.io/k2zS7LLRGxdgMY3NwMLoFW"
+    "vertical": "https://kinescope.io/k2zS7LLRGxdgMY3NwMLoFW",
+    "mp4": "https://kinescope.io/kNJpZipAbGYSriupKxLqV2"
   },
   "lead": "",
   "specs": {
@@ -48,6 +49,32 @@
     "cooling_desc": "",
     "case": "LIAN LI V150INF",
     "case_desc": ""
+  },
+  "configurator": {
+    "groups": [
+      {
+        "key": "ram",
+        "label": "Оперативная память",
+        "base_label": "32GB DDR5",
+        "options": [
+          {
+            "label": "64GB DDR5",
+            "price": 60000
+          }
+        ]
+      },
+      {
+        "key": "storage",
+        "label": "Накопитель",
+        "base_label": "SSD M.2 1000GB",
+        "options": [
+          {
+            "label": "SSD M.2 2000GB",
+            "price": 16500
+          }
+        ]
+      }
+    ]
   },
   "about": "",
   "faq": [],
