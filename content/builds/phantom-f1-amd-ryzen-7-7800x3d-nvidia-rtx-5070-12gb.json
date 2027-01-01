@@ -33,21 +33,72 @@
   "video": {
     "horizontal": "https://kinescope.io/wgTUgY1D549yq1MARPRynr",
     "vertical": "https://kinescope.io/eXxttcbJfq13ygW1mbWeQj",
+    "mp4": "https://kinescope.io/5pZimdKaZSrsCxW6o1xeRg",
     "cover_h": "",
     "cover_v": ""
   },
   "lead": "",
-  "about": "",
   "specs": {
     "cpu": "AMD RYZEN 7 7800X3D",
+    "cpu_desc": "",
     "gpu": "NVIDIA RTX 5070 12GB GIGABYTE GAMING",
+    "gpu_desc": "",
     "motherboard": "MSI B650M-P PRO",
+    "motherboard_desc": "",
     "ram": "16GB DDR5 KINGSTON FURY RGB",
+    "ram_desc": "",
     "storage": "SSD M.2 500GB COLORFUL CN600",
+    "storage_desc": "",
     "psu": "DEEPCOOL PF750D V2 80+ SILVER",
+    "psu_desc": "",
     "cooling": "DEEPCOOL AG400",
-    "case": "DEEPCOOL CG380"
+    "cooling_desc": "",
+    "case": "DEEPCOOL CG380",
+    "case_desc": ""
   },
+  "configurator": {
+    "groups": [
+      {
+        "key": "cpu",
+        "label": "Процессор",
+        "base_label": "AMD RYZEN 7 7800X3D",
+        "options": [
+          {
+            "label": "AMD RYZEN 7 9800X3D",
+            "price": 13000
+          }
+        ]
+      },
+      {
+        "key": "ram",
+        "label": "Оперативная память",
+        "base_label": "16GB DDR5",
+        "options": [
+          {
+            "label": "32GB DDR5",
+            "price": 28600
+          }
+        ]
+      },
+      {
+        "key": "storage",
+        "label": "Накопитель",
+        "base_label": "SSD M.2 500GB",
+        "options": [
+          {
+            "label": "SSD M.2 1000GB",
+            "price": 8500
+          },
+          {
+            "label": "SSD M.2 2000GB",
+            "price": 16500
+          }
+        ]
+      }
+    ]
+  },
+  "about": "",
+  "faq": [],
   "seo": {
     "title": "",
     "description": "Игровой ПК PHANTOM F1: AMD Ryzen 7 7800X3D, NVIDIA RTX 5070 12GB. Чистая аккуратная сборка от 2 дней. 212 000 ₽ или от 8 900 ₽/мес. без переплат. Гарантия до 5 лет.",
