@@ -37,6 +37,7 @@
   "video": {
     "horizontal": "https://kinescope.io/hLJmaxsPThiG2zDbpoNs6M",
     "vertical": "https://kinescope.io/mgxs2mprg1WgFwuRVXvdxx",
+    "mp4": "https://kinescope.io/jJDtfXkdUoQcPXv4DHGYzS",
     "cover_h": "",
     "cover_v": ""
   },
@@ -59,6 +60,7 @@
     "case": "JONSBO D34",
     "case_desc": ""
   },
+  "configurator": null,
   "about": "",
   "faq": [],
   "seo": {
