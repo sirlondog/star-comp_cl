@@ -60,7 +60,32 @@
     "case": "JONSBO D34",
     "case_desc": ""
   },
-  "configurator": null,
+  "configurator": {
+    "groups": [
+      {
+        "key": "ram",
+        "label": "Оперативная память",
+        "base_label": "16GB DDR5",
+        "options": [
+          {
+            "label": "32GB DDR5",
+            "price": 28600
+          }
+        ]
+      },
+      {
+        "key": "storage",
+        "label": "Накопитель",
+        "base_label": "SSD M.2 500GB",
+        "options": [
+          {
+            "label": "SSD M.2 1000GB",
+            "price": 9500
+          }
+        ]
+      }
+    ]
+  },
   "about": "",
   "faq": [],
   "seo": {
